@@ -8352,8 +8352,8 @@ window.EULE = (function () {
   function storyDoneToday(G) { var dn = dayNum(); return G.log.filter(function (x) { return x.d === dn; })[0] || null; }
   function storiesThisWeek(G) { var w = weekOf(dayNum()); return G.log.filter(function (x) { return weekOf(x.d) === w; }).length; }
   function nextStory(G) {
-    var t = storyDoneToday(G); if (t) return storyById(t.id);
     if (G.pick && G.pick.d === dayNum()) return storyById(G.pick.id);
+    var t = storyDoneToday(G); if (t) return storyById(t.id);
     var used = G.log.map(function (x) { return x.id; }).concat(G.man);
     var fresh = STORIES.filter(function (S) { return used.indexOf(S.id) < 0; });
     if (fresh.length) return fresh[0];
@@ -8361,10 +8361,10 @@ window.EULE = (function () {
     return STORIES.slice().sort(function (a, b) { function last(id) { var l = G.log.filter(function (x) { return x.id === id; }); return l.length ? l[l.length - 1].d : 0; } return last(a.id) - last(b.id); })[0];
   }
   function storyById(id) { return STORIES.filter(function (S) { return S.id === id; })[0] || STORIES[0]; }
-  function storyPicked(G) { return !!(storyDoneToday(G) || (G.pick && G.pick.d === dayNum())); }
+  function storyPicked(G) { return !!(G.pick && G.pick.d === dayNum()); }
   function storyWritten(G, id) { return G.log.some(function (x) { return x.id === id; }) || G.man.indexOf(id) >= 0; }
   /* Emilia sucht sich ihre Geschichte selbst aus */
-  function pickStory(id) { var G = gsLoad(); if (!storyDoneToday(G)) { G.pick = { d: dayNum(), id: id }; store(GKEY, G); } openStory(); }
+  function pickStory(id) { var G = gsLoad(); G.pick = { d: dayNum(), id: id }; store(GKEY, G); openStory(); }
   function storyCards(G, attr) {
     var dn = dayNum();
     return STORIES.map(function (S) {
@@ -8381,7 +8381,6 @@ window.EULE = (function () {
   }
   function openStoryPicker() {
     var G = gsLoad(), nm = window.EULE ? EULE.name(', ') : '';
-    if (storyDoneToday(G)) { openStory(); return; }
     var ov = document.getElementById('storyView');
     if (!ov) { ov = document.createElement('div'); ov.id = 'storyView'; document.body.appendChild(ov); }
     var fresh = STORIES.filter(function (S) { return !storyWritten(G, S.id); }).length;
@@ -8406,7 +8405,7 @@ window.EULE = (function () {
   }, true);
   function wahlToday() { var w = store('eule-wahl'); return w && w.d === dayNum() ? w.c : null; }
   function openStory() {
-    var G = gsLoad(), S = nextStory(G), dn = dayNum(), doneT = storyDoneToday(G), chk = G.chk[S.id] || [], nm = window.EULE ? EULE.name(', ') : '';
+    var G = gsLoad(), S = nextStory(G), dn = dayNum(), doneT = storyDoneToday(G); if (doneT && doneT.id !== S.id) doneT = null; var chk = G.chk[S.id] || [], nm = window.EULE ? EULE.name(', ') : '';
     var ov = document.getElementById('storyView');
     if (!ov) { ov = document.createElement('div'); ov.id = 'storyView'; document.body.appendChild(ov); }
     var box = 'background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)';
@@ -8415,8 +8414,8 @@ window.EULE = (function () {
       '<div style="max-width:620px;margin:0 auto">' +
       '<button type="button" class="btn" data-story="close" style="margin-bottom:14px">‹ Zurück zum Tagesplan</button>' +
       '<p style="margin:0 0 4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;color:var(--ink-soft)">Deutsch · Geschichte schreiben</p>' +
-      '<h2 style="margin:0 0 ' + (doneT ? '14px' : '6px') + ';font-size:1.6rem">' + S.t + '</h2>' +
-      (doneT ? '' : '<button type="button" class="plan-link" data-story="pick" style="margin:0 0 14px">↺ Andere Geschichte aussuchen</button>');
+      '<h2 style="margin:0 0 6px;font-size:1.6rem">' + S.t + '</h2>' +
+      '<button type="button" class="plan-link" data-story="pick" style="margin:0 0 14px">↺ Andere Geschichte aussuchen</button>';
     if (S.rz) {
       h += '<div style="' + box + ';border-left:8px solid #3FA66B"><p style="margin:0 0 8px;font-weight:700">1. Deine Reizwörter – alle drei kommen in die Geschichte</p>' + S.rz.map(function (w) { return '<span style="display:inline-block;padding:8px 16px;margin:4px 6px 4px 0;border-radius:14px;background:#FFE3A3;color:#1B1E2E;font-weight:800;font-size:1.2rem">' + w + '</span>'; }).join('') +
         '<p style="margin:10px 0 0;line-height:1.6"><b>Einleitung:</b> Wer? Wo? Wann? Stell die Hauptfigur vor.</p></div>';
@@ -8442,7 +8441,7 @@ window.EULE = (function () {
     var ov = document.getElementById('storyView');
     if (b.getAttribute('data-story') === 'pick') { openStoryPicker(); return; }
     if (b.getAttribute('data-story') === 'done') {
-      var G = gsLoad(); if (!storyDoneToday(G)) { G.log.push({ d: dayNum(), id: nextStory(G).id }); store(GKEY, G); }
+      var G = gsLoad(), dt = storyDoneToday(G), sid = nextStory(G).id; if (dt) { if (dt.id !== sid && G.man.indexOf(dt.id) < 0) G.man.push(dt.id); dt.id = sid; } else G.log.push({ d: dayNum(), id: sid }); store(GKEY, G);
       try { confetti(); } catch (x) {}
     }
     if (ov) { ov.hidden = true; ov.innerHTML = ''; } document.body.style.overflow = '';
