@@ -8322,26 +8322,88 @@ window.EULE = (function () {
     { id: 's6', t: 'Die Katze im Apfelbaum', e: ['Es war ein windiger Nachmittag im Herbst.', 'Emma spielte mit ihrem Bruder Ben im Garten Fußball.', 'Plötzlich hörten sie ein klägliches Miauen.', 'Hoch oben im Apfelbaum saß die kleine Katze von Frau Müller.', '„Sie traut sich nicht mehr runter!“, rief Ben.'],
       h: ['Wie versuchen Emma und Ben, die Katze zu retten?'].concat(ST_H), sch: ['Wie geht die Rettung aus?', 'Was sagt Frau Müller?'] },
     { id: 's7', rz: ['Nacht', 'Taschenlampe', 'Geräusch'], t: 'Eine Geschichte mit Reizwörtern', h: ['Woher kommt das Geräusch in der Nacht?'].concat(ST_H), sch: ['Wie löst sich das Rätsel auf?'] },
-    { id: 's8', rz: ['Weihnachtsmarkt', 'Geschenk', 'verloren'], t: 'Eine Geschichte mit Reizwörtern', h: ['Wer hat etwas verloren? Wie wird gesucht?'].concat(ST_H), sch: ['Wie geht es gut aus?'] }
+    { id: 's8', rz: ['Weihnachtsmarkt', 'Geschenk', 'verloren'], t: 'Eine Geschichte mit Reizwörtern', h: ['Wer hat etwas verloren? Wie wird gesucht?'].concat(ST_H), sch: ['Wie geht es gut aus?'] },
+    { id: 's9', t: 'Das ausgebüxte Pony', e: ['Am Sonntagmorgen half Lea im Reitstall beim Füttern.', 'Als sie zur Koppel kam, blieb sie erschrocken stehen.', 'Das Tor stand weit offen – und das kleine Pony Flocke war weg!', '„Oh nein, wo ist Flocke?“, rief Lea.'],
+      h: ['Wo suchen Lea und die anderen nach Flocke? Was erleben sie dabei?'].concat(ST_H), sch: ['Wo finden sie Flocke?', 'Wie fühlt sich Lea am Ende?'] },
+    { id: 's10', rz: ['Drache', 'Burg', 'Höhle'], t: 'Eine Geschichte mit Reizwörtern', h: ['Wer trifft den Drachen? Ist er gefährlich oder freundlich?'].concat(ST_H), sch: ['Wie geht das Abenteuer aus?'] },
+    { id: 's11', t: 'Der geheimnisvolle Schlüssel', e: ['Es regnete schon den ganzen Tag.', 'Sophie und ihr Opa räumten zusammen den Dachboden auf.', 'In einer staubigen Kiste fand Sophie einen alten, goldenen Schlüssel.', '„Opa, wozu gehört dieser Schlüssel?“, fragte sie neugierig.', 'Opa lächelte geheimnisvoll. „Das musst du selbst herausfinden.“'],
+      h: ['Welches Schloss sucht Sophie? Was findet sie dahinter?'].concat(ST_H), sch: ['Was ist das Geheimnis?', 'Wie fühlt sich Sophie am Ende?'] },
+    { id: 's12', rz: ['Schwimmbad', 'Rutsche', 'Taucherbrille'], t: 'Eine Geschichte mit Reizwörtern', h: ['Was passiert im Schwimmbad mit der Taucherbrille?'].concat(ST_H), sch: ['Wie geht es gut aus?'] },
+    { id: 's13', t: 'Das große Sportfest', e: ['Endlich war der Tag des Sportfests gekommen.', 'Die ganze Schule stand auf dem Sportplatz, und die Sonne schien.', 'Marie war beim Staffellauf dabei. Ihr Herz klopfte laut.', '„Auf die Plätze, fertig, los!“, rief die Lehrerin.'],
+      h: ['Was passiert beim Staffellauf? Klappt der Stabwechsel?'].concat(ST_H), sch: ['Wie geht das Rennen aus?', 'Wie fühlt sich Marie am Ende?'] },
+    { id: 's14', rz: ['Geburtstag', 'Kuchen', 'Überraschung'], t: 'Eine Geschichte mit Reizwörtern', h: ['Wer plant eine Überraschung? Was geht dabei schief?'].concat(ST_H), sch: ['Wie wird es doch noch ein schöner Geburtstag?'] },
+    { id: 's15', t: 'Die Nacht im Zelt', e: ['In den Ferien durften Jonas und seine Schwester Lisa im Garten zelten.', 'Mit Schlafsäcken, Taschenlampen und Keksen krochen sie ins Zelt.', 'Draußen wurde es dunkel und ganz still.', 'Plötzlich raschelte es direkt neben dem Zelt.', '„Hast du das gehört?“, flüsterte Lisa.'],
+      h: ['Was raschelt da draußen? Was machen Jonas und Lisa?'].concat(ST_H), sch: ['Wer oder was war es?', 'Wie fühlen sich die beiden am Ende?'] },
+    { id: 's16', rz: ['Schneeballschlacht', 'Fenster', 'Entschuldigung'], t: 'Eine Geschichte mit Reizwörtern', h: ['Was passiert bei der Schneeballschlacht?'].concat(ST_H), sch: ['Wie wird alles wieder gut?'] },
+    { id: 's17', t: 'Der Hund im Klassenzimmer', e: ['Es war ein ganz normaler Dienstag in der Klasse 4b.', 'Alle saßen leise an ihren Plätzen und rechneten.', 'Auf einmal ging die Tür auf, und ein kleiner, struppiger Hund lief herein!', 'Er wedelte mit dem Schwanz und sprang auf den Stuhl von Frau Becker.'],
+      h: ['Was macht der Hund in der Klasse? Wie reagieren die Kinder?'].concat(ST_H), sch: ['Wem gehört der Hund?', 'Wie geht der Tag zu Ende?'] },
+    { id: 's18', rz: ['Zauberstift', 'Bild', 'lebendig'], t: 'Eine Geschichte mit Reizwörtern', h: ['Was passiert, als das gemalte Bild lebendig wird?'].concat(ST_H), sch: ['Wie geht das Abenteuer aus?'] }
   ];
+  /* Reizwort-Geschichten bekommen in der Auswahl einen eigenen Namen */
+  STORIES.forEach(function (S) { if (S.rz) S.t = 'Reizwörter: ' + S.rz.join(', '); });
   STORIES.forEach(function (S) { S.w = S.w || ST_W; S.c = S.c || (S.rz ? ST_C_RZ : STORY1.c.map(function (x) { return x.replace('die Kinder', 'die Figuren'); })); });
   var GKEY = 'eule-geschichten', STORY_WEEK = 2;
   function gsLoad() {
     var G = store(GKEY);
     if (!G) { G = { log: [], chk: {} }; var old = store('eule-geschichte1'); if (old && old.done) G.log.push({ d: old.done, id: 's1' }); if (old && old.chk) G.chk.s1 = old.chk; }
-    G.log = G.log || []; G.chk = G.chk || {}; return G;
+    G.log = G.log || []; G.chk = G.chk || {}; G.man = G.man || []; return G;
   }
   function weekOf(dn) { return Math.floor((dn + 3) / 7); } /* Woche von Montag bis Sonntag */
   function storyDoneToday(G) { var dn = dayNum(); return G.log.filter(function (x) { return x.d === dn; })[0] || null; }
   function storiesThisWeek(G) { var w = weekOf(dayNum()); return G.log.filter(function (x) { return weekOf(x.d) === w; }).length; }
   function nextStory(G) {
-    var t = storyDoneToday(G); if (t) return STORIES.filter(function (S) { return S.id === t.id; })[0] || STORIES[0];
-    var used = G.log.map(function (x) { return x.id; });
+    var t = storyDoneToday(G); if (t) return storyById(t.id);
+    if (G.pick && G.pick.d === dayNum()) return storyById(G.pick.id);
+    var used = G.log.map(function (x) { return x.id; }).concat(G.man);
     var fresh = STORIES.filter(function (S) { return used.indexOf(S.id) < 0; });
     if (fresh.length) return fresh[0];
     /* alle schon geschrieben: die, die am längsten her ist */
     return STORIES.slice().sort(function (a, b) { function last(id) { var l = G.log.filter(function (x) { return x.id === id; }); return l.length ? l[l.length - 1].d : 0; } return last(a.id) - last(b.id); })[0];
   }
+  function storyById(id) { return STORIES.filter(function (S) { return S.id === id; })[0] || STORIES[0]; }
+  function storyPicked(G) { return !!(storyDoneToday(G) || (G.pick && G.pick.d === dayNum())); }
+  function storyWritten(G, id) { return G.log.some(function (x) { return x.id === id; }) || G.man.indexOf(id) >= 0; }
+  /* Emilia sucht sich ihre Geschichte selbst aus */
+  function pickStory(id) { var G = gsLoad(); if (!storyDoneToday(G)) { G.pick = { d: dayNum(), id: id }; store(GKEY, G); } openStory(); }
+  function storyCards(G, attr) {
+    var dn = dayNum();
+    return STORIES.map(function (S) {
+      var w = storyWritten(G, S.id), cur = G.pick && G.pick.d === dn && G.pick.id === S.id;
+      return '<div class="ftile" style="cursor:default;gap:8px' + (cur ? ';border-color:var(--primary)' : '') + '">' +
+        '<span class="ftile-kind">' + (S.rz ? '🎲 Reizwörter' : '📖 Einleitung ist fertig') + '</span>' +
+        '<span class="ftile-name">' + (S.rz ? S.rz.join(' · ') : S.t) + '</span>' +
+        '<span class="ftile-desc">' + S.h[0] + '</span>' +
+        '<span class="ftile-st ' + (w ? 'good' : 'new') + '"><span>' + (w ? '✓ schon geschrieben' : 'Neu') + '</span></span>' +
+        '<button type="button" class="btn' + (w ? '' : ' primary') + '" ' + attr + '="' + S.id + '" style="flex:0 0 auto;width:100%;min-height:0;height:auto;padding:10px 8px;font-size:.95rem;line-height:1.2;margin-top:auto">' + (cur ? 'Weiterschreiben' : w ? 'Nochmal schreiben' : 'Diese nehme ich') + '</button>' +
+        (w ? '' : '<button type="button" class="plan-link" data-story-man="' + S.id + '" style="font-size:.8rem;align-self:flex-start">Schon geschrieben? Abhaken</button>') +
+        '</div>';
+    }).join('');
+  }
+  function openStoryPicker() {
+    var G = gsLoad(), nm = window.EULE ? EULE.name(', ') : '';
+    if (storyDoneToday(G)) { openStory(); return; }
+    var ov = document.getElementById('storyView');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'storyView'; document.body.appendChild(ov); }
+    var fresh = STORIES.filter(function (S) { return !storyWritten(G, S.id); }).length;
+    ov.innerHTML = '<div style="position:fixed;inset:0;z-index:60;overflow:auto;background:var(--paper,#F4F5FA);padding:18px 16px 40px;-webkit-overflow-scrolling:touch"><div style="max-width:620px;margin:0 auto">' +
+      '<button type="button" class="btn" data-story="close" style="margin-bottom:14px">‹ Zurück</button>' +
+      '<p style="margin:0 0 4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;color:var(--ink-soft)">Deutsch · Geschichte schreiben</p>' +
+      '<h2 style="margin:0 0 6px;font-size:1.6rem">Such dir eine Geschichte aus' + nm + '!</h2>' +
+      '<p style="margin:0 0 14px;color:var(--ink-soft);line-height:1.5">' + fresh + ' neue Geschichten warten auf dich. Bei 📖 ist der Anfang schon fertig, bei 🎲 denkst du dir alles selbst aus.</p>' +
+      '<div class="fach-grid">' + storyCards(G, 'data-story-pick') + '</div></div></div>';
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-story-pick],[data-fach-story]'), m = e.target.closest('[data-story-man]');
+    if (m) {
+      e.stopPropagation(); var G = gsLoad(), id = m.getAttribute('data-story-man');
+      if (G.man.indexOf(id) < 0) G.man.push(id); store(GKEY, G);
+      if (document.body.classList.contains('on-fach') && !(document.getElementById('storyView') || {}).innerHTML) renderFach('d'); else openStoryPicker();
+      renderPlan(); return;
+    }
+    if (!p) return;
+    e.stopPropagation(); pickStory(p.getAttribute('data-story-pick') || p.getAttribute('data-fach-story'));
+  }, true);
   function wahlToday() { var w = store('eule-wahl'); return w && w.d === dayNum() ? w.c : null; }
   function openStory() {
     var G = gsLoad(), S = nextStory(G), dn = dayNum(), doneT = storyDoneToday(G), chk = G.chk[S.id] || [], nm = window.EULE ? EULE.name(', ') : '';
@@ -8353,7 +8415,8 @@ window.EULE = (function () {
       '<div style="max-width:620px;margin:0 auto">' +
       '<button type="button" class="btn" data-story="close" style="margin-bottom:14px">‹ Zurück zum Tagesplan</button>' +
       '<p style="margin:0 0 4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;color:var(--ink-soft)">Deutsch · Geschichte schreiben</p>' +
-      '<h2 style="margin:0 0 14px;font-size:1.6rem">' + S.t + '</h2>';
+      '<h2 style="margin:0 0 ' + (doneT ? '14px' : '6px') + ';font-size:1.6rem">' + S.t + '</h2>' +
+      (doneT ? '' : '<button type="button" class="plan-link" data-story="pick" style="margin:0 0 14px">↺ Andere Geschichte aussuchen</button>');
     if (S.rz) {
       h += '<div style="' + box + ';border-left:8px solid #3FA66B"><p style="margin:0 0 8px;font-weight:700">1. Deine Reizwörter – alle drei kommen in die Geschichte</p>' + S.rz.map(function (w) { return '<span style="display:inline-block;padding:8px 16px;margin:4px 6px 4px 0;border-radius:14px;background:#FFE3A3;color:#1B1E2E;font-weight:800;font-size:1.2rem">' + w + '</span>'; }).join('') +
         '<p style="margin:10px 0 0;line-height:1.6"><b>Einleitung:</b> Wer? Wo? Wann? Stell die Hauptfigur vor.</p></div>';
@@ -8377,12 +8440,13 @@ window.EULE = (function () {
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-story]'); if (!b) return;
     var ov = document.getElementById('storyView');
+    if (b.getAttribute('data-story') === 'pick') { openStoryPicker(); return; }
     if (b.getAttribute('data-story') === 'done') {
       var G = gsLoad(); if (!storyDoneToday(G)) { G.log.push({ d: dayNum(), id: nextStory(G).id }); store(GKEY, G); }
       try { confetti(); } catch (x) {}
     }
     if (ov) { ov.hidden = true; ov.innerHTML = ''; } document.body.style.overflow = '';
-    renderPlan();
+    renderPlan(); if (document.body.classList.contains('on-fach')) renderFach('d');
   });
   document.addEventListener('change', function (e) {
     var c = e.target.closest('[data-story-chk]'); if (!c) return;
@@ -8394,7 +8458,7 @@ window.EULE = (function () {
     e.stopPropagation();
     store('eule-wahl', { d: dayNum(), c: b.getAttribute('data-wahl') });
     renderPlan();
-    if (b.getAttribute('data-wahl') === 'story') openStory();
+    if (b.getAttribute('data-wahl') === 'story') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); }
   }, true);
   function renderPlan() {
     var box = document.getElementById('planList'); if (!box) return;
@@ -8437,10 +8501,10 @@ window.EULE = (function () {
     /* Was als Nächstes geschrieben wird, kommt zuerst */
     items.sort(function (a, b) { var x = a.d !== null && a.d >= 1 ? a.d : 99, y = b.d !== null && b.d >= 1 ? b.d : 99; return x - y; });
     /* Geschichten-Tag: zweimal pro Woche, Emilia wählt selbst. Nicht kurz vor einer Arbeit (2 Tage vorher und am Tag selbst). */
-    var G = gsLoad(), gT = storyDoneToday(G), gW = storiesThisWeek(G), wahl = wahlToday(), SN = nextStory(G);
+    var G = gsLoad(), gT = storyDoneToday(G), gW = storiesThisWeek(G), wahl = wahlToday(), SN = nextStory(G), chosen = storyPicked(G);
     var testSoon = ['m', 'd', 'mu', 'su'].some(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 2; });
     var daysLeft = 7 - ((new Date().getDay() + 6) % 7), needG = STORY_WEEK - gW;
-    var offer = !gT && needG > 0 && !testSoon, storyItem = { s: 'd', d: null, title: 'Deutsch: Geschichte schreiben', sub: '„' + SN.t + '“' + (SN.rz ? ' · Reizwörter: ' + SN.rz.join(', ') : ' · Einleitung lesen, weiterschreiben') + ' · auf den Block · ca. 25 Min', min: 25, done: !!gT, btn: gT ? 'Ansehen' : 'Los', topic: 'geschichte1' };
+    var offer = !gT && needG > 0 && !testSoon, storyItem = { s: 'd', d: null, title: 'Deutsch: Geschichte schreiben', sub: (chosen ? '„' + SN.t + '“' + (SN.rz ? '' : ' · Einleitung lesen, weiterschreiben') : 'Du suchst dir selbst eine Geschichte aus') + ' · auf den Block · ca. 25 Min', min: 25, done: !!gT, btn: gT ? 'Ansehen' : 'Los', topic: 'geschichte1' };
     var choiceHtml = '';
     if (gT || (offer && wahl === 'story')) {
       /* Geschichten-Tag: nur die Geschichte, alles andere ist Bonus */
@@ -8450,7 +8514,7 @@ window.EULE = (function () {
     } else if (offer && !wahl) {
       choiceHtml = '<li class="plan-choice"><p class="pc-t">✍️ Heute darfst du wählen' + nm + '!</p>' +
         '<p class="pc-s">Diese Woche ' + (gW ? 'fehlt noch <b>1 Geschichte</b>' : 'stehen <b>2 Geschichten</b> an') + '. Du entscheidest, an welchen Tagen. ' + (needG >= daysLeft ? '<b>Die Woche ist bald vorbei – heute passt es gut!</b>' : '') + '</p>' +
-        '<div class="pc-b"><button type="button" class="btn primary" data-wahl="story">✍️ Geschichte schreiben<small>„' + SN.t + '“ · ca. 25 Min · sonst nichts heute</small></button>' +
+        '<div class="pc-b"><button type="button" class="btn primary" data-wahl="story">✍️ Geschichte schreiben<small>' + STORIES.length + ' Geschichten zur Auswahl · ca. 25 Min · sonst nichts heute</small></button>' +
         '<button type="button" class="btn" data-wahl="plan">📚 Normaler Tagesplan<small>Geschichte an einem anderen Tag</small></button></div></li>';
     } else if (offer && wahl === 'plan') bonus.push(['✍️ Doch lieber Geschichte schreiben', '__story']);
     var up = ['m', 'd', 'mu', 'su'].filter(function (s) { return D[s] !== null && D[s] >= 0; }).sort(function (a, b) { return D[a] - D[b]; });
@@ -8484,8 +8548,8 @@ window.EULE = (function () {
     var id = b ? planActs[+b.getAttribute('data-plan')] : c ? c.getAttribute('data-plan-topic') : null;
     if (!id) return;
     e.stopPropagation();
-    if (id === 'geschichte1') { openStory(); return; }
-    if (id === '__plan' || id === '__story') { store('eule-wahl', { d: dayNum(), c: id === '__story' ? 'story' : 'plan' }); renderPlan(); if (id === '__story') openStory(); return; }
+    if (id === 'geschichte1') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); return; }
+    if (id === '__plan' || id === '__story') { store('eule-wahl', { d: dayNum(), c: id === '__story' ? 'story' : 'plan' }); renderPlan(); if (id === '__story') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); } return; }
     openTopic(id);
   }, true);
   /* Tag- und Nacht-Modus */
@@ -8752,6 +8816,10 @@ window.EULE = (function () {
     var st = loadStats(), cur = state && subjOf(state.topic) === s && !state.done && state.i > 0 && !topicById(state.topic).cards && !topicById(state.topic).bild && !topicById(state.topic).routine ? state : null;
     var h = '<div class="fach-head ' + s + '">' + iconFor(s) + '<div><h2>' + HOME[s].n + '</h2><p>Such dir aus, was du üben möchtest.</p></div></div>';
     if (cur) h += '<button type="button" class="fach-resume" data-fach-topic="' + cur.topic + '"><span><b>Weitermachen</b>' + topicById(cur.topic).n + ' · Aufgabe ' + (cur.i + 1) + ' von ' + cur.n + '</span><i aria-hidden="true">›</i></button>';
+    if (s === 'd') {
+      var GG = gsLoad(), nw = STORIES.filter(function (S) { return !storyWritten(GG, S.id); }).length;
+      h += '<section class="fach-group"><h3>✍️ Geschichten schreiben · ' + nw + ' neu</h3><p style="margin:-4px 0 10px;color:var(--ink-soft);line-height:1.45">Such dir eine aus und schreib sie auf den Block. Das zählt als Geschichten-Tag.</p><div class="fach-grid">' + storyCards(GG, 'data-fach-story') + '</div></section>';
+    }
     fachGroups(s).forEach(function (g) {
       h += '<section class="fach-group"><h3>' + g[0] + '</h3><div class="fach-grid">' + g[1].map(function (id) {
         var tp = topicById(id), ss = tileStatus(tp, st), kind = tp.probe ? 'Probe mit Note' : tp.id === 'rsheute' ? 'Heute' : tp.routine ? 'Neu: 15 Minuten am Tag' : tp.bild ? 'Schreib-Reise' : tp.ka ? (tp.pro ? 'Probe' : 'Klassenarbeit') : tp.cards ? 'Karten' : tp.pro ? 'Profi' : '';
