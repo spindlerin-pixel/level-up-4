@@ -82,7 +82,7 @@ function render(doc: Doc): string {
 
   const rWeak = (s.regeln || []).filter((r) => r.lv === "weak" || r.lv === "ok");
   if (s.regeln?.length) {
-    h += `<h2>Baderegeln einzeln</h2><p>${s.regeln.filter((r) => r.lv === "good").length} von ${s.regeln.length} geübten Regeln sitzen.</p>`;
+    h += `<h2>Sachunterricht: Merksätze einzeln</h2><p>${s.regeln.filter((r) => r.lv === "good").length} von ${s.regeln.length} geübten Merksätzen sitzen (Baderegeln und Sexualkunde).</p>`;
     if (rWeak.length) h += `<ul>${rWeak.map((r) => `<li><span class="k ${r.lv}">${LV[r.lv]}</span> ${esc(r.r)}</li>`).join("")}</ul>`;
   }
 
