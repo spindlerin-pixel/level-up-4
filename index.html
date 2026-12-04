@@ -1713,7 +1713,8 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
         <p class="lv-legend" style="margin-bottom:6px">Was geübt wird, passend zum Teilrahmenplan Grundschule Rheinland-Pfalz:</p>
         <ul class="rlp">
           <li><b>Größen und Messen:</b> Geld, Zeit (Uhrzeit, Zeitspannen, Zeiteinheiten), Längen und Gewichte umwandeln, Kommaschreibweise.</li>
-          <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Im Tagesplan bis zu den Weihnachtsferien.</li>
+          <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Im Tagesplan bis zu den Weihnachtsferien.</li>
+          <li><b>Deutsch – Die 4 Fälle (neu, Dez. 2026):</b> 3. Fall Dativ (Wem?): Dativ im Satz finden, die Wem-Frage aufschreiben, Dativ-Form wählen (dem Vater / der Tante / den Schafen), Sätze mit schenken, bringen, helfen, erzählen, Mehrzahl mit -n. Fälle-Mix (Nominativ, Genitiv, Dativ) und eine Fälle-Probe mit Note kurz vor der Deutscharbeit.</li>
           <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Geschlechtsverkehr und Samenerguss, der Junge (Schaft, Eichel, Vorhaut, Samenleiter, Harnröhre), Baby im Bauch (Embryo, Fötus, Fruchtblase, Fruchtwasser, Mutterkuchen, Nabelschnur, Bauchnabel), Hormone (Östrogen, Testosteron), Körperteile, Körperpflege und Lebensphasen. Laut Frau Hedtke NICHT dran: Zwillinge, typisch Jungs/typisch Mädchen, Gefühle. Lernplan: jeden Tag Kapitel (Liegengebliebenes wird nachgeholt), die letzten zwei Tage Probearbeiten mit Note.</li>
           <li><b>Zahlen und Operationen:</b> Rechenregeln (Klammer, Punkt vor Strich), Sachaufgaben mit mehreren Schritten.</li>
           <li><b>Klassenarbeit Zahlen bis 100 000 (Schwerpunkt, nach dem Schnellheft):</b> Stellentafel und Punkte, Bündeln, Zerlegen und Zusammensetzen mit Platzhalter-Null, Zahlwörter, Vergleichen und Ordnen, Fortsetzen, Vorgänger/Nachfolger und Nachbarzahlen, Zahlenrätsel (Hälfte, Doppeltes, um … größer), große glatte Zahlen im Kopf, Zahlenstrahl. „Profi-Probearbeit“ nimmt die schwereren Varianten.</li>
@@ -2163,7 +2164,7 @@ window.EULE = (function () {
   function lkFull(s, P) { var i = Math.floor(s / P.f), r = s % P.f; return grp(String(i)) + (r ? ',' + String(r + P.f).slice(1) : '') + NB + P.big; }
   function lkMix(s, P) { var i = Math.floor(s / P.f), r = s % P.f; return (i ? q(i, P.big) : '') + (i && r ? ' ' : '') + (r || !i ? q(r, P.small) : ''); }
   function lkVal(P, trap) {
-    if (P.f === 1000) return trap ? pick([rnd(1, 9) * 1000 + rnd(1, 9) * 10, rnd(1, 9) * 1000 + rnd(1, 9), rnd(1, 9) * 1000 + 5 * rnd(2, 19)]) : pick([rnd(1, 9) * 1000 + 50 * rnd(1, 19), rnd(1, 12) * 1000 + 10 * rnd(11, 99), rnd(0, 0) + 50 * rnd(3, 19)]);
+    if (P.f === 1000) return trap ? pick([rnd(1, 9) * 1000 + rnd(1, 9) * 10, rnd(1, 9) * 1000 + rnd(1, 9), rnd(1, 9) * 1000 + 5 * rnd(2, 19)]) : pick([rnd(1, 9) * 1000 + 50 * rnd(1, 19), rnd(1, 12) * 1000 + 10 * rnd(11, 99), rnd(0, 0) + 50 * rnd(3, 19), rnd(10, 160) * 1000 + rnd(101, 999), rnd(1, 99)]);
     if (P.f === 100) return trap ? rnd(1, 9) * 100 + rnd(1, 9) : pick([rnd(1, 9) * 100 + rnd(11, 99), rnd(1, 4) * 100 + 5 * rnd(2, 19), rnd(15, 95)]);
     return pick([rnd(1, 19) * 10 + rnd(1, 9), rnd(1, 9)]);
   }
@@ -2238,6 +2239,72 @@ window.EULE = (function () {
     ])();
     return { type: 'lkr', key: 'lkr-' + v.q, inp: 'num', unit: v.u, ans: v.ans, p: {}, q: v.q, hint: v.h, sol: v.s };
   }
+
+  /* ---------- km und m wie auf dem Arbeitsblatt (Dez. 2026): Brüche, Aschenbahn, zu vollen km ergänzen, gleiche Längen finden ---------- */
+  var KM = LK[0];
+  /* Brüche: ½ km, ¼ km, ¾ km, 6 ½ km */
+  var FR = [['½', 500], ['¼', 250], ['¾', 750]];
+  function frTxt(g, F) { return (g ? g + NB : '') + F[0] + NB + 'km'; }
+  function genLkb() {
+    var F = Math.random() < 0.7 ? FR[0] : pick(FR.slice(1)), g = pick([0, 0, 1, 2, 4, 6, 10, 24, 55, rnd(2, 9)]), s = g * 1000 + F[1];
+    var bruchHint = F[0] === '½' ? 'Ein halber km ist die Hälfte von 1 000 m: 500 m.' : F[0] === '¼' ? 'Ein Viertel km: 1 000 m geteilt durch 4 = 250 m.' : 'Drei Viertel km: 3 · 250 m = 750 m.';
+    if (Math.random() < 0.5) return { type: 'lkb', key: 'lkb-m' + s, inp: 'num', unit: 'm', ans: s, p: {},
+      q: 'Wie viele m? <span class="expr">' + frTxt(g, F) + ' = ? m</span>', hint: bruchHint + (g ? ' Dazu kommen noch ' + q(g * 1000, 'm') + '.' : ''),
+      sol: [(g ? q(g, 'km') + ' = ' + q(g * 1000, 'm') + ', ' : '') + F[0] + NB + 'km = ' + q(F[1], 'm'), 'zusammen: <b>' + q(s, 'm') + '</b>'] };
+    return { type: 'lkb', key: 'lkb-k' + s, inp: 'num', unit: 'km', ans: s / 1000, p: {},
+      q: 'Schreibe mit Komma: <span class="expr">' + frTxt(g, F) + ' = ? km</span>', hint: bruchHint + ' Bei km stehen nach dem Komma 3 Stellen – die m.',
+      sol: [frTxt(g, F) + ' = ' + lkMix(s, KM), 'mit Komma: <b>' + lkFull(s, KM) + '</b>' + (F[0] === '½' ? ' (kurz auch ' + fmt(s / 1000) + NB + 'km)' : '')] };
+  }
+  /* Aschenbahn: Eine Runde = 400 m */
+  var RUNDEN = [['½', 0.5], ['1 ½', 1.5], ['2 ½', 2.5], ['2', 2], ['3', 3], ['5', 5], ['8', 8], ['10', 10], ['12', 12], ['20', 20], ['¼', 0.25]];
+  var LAEUFE = [200, 400, 800, 1000, 1200, 2000, 3000, 4000, 5000, 10000];
+  function genLkrd() {
+    var pre = 'Die Aschenbahn im Stadion ist <b>400 m</b> lang. ';
+    if (Math.random() < 0.5) {
+      var R = pick(RUNDEN), m = R[1] * 400;
+      return { type: 'lkrd', key: 'lkrd-r' + R[0], inp: 'num', unit: 'm', ans: m, p: {},
+        q: pre + 'Wie viele m sind <b>' + R[0] + ' ' + (R[1] > 1 ? 'Runden' : 'Runde') + '</b>?', hint: R[1] % 1 ? (R[1] === 0.25 ? 'Eine Viertel-Runde: 400 : 4.' : 'Eine halbe Runde sind 200 m. Rechne die ganzen Runden · 400 m und zähl 200 m dazu.') : 'Rechne Runden · 400 m. Tipp: 10 Runden = 4 000 m.',
+        sol: [R[0] + ' · 400 m = <b>' + q(m, 'm') + '</b>' + (m >= 1000 ? ' = ' + lkFull(m, KM) : '')] };
+    }
+    var d = pick(LAEUFE), r = d / 400;
+    return { type: 'lkrd', key: 'lkrd-l' + d, inp: 'num', unit: 'Runden', ans: r, p: {},
+      q: pre + 'Wie viele Runden läuft man beim <b>' + grp(String(d)) + '-m-Lauf</b>?' + (r % 1 ? '<br><small>Eine halbe Runde schreibst du als ,5 – zum Beispiel 7,5.</small>' : ''),
+      hint: 'Wie oft passen 400 m in ' + q(d, 'm') + '? Tipp: 1 000 m sind 2 ½ Runden. 2 000 m sind 5 Runden.',
+      sol: [q(d, 'm') + ' : 400 m = <b>' + fmt(r) + '</b> Runden' + (r % 1 === 0.5 ? ' (' + Math.floor(r) + ' ½ Runden)' : '')] };
+  }
+  /* Zu vollen km ergänzen: 2,850 km + 0,150 km = 3 km */
+  function genLke() {
+    var s = pick([rnd(1, 9) * 1000 + 50 * rnd(1, 19), rnd(1, 9) * 1000 + 10 * rnd(1, 99), rnd(1, 9) * 1000 + 500, rnd(1, 9) * 1000 + rnd(1, 9) * 100]);
+    if (s % 1000 === 0) s += 250;
+    var full = Math.ceil(s / 1000) * 1000, miss = full - s, g = Math.floor(s / 1000);
+    var shown = s % 1000 === 500 && Math.random() < 0.4 ? (Math.random() < 0.5 ? g + NB + '½' + NB + 'km' : fmt(s / 1000) + NB + 'km') : lkFull(s, KM);
+    var inM = Math.random() < 0.4;
+    return { type: 'lke', key: 'lke-' + s + inM, inp: 'num', unit: inM ? 'm' : 'km', ans: inM ? miss : miss / 1000, p: {},
+      q: 'Ergänze zum vollen km:<span class="expr">' + shown + ' + ? ' + (inM ? 'm' : 'km') + ' = ' + q(full / 1000, 'km') + '</span>',
+      hint: 'Wie viele m fehlen bis zum nächsten vollen km? Schau nur auf die m: ' + q(s % 1000, 'm') + ' + ? = 1 000 m.' + (inM ? '' : ' Dann mit Komma: 3 Stellen nach dem Komma.'),
+      sol: [shown + ' = ' + q(s, 'm'), q(s % 1000, 'm') + ' + <b>' + q(miss, 'm') + '</b> = 1 000 m', (inM ? '' : q(miss, 'm') + ' = <b>' + lkFull(miss, KM) + '</b> · ') + lkFull(s, KM) + ' + ' + lkFull(miss, KM) + ' = <b>' + q(full / 1000, 'km') + '</b>'] };
+  }
+  /* Gleiche Längen finden: 0,05 km = 50 m, 40,5 km = 40 500 m, 4 ½ km = 4 500 m */
+  function lkForms(s) {
+    var f = [q(s, 'm'), lkFull(s, KM)];
+    if (s % 1000 && String(s % 1000).replace(/0+$/, '').length < 3 && s % 10 === 0) f.push(fmt(s / 1000) + NB + 'km'); /* 0,05 km / 5,5 km / 40,5 km */
+    if (s % 1000 === 500) f.push((s >= 1000 ? Math.floor(s / 1000) + NB : '') + '½' + NB + 'km');
+    return f;
+  }
+  function genLkp() {
+    var s = pick([50 * rnd(1, 19), 10 * rnd(1, 9), rnd(1, 9) * 1000 + 500, rnd(1, 9) * 1000 + 50 * rnd(1, 19), rnd(10, 60) * 1000 + 500, 100 * rnd(1, 9)]);
+    var F = lkForms(s), shownI = rnd(0, F.length - 1), shown = F[shownI];
+    /* Antworten immer in derselben Schreibweise, damit man nicht raten kann */
+    var style = shownI === 0 ? (Math.random() < 0.5 ? 'full' : 'short') : 'm';
+    var fm = function (x) { return style === 'm' ? q(x, 'm') : style === 'full' ? lkFull(x, KM) : fmt(x / 1000) + NB + 'km'; };
+    var right = fm(s), cand = shuffle([s * 10, s / 10, s * 100, s / 100, s + 50, s - 50, s + 500]).filter(function (x) { return x === Math.floor(x) && x >= 1 && x !== s && x < 1000000; });
+    var bad = [];
+    cand.forEach(function (x) { var b = fm(x); if (bad.length < 2 && b !== right && bad.indexOf(b) < 0) bad.push(b); });
+    return { type: 'lkp', key: 'lkp-' + shown + style, inp: 'mc', p: {}, q: '<b>Welche Länge ist gleich lang?</b> <span class="expr">' + shown + '</span>', opts: opts(right, bad),
+      hint: 'Wandle alles in m um. Bei km mit Komma: Komma 3 Stellen nach rechts. Fehlt eine Ziffer, fülle mit 0 auf.',
+      ex: F.concat(F.indexOf(right) < 0 ? [right] : []).join(' = ') + ' – also <b>' + right + '</b>.' };
+  }
+
 
   /* ---------- Rechenregeln ---------- */
   function evR(t) {
@@ -3830,7 +3897,7 @@ window.EULE = (function () {
     pk1: function () { return genPk(false); }, pk2: function () { return genPk(true); },
     uhr: genUhr, uhrw: genUhrWort, zsp: genZsp, zum: genZum,
     len: genLen, gew: genGew, kom: genKom, cmp: genCmp,
-    lkk: genLkk, lkg: genLkg, lkm: genLkm, lkw: genLkw, lkv: genLkv, lkr: genLkr,
+    lkk: genLkk, lkg: genLkg, lkm: genLkm, lkw: genLkw, lkv: genLkv, lkr: genLkr, lkb: genLkb, lkrd: genLkrd, lke: genLke, lkp: genLkp,
     pvs: genPvs, kla: genKla, rzu: genRzu, kset: genKset, sach: genSach,
     verl: function () { return genRs('verl'); }, ablt: function () { return genRs('ablt'); }, vokal: function () { return genRs('vokal'); },
     slaut: function () { return genRs('slaut'); }, dass: function () { return genRs('dass'); }, gross: genGross,
@@ -4568,26 +4635,156 @@ window.EULE = (function () {
   }
   GEN.geni = genGeni;
 
+  /* =========== Grammatik: Die 4 Fälle – 3. Fall Dativ (Wemfall), Start 04.12.2026 (Arbeitsblatt „Der 3. Fall – Dativ“) =========== */
+  /* [Satz, Wem-Frage, falsche Frage, kurze Wem-Frage (wird beim Selberschreiben auch akzeptiert)] */
+  var DAT_S = [
+    ['{N:Die Mutter} hilft {D:dem Kind} bei den Hausaufgaben.', 'Wem hilft die Mutter bei den Hausaufgaben?', 'Wer oder was hilft dem Kind?', 'Wem hilft die Mutter?'],
+    ['{N:Er} schenkte {D:der Freundin} {A:eine schöne Blume}.', 'Wem schenkte er eine schöne Blume?', 'Wen oder was schenkte er der Freundin?', 'Wem schenkte er eine Blume?'],
+    ['{N:Wir} schicken {D:den Nachbarn} {A:eine Einladung}.', 'Wem schicken wir eine Einladung?', 'Wen oder was schicken wir den Nachbarn?'],
+    ['{N:Ich} erzähle {D:dem Freund} von meinem Urlaub.', 'Wem erzähle ich von meinem Urlaub?', 'Wer oder was erzählt von meinem Urlaub?', 'Wem erzähle ich?'],
+    ['{N:Sie} schenkt {D:dem Opa} {A:eine Geburtstagskarte}.', 'Wem schenkt sie eine Geburtstagskarte?', 'Wen oder was schenkt sie dem Opa?'],
+    ['{N:Der Feuerwehrmann} hilft {D:dem Verletzten}.', 'Wem hilft der Feuerwehrmann?', 'Wer oder was hilft dem Verletzten?'],
+    ['{N:Die Schwester} bringt {D:dem Bruder} {A:Tee} ans Bett.', 'Wem bringt die Schwester Tee ans Bett?', 'Wer oder was bringt Tee ans Bett?', 'Wem bringt die Schwester Tee?'],
+    ['{N:Der Professor} stellt {D:den Studenten} {A:eine schwierige Aufgabe}.', 'Wem stellt der Professor eine schwierige Aufgabe?', 'Wen oder was stellt der Professor den Studenten?', 'Wem stellt der Professor eine Aufgabe?'],
+    ['{N:Er} hilft {D:dem Nachbarn} gern.', 'Wem hilft er gern?', 'Wen hilft er gern?'],
+    ['{N:Oma} backt {D:den Enkeln} {A:einen Kuchen}.', 'Wem backt Oma einen Kuchen?', 'Wen oder was backt Oma den Enkeln?'],
+    ['{N:Die Trainerin} gibt {D:der Läuferin} {A:einen Tipp}.', 'Wem gibt die Trainerin einen Tipp?', 'Wen oder was gibt die Trainerin der Läuferin?'],
+    ['{N:Emma} zeigt {D:der Lehrerin} {A:ihr Heft}.', 'Wem zeigt Emma ihr Heft?', 'Wen oder was zeigt Emma der Lehrerin?'],
+    ['{N:Das Mädchen} gibt {D:dem Pferd} {A:einen Apfel}.', 'Wem gibt das Mädchen einen Apfel?', 'Wen oder was gibt das Mädchen dem Pferd?'],
+    ['{N:Papa} liest {D:den Kindern} {A:eine Geschichte} vor.', 'Wem liest Papa eine Geschichte vor?', 'Wen oder was liest Papa vor?'],
+    ['{N:Der Hund} folgt {D:dem Jungen}.', 'Wem folgt der Hund?', 'Wer oder was folgt dem Jungen?'],
+    ['{N:Die Jacke} gehört {D:meiner Schwester}.', 'Wem gehört die Jacke?', 'Wer oder was gehört meiner Schwester?'],
+    ['{N:Wir} gratulieren {D:dem Geburtstagskind}.', 'Wem gratulieren wir?', 'Wen gratulieren wir?'],
+    ['{N:Lena} schreibt {D:ihrer Oma} {A:einen Brief}.', 'Wem schreibt Lena einen Brief?', 'Wen oder was schreibt Lena ihrer Oma?'],
+    ['{N:Der Bauer} gibt {D:den Schafen} {A:frisches Heu}.', 'Wem gibt der Bauer frisches Heu?', 'Wen oder was gibt der Bauer den Schafen?'],
+    ['{N:Der Kellner} bringt {D:dem Gast} {A:die Suppe}.', 'Wem bringt der Kellner die Suppe?', 'Wen oder was bringt der Kellner dem Gast?'],
+    ['{N:Die Klasse} singt {D:der Lehrerin} {A:ein Lied} vor.', 'Wem singt die Klasse ein Lied vor?', 'Wen oder was singt die Klasse vor?'],
+    ['{N:Max} leiht {D:seinem Freund} {A:das Fahrrad}.', 'Wem leiht Max das Fahrrad?', 'Wen oder was leiht Max seinem Freund?'],
+    ['{N:Die Kinder} winken {D:dem Busfahrer}.', 'Wem winken die Kinder?', 'Wer oder was winkt dem Busfahrer?'],
+    ['Zum Geburtstag schenkt {N:Tante Iris} {D:dem Kind} {A:ein Buch}.', 'Wem schenkt Tante Iris ein Buch?', 'Wen oder was schenkt Tante Iris dem Kind?'],
+    ['Morgen bringt {N:der Postbote} {D:der Familie} {A:ein Paket}.', 'Wem bringt der Postbote ein Paket?', 'Wen oder was bringt der Postbote der Familie?']
+  ];
+  /* [1. Fall, 3. Fall, 2. Fall, 4. Fall, m/f/n/p] – wie Aufgabe 3 auf dem Arbeitsblatt */
+  var DAT_F = [
+    ['der Vater', 'dem Vater', 'des Vaters', 'den Vater', 'm'], ['die Tante', 'der Tante', 'der Tante', 'die Tante', 'f'], ['die Schafe', 'den Schafen', 'der Schafe', 'die Schafe', 'p'],
+    ['der Trainer', 'dem Trainer', 'des Trainers', 'den Trainer', 'm'], ['das Kind', 'dem Kind', 'des Kindes', 'das Kind', 'n'], ['die Oma', 'der Oma', 'der Oma', 'die Oma', 'f'],
+    ['der Opa', 'dem Opa', 'des Opas', 'den Opa', 'm'], ['das Pferd', 'dem Pferd', 'des Pferdes', 'das Pferd', 'n'], ['die Kinder', 'den Kindern', 'der Kinder', 'die Kinder', 'p'],
+    ['der Hund', 'dem Hund', 'des Hundes', 'den Hund', 'm'], ['die Lehrerin', 'der Lehrerin', 'der Lehrerin', 'die Lehrerin', 'f'], ['der Bruder', 'dem Bruder', 'des Bruders', 'den Bruder', 'm'],
+    ['das Baby', 'dem Baby', 'des Babys', 'das Baby', 'n'], ['die Freunde', 'den Freunden', 'der Freunde', 'die Freunde', 'p'], ['die Schwester', 'der Schwester', 'der Schwester', 'die Schwester', 'f'],
+    ['das Mädchen', 'dem Mädchen', 'des Mädchens', 'das Mädchen', 'n'], ['die Pferde', 'den Pferden', 'der Pferde', 'die Pferde', 'p'], ['der Lehrer', 'dem Lehrer', 'des Lehrers', 'den Lehrer', 'm'],
+    ['die Katze', 'der Katze', 'der Katze', 'die Katze', 'f'], ['die Hunde', 'den Hunden', 'der Hunde', 'die Hunde', 'p']
+  ];
+  /* Satzbaukasten mit den Verben vom Arbeitsblatt: schenken, bringen, helfen, erzählen (+ geben) */
+  var DAT_V = [['schenkt', 'ein Bild', 'schenken'], ['bringt', 'etwas Wasser', 'bringen'], ['hilft', 'gern', 'helfen'], ['erzählt', 'eine Geschichte', 'erzählen'], ['gibt', 'einen Apfel', 'geben'], ['zeigt', 'den Garten', 'zeigen']];
+  var DAT_W = [
+    ['Wie heißt der <b>3. Fall</b>?', 'Dativ', ['Akkusativ', 'Genitiv'], 'Der 3. Fall heißt <b>Dativ</b>. Auf Deutsch sagt man auch <b>Wemfall</b>.'],
+    ['Mit welcher Frage findest du den <b>Dativ</b>?', 'Wem?', ['Wen oder was?', 'Wessen?'], 'Den Dativ findest du mit der Frage <b>Wem?</b> – <i>Wem hilft die Mutter?</i> – <b>dem Kind</b>.'],
+    ['Der Dativ heißt auf Deutsch auch …', 'Wemfall', ['Wenfall', 'Wesfall'], 'Weil man ihn mit <b>Wem?</b> erfragt, heißt er <b>Wemfall</b>.'],
+    ['Welche <b>bestimmten Artikel</b> stehen im Dativ?', 'dem, der, dem', ['den, die, das', 'des, der, des'], 'Im Dativ heißt es <b>dem</b> Vater, <b>der</b> Tante, <b>dem</b> Kind – und in der Mehrzahl <b>den</b> Schafen.'],
+    ['Welche <b>unbestimmten Artikel</b> stehen im Dativ?', 'einem, einer, einem', ['einen, eine, ein', 'eines, einer, eines'], 'Im Dativ: <b>einem</b> Vater, <b>einer</b> Tante, <b>einem</b> Kind.'],
+    ['Was passiert in der <b>Mehrzahl</b> im Dativ?', 'Artikel „den“, und das Nomen bekommt ein -n', ['Artikel „die“, das Nomen bleibt gleich', 'Artikel „der“, das Nomen bekommt ein -s'], 'Mehrzahl im Dativ: <b>den</b> Schafe<b>n</b>, <b>den</b> Kinder<b>n</b>, <b>den</b> Freunde<b>n</b>. Endet das Wort schon auf -n, bleibt es so: den Nachbarn.'],
+    ['Nach welchen Verben fragst du oft mit <b>Wem?</b>', 'helfen, schenken, geben', ['sehen, finden, suchen', 'rennen, schlafen, lachen'], 'Wem hilft er? Wem schenkt sie etwas? Wem gibt er etwas? Bei <b>helfen, schenken, geben, bringen, erzählen</b> steht oft ein Dativ.'],
+    ['Welche Frage ist richtig?', 'Wem hilft die Mutter?', ['Wen hilft die Mutter?', 'Wessen hilft die Mutter?'], 'Bei <b>helfen</b> fragst du immer mit <b>Wem?</b> – Wem hilft die Mutter? – dem Kind.'],
+    ['Welcher Artikel passt nur zum Dativ?', 'dem', ['den', 'der'], '<b>dem</b> gibt es nur im Dativ (dem Vater, dem Kind). <b>der</b> und <b>den</b> kommen auch in anderen Fällen vor – da musst du fragen!'],
+    ['Wie viele Fälle gibt es im Deutschen?', '4', ['3', '5'], 'Es gibt <b>4 Fälle</b>: Nominativ (Wer oder was?), Genitiv (Wessen?), <b>Dativ (Wem?)</b> und Akkusativ (Wen oder was?).']
+  ];
+  /* „der Tante“ ist Dativ und Genitiv – darum nie „der …“ als falsche Antwort bei die-Wörtern */
+  function datWrong(F) { return F[4] === 'f' ? [F[0]] : F[4] === 'n' ? [F[2], F[0]] : F[4] === 'p' ? [F[0], F[0].replace(/^die /, 'den ')].filter(function (x) { return x !== F[1]; }) : [F[2], F[3]]; }
+  function genDat() {
+    var k = pick(['finde', 'finde', 'finde', 'wem', 'wem', 'frage', 'frage', 'schreib', 'form', 'form', 'form', 'satz', 'satz', 'mehr', 'alle', 'alle', 'rf', 'wissen', 'wissen']);
+    if (k === 'wissen') { var W = pick(DAT_W); return { type: 'dat', key: 'dat-w' + W[0], inp: 'mc', p: {}, deu: true, q: W[0], opts: opts(W[1], W[2]), hint: 'Merke: 3. Fall = Dativ = Wemfall. Frage: <b>Wem?</b>', ex: W[3] }; }
+    if (k === 'form') {
+      var F = pick(DAT_F), bad = datWrong(F);
+      return { type: 'dat', key: 'dat-o' + F[1], inp: 'mc', p: {}, deu: true, center: true, grid2: bad.length < 2,
+        q: 'Welche Form steht im <b>3. Fall</b> (Dativ)?', opts: opts(F[1], bad.slice(0, 2)),
+        hint: 'Setz die Form in einen Satz: <i>Ich helfe …</i> Passt es? Dann ist es der Dativ.',
+        ex: 'Ich helfe <b>' + F[1] + '</b>. – Wem helfe ich? – ' + F[1] + '. Das ist der Dativ.' + (F[4] === 'f' ? ' Bei die-Wörtern heißt der Artikel im Dativ <b>der</b>.' : F[4] === 'p' ? ' In der Mehrzahl: <b>den</b> und ein <b>-n</b> am Ende.' : '') };
+    }
+    if (k === 'satz' || k === 'mehr') {
+      var F2 = k === 'mehr' ? pick(DAT_F.filter(function (x) { return x[4] === 'p'; })) : pick(DAT_F), V = pick(DAT_V), who = pick(NAMES);
+      if (k === 'mehr') {
+        var plural = F2[0].replace(/^die /, ''), stem = F2[1].replace(/^den /, '');
+        return { type: 'dat', key: 'dat-m' + stem, inp: 'mc', p: {}, deu: true, center: true,
+          q: 'Welches Wort passt? Es steht im <b>Dativ</b>, Mehrzahl.<br><span style="font-size:1.2rem">' + who + ' ' + V[0] + ' den <span class="gap">?</span> ' + V[1] + '.</span>',
+          opts: opts(stem, [plural, plural + 's']), hint: 'In der Mehrzahl bekommt das Nomen im Dativ ein <b>-n</b> am Ende: den Schafe<b>n</b>.',
+          ex: who + ' ' + V[0] + ' <b>den ' + stem + '</b> ' + V[1] + '. Mehrzahl im Dativ: den … mit <b>-n</b>.' };
+      }
+      var mk = function (form) { return who + ' ' + V[0] + ' ' + form + ' ' + V[1] + '.'; };
+      return { type: 'dat', key: 'dat-s' + F2[1] + V[0], inp: 'mc', p: {}, deu: true, grid2: F2[4] === 'f',
+        q: 'Welcher Satz ist richtig? <small>Verb: <b>' + V[2] + '</b></small>', opts: opts(mk(F2[1]), datWrong(F2).slice(0, 2).map(mk)),
+        hint: 'Frag: <b>Wem</b> ' + V[0] + ' ' + who + ' etwas? Nach dem Verb „' + V[0] + '“ steht der Dativ: dem, der, dem – Mehrzahl den …n.',
+        ex: '<b>' + mk(F2[1]) + '</b> – Wem ' + V[0] + ' ' + who + ' ' + V[1] + '? – ' + F2[1] + '.' };
+    }
+    if (k === 'alle') {
+      /* wie Aufgabe 2: in einem kleinen Text alle Dativ-Wortgruppen antippen */
+      var S1 = shuffle(DAT_S).slice(0, 2), groups = [], txt = [];
+      S1.forEach(function (S) { var P = geniParse(S[0]); txt.push(P.plain); P.g.forEach(function (g) { groups.push(g); }); });
+      var o = groups.map(function (g) { return { t: g.w, ok: g.c === 'D' }; });
+      return { type: 'dat', key: 'dat-a' + txt.join(''), inp: 'multi', p: {}, deu: true, opts: o,
+        q: '<b>Tippe alle Wortgruppen im 3. Fall an.</b> <small>Es können mehrere stimmen.</small><br><span style="font-size:1.15rem">' + txt.join(' ') + '</span>',
+        hint: 'Frag bei jedem Satz: <b>Wem</b> …? Nur das, was auf „Wem?“ antwortet, steht im Dativ.',
+        ex: 'Im 3. Fall stehen: ' + groups.filter(function (g) { return g.c === 'D'; }).map(function (g) { return '<b>' + g.w + '</b>'; }).join(' und ') + '.' };
+    }
+    var S = pick(DAT_S), P = geniParse(S[0]), di = 0; P.g.forEach(function (x, i) { if (x.c === 'D') di = i; });
+    if (k === 'finde') {
+      return { type: 'dat', key: 'dat-f' + S[0], inp: 'mc', p: {}, deu: true,
+        q: 'Welche Wortgruppe steht im <b>Dativ</b> (3. Fall)?<br><span style="font-size:1.2rem">' + P.plain + '</span>',
+        opts: opts(P.g[di].w, P.g.filter(function (x, i) { return i !== di; }).map(function (x) { return x.w; }).slice(0, 2)),
+        hint: 'Frag: <b>Wem</b> …? Wem wird geholfen, wem wird etwas gegeben oder erzählt?', ex: S[1] + ' – <b>' + P.g[di].w + '</b>. Das ist der Dativ: ' + geniMark(S[0], di) };
+    }
+    if (k === 'wem') {
+      return { type: 'dat', key: 'dat-b' + S[0], inp: 'text', word: true, unit: '', p: {}, deu: true,
+        q: 'Lies den Satz und beantworte die Frage.<br><span style="font-size:1.15rem">' + P.plain + '</span><br><b>' + S[1] + '</b>',
+        ans: P.g[di].w, accept: [P.g[di].w, cap(P.g[di].w)], hint: 'Schreib nur die Wortgruppe im Dativ auf, mit Artikel.', ex: S[1] + ' – <b>' + P.g[di].w + '</b>.' };
+    }
+    if (k === 'schreib') {
+      /* wie Aufgabe 1: die richtige Frage selbst aufschreiben */
+      return { type: 'dat', key: 'dat-x' + S[0], inp: 'text', unit: '', p: {}, deu: true, full: S[1],
+        q: 'Schreib die richtige <b>Frage</b> nach dem Dativ auf.<br><span style="font-size:1.15rem">' + geniMark(S[0], di) + '</span>',
+        ans: S[1], accept: [S[1], S[1].replace(/\?$/, '')].concat(S[3] ? [S[3], S[3].replace(/\?$/, '')] : []),
+        hint: 'Die Frage beginnt mit <b>Wem</b>. Dann kommt das Verb und der Rest des Satzes – nur die unterstrichene Wortgruppe fällt weg. Am Ende ein Fragezeichen.',
+        ex: '<b>' + S[1] + '</b> – ' + P.g[di].w + '.' };
+    }
+    if (k === 'frage') {
+      return { type: 'dat', key: 'dat-q' + S[0], inp: 'mc', p: {}, deu: true,
+        q: 'Welche Frage nach dem <b>Dativ</b> passt?<br><span style="font-size:1.2rem">' + geniMark(S[0], di) + '</span>',
+        opts: opts(S[1], [S[2], S[1].replace(/^Wem /, 'Wessen ')]), hint: 'Nach dem Dativ fragst du mit <b>Wem?</b> – nicht mit Wen oder Wessen.',
+        ex: '<b>' + S[1] + '</b> – ' + P.g[di].w + '. So fragst du nach dem 3. Fall.' };
+    }
+    var ti = Math.random() < 0.5 ? di : pick(P.g.map(function (x, i) { return i; }).filter(function (i) { return i !== di; })), isD = ti === di;
+    return { type: 'dat', key: 'dat-r' + S[0] + ti, inp: 'mc', p: {}, deu: true, grid2: true, center: true,
+      q: 'Steht die <b>unterstrichene</b> Wortgruppe im <b>Dativ</b>?<br><span style="font-size:1.2rem">' + geniMark(S[0], ti) + '</span>',
+      opts: fixedOpts(['ja', 'nein'], isD ? 'ja' : 'nein'), hint: 'Mach die Probe mit <b>Wem?</b> Passt die unterstrichene Wortgruppe als Antwort?',
+      ex: isD ? 'Ja! ' + S[1] + ' – <b>' + P.g[di].w + '</b>. Das ist der Dativ.' : 'Nein. ' + S[1] + ' – <b>' + P.g[di].w + '</b>. Nur das ist hier der Dativ. „' + P.g[ti].w + '“ ist ein anderer Fall.' };
+  }
+  GEN.dat = genDat;
+
   /* Welcher Fall? – Emilia entscheidet selbst zwischen Nominativ und Genitiv */
   function genFall() {
-    var src = Math.random() < 0.65 ? pick(GENI_S)[0] : pick(NOM_S), P = geniParse(src);
-    var idx = P.g.map(function (x, i) { return i; }), ng = idx.filter(function (i) { return P.g[i].c === 'N' || P.g[i].c === 'G'; });
-    var ti = Math.random() < 0.15 && ng.length < idx.length ? pick(idx.filter(function (i) { return ng.indexOf(i) < 0; })) : (ng.some(function (i) { return P.g[i].c === 'G'; }) && Math.random() < 0.65 ? ng.filter(function (i) { return P.g[i].c === 'G'; })[0] : pick(ng)), c = P.g[ti].c, w = P.g[ti].w;
-    var Q = { N: 'Wer oder was?', G: 'Wessen?' }, nm = { N: '1. Fall – Nominativ', G: '2. Fall – Genitiv', X: 'ein anderer Fall' };
-    var right = c === 'N' || c === 'G' ? c : 'X';
+    var r0 = Math.random(), src = r0 < 0.45 ? pick(DAT_S)[0] : r0 < 0.75 ? pick(GENI_S)[0] : pick(NOM_S), P = geniParse(src);
+    /* Wortgruppen nach einer Präposition (auf dem Dach, über den See) fragt man mit Wo?/Wohin? – die kommen hier nicht dran */
+    var PRAEP = /(^|\s)(auf|über|in|im|an|am|unter|vor|hinter|neben|zwischen|durch|für|gegen|um|ohne|mit|von|vom|zu|zum|zur|bei|beim|aus|nach|seit|ans|ins)\s*$/i;
+    var pre = [], cur = src; src.replace(/\{([NADG]):([^}]+)\}/g, function (m, c, w, off) { pre.push(PRAEP.test(src.slice(0, off).replace(/\{[NADG]:([^}]+)\}/g, '$1'))); return m; });
+    var idx = P.g.map(function (x, i) { return i; }).filter(function (i) { return !pre[i]; }), ok3 = idx.filter(function (i) { return 'NGD'.indexOf(P.g[i].c) >= 0; });
+    var ti = Math.random() < 0.12 && ok3.length < idx.length ? pick(idx.filter(function (i) { return ok3.indexOf(i) < 0; })) : (function () {
+      var pref = ok3.filter(function (i) { return P.g[i].c !== 'N'; }); return pref.length && Math.random() < 0.7 ? pick(pref) : pick(ok3); })();
+    var c = P.g[ti].c, w = P.g[ti].w;
+    var Q = { N: 'Wer oder was?', G: 'Wessen?', D: 'Wem?' }, nm = { N: '1. Fall – Nominativ', G: '2. Fall – Genitiv', D: '3. Fall – Dativ', X: '4. Fall – Akkusativ' };
+    var right = 'NGD'.indexOf(c) >= 0 ? c : 'X';
     var ex = right === 'N' ? 'Frag: <b>Wer oder was</b> tut hier etwas? – <b>' + w + '</b>. Das ist der <b>Nominativ</b> (Werfall).'
       : right === 'G' ? 'Frag: <b>Wessen</b>? – <b>' + w + '</b>. Das ist der <b>Genitiv</b> (Wesfall). Er zeigt, wem etwas gehört.'
-      : '„' + w + '“ passt weder auf <b>Wer oder was?</b> noch auf <b>Wessen?</b> Das ist ein anderer Fall – den lernst du bald.';
+      : right === 'D' ? 'Frag: <b>Wem</b>? – <b>' + w + '</b>. Das ist der <b>Dativ</b> (Wemfall).'
+      : '„' + w + '“ passt auf <b>Wen oder was?</b> Das ist der 4. Fall, der Akkusativ (Wenfall).';
     if (right !== 'X' && Math.random() < 0.4) {
       return { type: 'fall', key: 'fall-q' + src + ti, inp: 'mc', p: {}, deu: true,
         q: 'Mit welcher Frage findest du die <b>unterstrichene</b> Wortgruppe?<br><span style="font-size:1.2rem">' + geniMark(src, ti) + '</span>',
         opts: fixedOpts(['Wer oder was?', 'Wessen?', 'Wem?'], Q[right]),
-        hint: 'Probier beide Fragen aus: <b>Wer oder was</b> tut etwas? <b>Wessen</b> … ist das? Welche passt?', ex: ex };
+        hint: 'Probier die Fragen aus: <b>Wer oder was</b> tut etwas? <b>Wessen</b> … ist das? <b>Wem</b> wird etwas gegeben oder geholfen?', ex: ex };
     }
-    return { type: 'fall', key: 'fall-c' + src + ti, inp: 'mc', p: {}, deu: true,
+    return { type: 'fall', key: 'fall-c' + src + ti, inp: 'mc', p: {}, deu: true, grid2: true,
       q: 'In welchem Fall steht die <b>unterstrichene</b> Wortgruppe?<br><span style="font-size:1.2rem">' + geniMark(src, ti) + '</span>',
-      opts: fixedOpts([nm.N, nm.G, nm.X], nm[right]),
-      hint: 'Mach die Probe: Passt <b>Wer oder was?</b> → Nominativ. Passt <b>Wessen?</b> → Genitiv.', ex: ex };
+      opts: fixedOpts([nm.N, nm.G, nm.D, nm.X], nm[right]),
+      hint: 'Mach die Probe: <b>Wer oder was?</b> → Nominativ. <b>Wessen?</b> → Genitiv. <b>Wem?</b> → Dativ.', ex: ex };
   }
   GEN.fall = genFall;
 
@@ -5962,7 +6159,19 @@ window.EULE = (function () {
     { v: '<div class="xstack c">' + chip('Tinas Oma feiert Geburtstag.', 'ek wrap') + arrow('Wessen Oma?', 1) + chip('Tinas', 'y', 2) + '</div>',
       x: 'Bei <b>Namen</b> hängst du nur ein <b>s</b> an: Tinas Oma, Mamas Nähmaschine. Ohne Apostroph!' }
   ]; } };
-  EXPL.fall = Object.assign({}, EXPL.geni, { t: 'Welcher Fall?', m: 'Wer oder was? → 1. Fall, Nominativ. Wessen? → 2. Fall, Genitiv.', f: function () { return EXPL.nom.f().slice(0, 1).concat(EXPL.geni.f().slice(0, 1)); } });
+  EXPL.dat = { t: 'Der 3. Fall: Dativ', m: '3. Fall = Dativ = Wemfall. Frage: Wem? Artikel: dem, der, dem – Mehrzahl: den …n', f: function () { return [
+    { v: '<div class="xstack c">' + chip('Die Mutter hilft dem Kind.', 'ek wrap') + arrow('Wem hilft die Mutter?', 1) + chip('dem Kind', 'g', 2) + '</div>',
+      x: 'Frag: <b>Wem</b> hilft die Mutter? – <b>dem Kind</b>. Diese Wortgruppe steht im <b>Dativ</b>, dem 3. Fall. Man sagt auch <b>Wemfall</b>.' },
+    { v: '<div class="xstack c">' + chip('Er schenkte der Freundin eine Blume.', 'ek wrap') + arrow('Wem schenkte er eine Blume?', 1) + chip('der Freundin', 'g', 2) + '</div>',
+      x: 'So schreibst du die Frage auf: <b>Wem</b> + Verb + der Rest vom Satz. Nur die Dativ-Wortgruppe fällt weg. <i>Wem schenkte er eine Blume?</i>' },
+    { v: '<div class="xstack c">' + xrow([chip('dem Vater', 'b', 1), chip('der Tante', 'r', 1), chip('dem Kind', 'g', 1)]) + xrow([chip('einem Vater', 'b', 2), chip('einer Tante', 'r', 2), chip('einem Kind', 'g', 2)]) + xrow([chip('den Schafe<b>n</b>', 'y', 3)]) + '</div>',
+      x: 'Die Artikel im Dativ: <b>dem</b>, <b>der</b>, <b>dem</b> – oder einem, einer, einem. In der <b>Mehrzahl</b>: <b>den</b>, und das Nomen bekommt ein <b>-n</b>: den Schafe<b>n</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('des Vaters', 'r'), chip('dem Vater', 'g', 1)]) + xrow([chip('den Trainer', 'r'), chip('dem Trainer', 'g', 1)]) + xrow([chip('die Schafe', 'r'), chip('den Schafen', 'g', 1)]) + '</div>',
+      x: 'Welche Form ist der Dativ? Mach die <b>Ich-helfe-Probe</b>: Ich helfe <b>dem Vater</b>, <b>dem Trainer</b>, <b>den Schafen</b>. Passt es nach „Ich helfe …“, ist es der Dativ.' },
+    { v: '<div class="xstack c">' + xrow([chip('helfen', 'y'), chip('schenken', 'y'), chip('geben', 'y')]) + xrow([chip('bringen', 'y', 1), chip('erzählen', 'y', 1), chip('zeigen', 'y', 1)]) + '</div>',
+      x: 'Nach diesen Verben steht oft ein Dativ. Wem hilfst du? Wem schenkst du etwas? Wem erzählst du etwas? Achtung: Man fragt <b>Wem</b>, nicht Wen!' }
+  ]; } };
+  EXPL.fall = Object.assign({}, EXPL.geni, { t: 'Welcher Fall?', m: 'Wer oder was? → Nominativ. Wessen? → Genitiv. Wem? → Dativ. Wen oder was? → Akkusativ.', f: function () { return EXPL.nom.f().slice(0, 1).concat(EXPL.geni.f().slice(0, 1), EXPL.dat.f().slice(0, 1)); } });
   EXPL.nomad = { t: 'Groß oder klein?', m: 'Signalwort davor und danach kein Nomen mehr? Dann groß. Kommt noch ein Nomen? Dann klein.', f: function () { return [
     { v: '<div class="xstack c">' + xrow([chip('das', 'y'), chip('Spannende', 'g', 1)]) + xrow([chip('das', 'y', 2), chip('spannende', 'b', 2), chip('Buch', 'r', 3)]) + '</div>',
       x: 'Oben: Nach „das Spannende“ kommt <b>kein</b> Nomen mehr. Das Adjektiv ist selbst ein Nomen geworden: <b>groß</b>. Unten: „spannende“ beschreibt das <b>Buch</b>. Dann bleibt es <b>klein</b>.' },
@@ -6104,7 +6313,16 @@ window.EULE = (function () {
       { v: cardsHtml([['km', '3 Stellen', '1,250 km'], ['m', '2 Stellen', '1,25 m'], ['cm', '1 Stelle', '1,5 cm']].map(function (z) { return '<b class="big">' + z[0] + '</b><b>' + z[1] + '</b><span>' + z[2] + '</span>'; }), 'c3'),
         x: 'Merk dir: <b>3 – 2 – 1</b>. So viele Ziffern stehen nach dem Komma. Und zum Vergleichen: erst alles in <b>dieselbe Einheit</b> umwandeln.' }
     ]; } };
-    ['lkg', 'lkm', 'lkw', 'lkv', 'lkr'].forEach(function (k) { EXPL[k] = Object.assign({}, EXPL.lkk, { alias: true }); });
+    ['lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkp'].forEach(function (k) { EXPL[k] = Object.assign({}, EXPL.lkk, { alias: true }); });
+    EXPL.lkb = { t: 'km und m: Brüche, Runden, Ergänzen', m: '1 km = 1 000 m · ½ km = 500 m · ¼ km = 250 m · 1 Runde = 400 m', f: function () { return [
+      { v: cardsHtml([['½ km', '500 m', '0,500 km'], ['¼ km', '250 m', '0,250 km'], ['¾ km', '750 m', '0,750 km']].map(function (z) { return '<b class="big">' + z[0] + '</b><b>' + z[1] + '</b><span>' + z[2] + '</span>'; }), 'c3'),
+        x: 'Ein <b>halber</b> km ist die Hälfte von 1 000 m: <b>500 m</b>. Also ist <b>6 ½ km</b> = 6 500 m = <b>6,500 km</b> (kurz auch 6,5 km).' },
+      { v: '<div class="xstack c">' + chip('1 Runde = 400 m', 'ek') + arrow('½ Runde = 200 m', 1) + chip('2 ½ Runden = 400 + 400 + 200 = 1 000 m', 'g wrap', 2) + '</div>',
+        x: 'Auf der <b>Aschenbahn</b> ist eine Runde 400 m lang. Merke: <b>1 000 m = 2 ½ Runden</b>. Dann ist der 3 000-m-Lauf 3 · 2 ½ = <b>7 ½ Runden</b>.' },
+      { v: uTab('km', 'm', ['2', '8', '5', '0'], 3, '2,850 km') + xrow([chip('850 m + 150 m = 1 000 m', 'y wrap', 1)]),
+        x: '<b>Ergänzen zum vollen km:</b> Schau auf die m nach dem Komma: 850 m. Bis 1 000 m fehlen <b>150 m</b> = 0,150 km. Also 2,850 km + 0,150 km = <b>3 km</b>.' }
+    ]; } };
+    ['lkrd', 'lke'].forEach(function (k) { EXPL[k] = Object.assign({}, EXPL.lkb, { alias: true }); });
 
     /* Fini erklärt: Sexualkunde */
     EXPL.sxo = { t: 'Die Geschlechtsorgane', m: 'Eierstock → Eileiter → Gebärmutter → Scheide. Beim Jungen entstehen die Samenzellen in den Hoden.', f: function () { return [
@@ -7626,16 +7844,16 @@ window.EULE = (function () {
     adjb: 'Adjektive bilden', gteil: 'Teile der Geschichte', gw: 'Die Einleitung', gschl: 'Der Schluss', gsb: 'Satz-Baukasten', gnb: 'Sätze mit weil & Co.', gv2: 'Richtig gebaut?', gmund: 'Wie im Buch', gansatz: 'Satzanfänge', gwr: 'Wörtliche Rede', gwrb: 'Rede-Baukasten', gsagen: 'Wörter für sagen', gzeit: 'Vergangenheit', gsie: 'Sie oder sie?', gdik: 'Erzähl-Diktat', gfrei: 'Schreibwerkstatt', adjs: 'Bedeutung & Bauplan', adjw: 'Adjektive schreiben', adjf: 'Fugenlaute',
     rverl: 'Verlängern schreiben', rsilb: 'Silben schwingen', rgross: 'Groß schreiben', rwverl: 'Wort-Diktat: Verlängern', rwabl: 'Wort-Diktat: Ableiten', rwsilb: 'Wort-Diktat: kurze Vokale', rwlang: 'Wort-Diktat: ie, ß, h',
     det: 'Fehlerdetektiv', dik: 'Diktat', lese: 'Lesen', blitz: 'Blitzlesen', schlange: 'Wörterschlange',
-    nom: '1. Fall – Nominativ', geni: '2. Fall – Genitiv', fall: 'Welcher Fall?', nomad: 'Groß oder klein?', nomen: 'Nomen finden', grundf: 'Grundform', abc: 'ABC ordnen', zus: 'Zusammengesetzte Nomen', hoer: 'Genau hören',
+    nom: '1. Fall – Nominativ', geni: '2. Fall – Genitiv', dat: '3. Fall – Dativ', fall: 'Welcher Fall?', nomad: 'Groß oder klein?', nomen: 'Nomen finden', grundf: 'Grundform', abc: 'ABC ordnen', zus: 'Zusammengesetzte Nomen', hoer: 'Genau hören',
     stw: 'Stellenwerte', rund: 'Runden', zstr: 'Zahlenstrahl', folge: 'Zahlenfolgen', sadd: 'Schriftlich plus', ssub: 'Schriftlich minus', smul: 'Schriftlich mal', sdiv: 'Schriftlich geteilt', ueb: 'Überschlagen',
     kst: 'Stellentafel', kbu: 'Bündeln', kze: 'Zerlegen & Zusammensetzen', kwo: 'Zahlwörter', kvg: 'Größer, kleiner, gleich', kor: 'Ordnen', kre: 'Zahlen fortsetzen', kna: 'Nachbarzahlen', kra: 'Zahlenrätsel', kkr: 'Große Zahlen im Kopf', kei: 'Zahl suchen', kzs: 'Zahlenstrahl fein',
     mvn: 'Vorgänger & Nachfolger', mzw: 'Zahlwörter bis 1 Million', mdik: 'Zahlendiktat', mkr: 'Kreis & Zirkel', sbr: 'Baderegeln: Situationen', sbk: 'Baderegeln ankreuzen', sbl: 'Baderegeln: Lückentext',
     sxo: 'Körper & Geschlechtsorgane', sxp: 'Pubertät', sxy: 'Menstruationszyklus', sxf: 'Befruchtung & Geschlechtsverkehr', sxj: 'Der Junge', sxs: 'Baby im Bauch', sxk: 'Körperpflege & Lebensphasen', sxz: 'Zwillinge',
-    lkk: 'Komma → kleine Einheit', lkg: 'Mit Komma schreiben', lkm: 'm und cm ↔ Komma', lkw: 'Welche Schreibweise?', lkv: 'Längen vergleichen', lkr: 'Rechnen mit Längen',
+    lkk: 'Komma → kleine Einheit', lkg: 'Mit Komma schreiben', lkm: 'm und cm ↔ Komma', lkw: 'Welche Schreibweise?', lkv: 'Längen vergleichen', lkr: 'Rechnen mit Längen', lkb: '½ km und ¼ km', lkrd: 'Aschenbahn: Runden', lke: 'Zu vollen km ergänzen', lkp: 'Gleiche Längen finden',
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
-    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr'] },
+    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'fall'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
     { n: 'Rechenpakete', t: ['pk1', 'pk2'] }, { n: 'Die Uhr', t: ['uhr', 'uhrw', 'zsp', 'zum'] }, { n: 'Längen und Gewichte', t: ['len', 'gew', 'kom', 'cmp'] },
@@ -7653,8 +7871,9 @@ window.EULE = (function () {
   ];
   var TOPICS = {
     m: [
-      { id: 'lkom', n: 'Längen mit Komma', len: 12, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr'] },
-      { id: 'lkprobe', n: 'Längen-Probe mit Note', ka: true, pro: true, probe: true, len: 14, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkr'] },
+      { id: 'lkom', n: 'Längen mit Komma', len: 12, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkb', 'lkb', 'lkrd', 'lke', 'lkp'] },
+      { id: 'lkkm', n: 'km und m wie im Arbeitsblatt', len: 12, t: ['lkb', 'lkb', 'lkb', 'lkrd', 'lkrd', 'lkrd', 'lke', 'lke', 'lkp', 'lkp', 'lkg', 'lkk'] },
+      { id: 'lkprobe', n: 'Längen-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkr', 'lkb', 'lkb', 'lkrd', 'lke', 'lkp'] },
       { id: 'lkumw', n: 'Umwandeln mit Komma', t: ['lkk', 'lkk', 'lkg', 'lkg'] },
       { id: 'lkschreib', n: 'Schreibweisen & Null-Falle', t: ['lkm', 'lkm', 'lkw', 'lkw'] },
       { id: 'lkvgl', n: 'Längen vergleichen', t: ['lkv'] },
@@ -7688,8 +7907,10 @@ window.EULE = (function () {
       { id: 'rg4', n: 'Regel: Groß oder klein', len: 12, t: ['rgross', 'rgross', 'rgross', 'gross', 'gross', 'nomad', 'nomen', 'dik', 'dik'] },
       { id: 'rg5', n: 'Regel: ie, ß, ss und h', len: 12, t: ['rwlang', 'rwlang', 'rwlang', 'rwlang', 'slaut', 'slaut', 'slaut', 'vokal', 'dik', 'dik'] },
       { id: 'nomi', n: '1. Fall – Nominativ', len: 10, t: ['nom'] },
-      { id: 'genit', n: 'Neu: 2. Fall – Genitiv', len: 10, t: ['geni'] },
-      { id: 'faelle', n: 'Fälle-Mix: Nominativ & Genitiv', len: 12, t: ['fall', 'fall', 'fall', 'nom', 'geni', 'geni'] },
+      { id: 'genit', n: '2. Fall – Genitiv', len: 10, t: ['geni'] },
+      { id: 'dativ', n: 'Neu: 3. Fall – Dativ', len: 10, t: ['dat'] },
+      { id: 'faelle', n: 'Fälle-Mix: Nominativ, Genitiv & Dativ', len: 12, t: ['fall', 'fall', 'fall', 'fall', 'nom', 'geni', 'geni', 'dat', 'dat', 'dat'] },
+      { id: 'fprobe', n: 'Fälle-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['dat', 'dat', 'dat', 'dat', 'dat', 'dat', 'geni', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'fall'] },
       { id: 'rg6', n: 'Regel: das oder dass + Mix', len: 12, t: ['dass', 'dass', 'dass', 'rverl', 'rwabl', 'rsilb', 'rwsilb', 'rgross', 'dik', 'dik'] },
       { id: 'dprobe', n: 'Rechtschreib-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['rverl', 'rverl', 'rwverl', 'rwabl', 'rwabl', 'rwsilb', 'rwsilb', 'rwlang', 'rsilb', 'rgross', 'rgross', 'ablt', 'slaut', 'dass', 'dik', 'dik'] },
       { id: 'rskarten', n: 'Regel-Karten', cards: true, deck: 'rs', t: [] },
@@ -8981,8 +9202,8 @@ window.EULE = (function () {
   };
   var ARBEITEN = [
     { s: 'su', n: 'Sachunterricht', what: 'Sachunterricht-Arbeit: Sexualkunde', topic: 'sxtest' },
-    { s: 'm', n: 'Mathe', what: 'Mathe-Arbeit: Zahlen bis 1 Million, Zahlwörter, Zahlendiktat, Kreis', topic: 'ka1m' },
-    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Rechtschreibung', topic: 'dprobe' },
+    { s: 'm', n: 'Mathe', what: 'Mathe-Arbeit: Längen mit Komma (km, m, cm, mm)', topic: 'lkprobe' },
+    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die Fälle (Nominativ, Genitiv, Dativ)', topic: 'fprobe' },
     { s: 'mu', n: 'Musik', what: 'Musiktest: Noten und Pausen', topic: 'mtest' }
   ];
   var HK = { days: 'eule-tage', dates: 'eule-arbeiten', home: 'eule-ansicht' };
@@ -9312,24 +9533,29 @@ window.EULE = (function () {
     /* Deutsch: jeden Tag eine Regel, kurz vor einer Arbeit eine Probe */
     var rule = topicById(todayRule()).n.replace('Regel: ', '');
     items.push({ s: 'd', d: D.d, title: 'Deutsch: Regel des Tages', sub: rule + ' · mit Satz-Diktat · ca. 10 Min', min: 10, done: !!L.rsheute, btn: L.rsheute ? 'Nochmal' : 'Los', topic: 'rsheute' });
-    if (near('d', 4)) items.push({ s: 'd', d: D.d, title: 'Deutsch: Rechtschreib-Probe', sub: 'Ohne Tipps, mit Note · ca. 15 Min', min: 15, done: !!L.dprobe, btn: L.dprobe ? 'Nochmal' : 'Schreiben', topic: 'dprobe' });
-    if (daysUntil('2026-12-18') >= 0) items.push({ s: 'd', d: D.d, title: 'Deutsch: Neu – 2. Fall (Genitiv)', sub: 'Wessen? · 10 Aufgaben · ca. 5 Min', min: 5, done: !!L.genit, btn: L.genit ? 'Nochmal' : 'Los', topic: 'genit' });
-    if (daysUntil('2026-12-18') >= 0) bonus.push(['1. Fall – Nominativ', 'nomi']);
+    /* Die nächste Deutscharbeit sind voraussichtlich die Fälle: kurz vorher eine Fälle-Probe mit Note */
+    if (near('d', 4)) { items.push({ s: 'd', d: D.d, title: 'Deutsch: Fälle-Probe mit Note', sub: 'Nominativ, Genitiv, Dativ · ohne Tipps · ca. 12 Min', min: 12, done: !!L.fprobe, btn: L.fprobe ? 'Nochmal' : 'Schreiben', topic: 'fprobe' }); bonus.push(['Rechtschreib-Probe', 'dprobe']); }
+    if (daysUntil('2027-01-29') >= 0) {
+      /* Neu: 3. Fall (Dativ). Jeden 2. Tag der Fälle-Mix, damit Emilia die Fälle auseinanderhalten lernt. */
+      var fMix = dn % 2 === 1 && R0('dativ') >= 2;
+      items.push(fMix ? { s: 'd', d: D.d, title: 'Deutsch: Fälle-Mix', sub: 'Wer oder was? Wessen? Wem? · 12 Aufgaben · ca. 6 Min', min: 6, done: !!L.faelle, btn: L.faelle ? 'Nochmal' : 'Los', topic: 'faelle' }
+        : { s: 'd', d: D.d, title: 'Deutsch: Neu – 3. Fall (Dativ)', sub: 'Wem? · 10 Aufgaben · ca. 5 Min', min: 5, done: !!L.dativ, btn: L.dativ ? 'Nochmal' : 'Los', topic: 'dativ' });
+      bonus.push(fMix ? ['3. Fall – Dativ', 'dativ'] : ['Fälle-Mix', 'faelle'], ['2. Fall – Genitiv', 'genit']);
+      if (R0('faelle') >= 1 && !near('d', 4)) bonus.push(['Fälle-Probe mit Note', 'fprobe']);
+    }
     bonus.push(['Regel-Karten', 'rskarten']);
     /* Mathe */
     if (near('m', 3)) {
-      var pz = nextProbe(['zprobe1', 'zprobe2'], dn), tpz = topicById(pz.id);
-      items.push({ s: 'm', d: D.m, title: 'Mathe: ' + tpz.n.replace(' · ', ' – ') + (pz.again ? ' noch einmal' : ''), sub: 'Wie eine echte Arbeit: ohne Tipps, mit Note · ca. 15 Min', min: 15, done: pz.done, btn: pz.done ? 'Nochmal' : 'Schreiben', topic: pz.id });
-      bonus.push(['Zahlendiktat', 'zdik'], ['Kreis & Zirkel', 'kreis']);
-    } else if (near('m', 14)) items.push({ s: 'm', d: D.m, title: 'Mathe: Klassenarbeit-Training', sub: 'Zahlen bis 1 Million, Zahlendiktat, Kreis · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-m'], btn: L['s-m'] ? 'Nochmal' : 'Los', topic: 'ka1m' });
-    else if (daysUntil('2026-12-23') >= 0) {
+      /* Kurz vor der Mathe-Arbeit (Längen): jeden Tag die Probe mit Note */
+      items.push({ s: 'm', d: D.m, title: 'Mathe: Längen-Probe mit Note', sub: 'Wie eine echte Arbeit: ohne Tipps, mit Note · ca. 15 Min', min: 15, done: !!L.lkprobe, btn: L.lkprobe ? 'Nochmal' : 'Schreiben', topic: 'lkprobe' });
+      bonus.push(['km und m wie im Arbeitsblatt', 'lkkm'], ['Längen mit Komma', 'lkom']);
+    } else if (near('m', 14) || daysUntil('2026-12-23') >= 0) {
       /* Neu im Unterricht: Längen mit Kommaschreibweise. Jeden 3. Tag eine kleine Probe mit Note statt der Übungsrunde. */
       var lkP = dn % 3 === 0 && (R0('lkom') >= 2);
       items.push(lkP ? { s: 'm', d: D.m, title: 'Mathe: Längen-Probe mit Note', sub: 'Ohne Tipps · ca. 12 Min', min: 12, done: !!L.lkprobe, btn: L.lkprobe ? 'Nochmal' : 'Schreiben', topic: 'lkprobe' }
-        : { s: 'm', d: D.m, title: 'Mathe: Längen mit Komma', sub: 'km, m, cm, mm · Null-Falle · 1 Runde · ca. 10 Min', min: 10, done: !!L.lkom, btn: L.lkom ? 'Nochmal' : 'Los', topic: 'lkom' });
-      bonus.push(['Längen vergleichen', 'lkvgl'], ['Rechnen mit Längen', 'lkrech']);
+        : { s: 'm', d: D.m, title: 'Mathe: Längen mit Komma', sub: 'km, m, cm, mm · ½ km · Aschenbahn · 1 Runde · ca. 10 Min', min: 10, done: !!L.lkom, btn: L.lkom ? 'Nochmal' : 'Los', topic: 'lkom' });
+      bonus.push(['km und m wie im Arbeitsblatt', 'lkkm'], ['Längen vergleichen', 'lkvgl'], ['Rechnen mit Längen', 'lkrech']);
     } else items.push({ s: 'm', d: D.m, title: 'Mathe: Gemischt', sub: 'Von jedem Thema etwas · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-m'], btn: L['s-m'] ? 'Nochmal' : 'Los', topic: 'mmix' });
-    if (near('m', 14)) bonus.push(['Kreis & Zirkel – danach 3 Kreise ins Heft (r = 3 cm, d = 8 cm, r = 5 cm)', 'kreis']);
     bonus.push(['Englisch: Fit für Klasse 5', 'k5mix'], ['Englisch: Zahlen-Leiter', 'k5zahl']);
     /* Was als Nächstes geschrieben wird, kommt zuerst */
     items.sort(function (a, b) { var x = a.d !== null && a.d >= 1 ? a.d : 99, y = b.d !== null && b.d >= 1 ? b.d : 99; return x - y; });
@@ -9593,8 +9819,8 @@ window.EULE = (function () {
 
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
-    m: [['Neu: Längen mit Komma', ['lkom', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
-    d: [['Grammatik: Die 4 Fälle', ['genit', 'nomi', 'faelle']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
+    m: [['Neu: Längen mit Komma', ['lkom', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
+    d: [['Grammatik: Die 4 Fälle', ['dativ', 'faelle', 'fprobe', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
     mu: [['Für den Musiktest', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
     su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxjunge', 'sxpub', 'sxpflege', 'sxzyklus', 'sxbaby', 'sxbauch']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
