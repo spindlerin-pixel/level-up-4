@@ -492,6 +492,10 @@ html.xp-open, html.xp-open body { overflow: hidden; }
 .sx-svg .sx-cell { fill: #FFF3B8; stroke: #B58A00; } .sx-svg .sx-sub { fill: #FFE27A; stroke: #B58A00; stroke-width: 1.4; } .sx-svg .sx-nuc { fill: #B58A00; stroke: none; }
 .sx-svg .sx-sp { stroke: #6C7AA8; stroke-width: 1.8; } .sx-svg .sx-sph { fill: #8E9CCB; stroke: #6C7AA8; stroke-width: 1.4; } .sx-svg .sx-ar { stroke: var(--ink-soft); stroke-width: 2.4; }
 .sx-svg .sx-bag { fill: #DDEFFB; stroke: #6BA6D6; } .sx-svg .sx-bb { font-size: 20px; }
+.sx-svg .sx-bl { fill: #FFE27A; stroke: #B58A00; } .sx-svg .sx-sack { fill: #F6D5B8; } .sx-svg .sx-skin { fill: #F6D5B8; } .sx-svg .sx-eich { fill: #F2A9A0; }
+.sx-svg .sx-ur { fill: none; stroke: #E8A33A; stroke-width: 5; } .sx-svg .sx-cord { fill: none; stroke: #E58AA0; stroke-width: 6; } .sx-svg .sx-eye { fill: none; stroke-width: 1.8; }
+.sx-svg .sx-limb { fill: none; stroke-width: 2.4; } .sx-svg .sx-arm { stroke: #E9B994; stroke-width: 14; } .sx-svg .sx-dotb { fill: var(--ink); stroke: none; } .sx-svg .sx-hlw { fill: none; stroke: var(--c-su); stroke-width: 4; stroke-dasharray: 5 4; }
+.sx-svg .sx-ur.sx-hl, .sx-svg .sx-cord.sx-hl { stroke-width: 8; }
 .xstack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 .adj-plus { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--ink-soft); }
 .adj-lbl { flex: 1 1 0; text-align: center; font-size: 0.88rem; line-height: 1.25; color: var(--ink-soft); font-weight: 700; }
@@ -1710,7 +1714,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
         <ul class="rlp">
           <li><b>Größen und Messen:</b> Geld, Zeit (Uhrzeit, Zeitspannen, Zeiteinheiten), Längen und Gewichte umwandeln, Kommaschreibweise.</li>
           <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Im Tagesplan bis zu den Weihnachtsferien.</li>
-          <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Entwicklung des Fötus, Begriffe Geschlechtsverkehr und Samenerguss, eineiige und zweieiige Zwillinge. Lernplan: täglich ein Kapitel, die letzten zwei Tage Probearbeiten mit Note.</li>
+          <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Geschlechtsverkehr und Samenerguss, der Junge (Schaft, Eichel, Vorhaut, Samenleiter, Harnröhre), Baby im Bauch (Embryo, Fötus, Fruchtblase, Fruchtwasser, Mutterkuchen, Nabelschnur, Bauchnabel), Hormone (Östrogen, Testosteron), Körperteile, Körperpflege und Lebensphasen. Laut Frau Hedtke NICHT dran: Zwillinge, typisch Jungs/typisch Mädchen, Gefühle. Lernplan: jeden Tag Kapitel (Liegengebliebenes wird nachgeholt), die letzten zwei Tage Probearbeiten mit Note.</li>
           <li><b>Zahlen und Operationen:</b> Rechenregeln (Klammer, Punkt vor Strich), Sachaufgaben mit mehreren Schritten.</li>
           <li><b>Klassenarbeit Zahlen bis 100 000 (Schwerpunkt, nach dem Schnellheft):</b> Stellentafel und Punkte, Bündeln, Zerlegen und Zusammensetzen mit Platzhalter-Null, Zahlwörter, Vergleichen und Ordnen, Fortsetzen, Vorgänger/Nachfolger und Nachbarzahlen, Zahlenrätsel (Hälfte, Doppeltes, um … größer), große glatte Zahlen im Kopf, Zahlenstrahl. „Profi-Probearbeit“ nimmt die schwereren Varianten.</li>
           <li><b>Zahlen bis 1 Million:</b> Stellenwerte, Zahlwörter, Runden, Zahlenstrahl; schriftliche Addition, Subtraktion, Multiplikation und Division; Überschlag; Kopfrechnen; Teilen mit Rest.</li>
@@ -4761,7 +4765,8 @@ window.EULE = (function () {
   GEN.sbr = genSbr; GEN.sbk = genSbk; GEN.sbl = genSbl;
 
   /* =========== Sachunterricht: Sexualkunde (Klassenarbeit Mi 09.12.2026) – nach Emilias Arbeitsblättern ===========
-     5 Kapitel = 5 Aufgabentypen: sxo Körper & Geschlechtsorgane · sxp Pubertät · sxy Menstruationszyklus · sxf Befruchtung & Baby · sxz Zwillinge
+     7 Kapitel: sxo Körper & Geschlechtsorgane · sxj Der Junge · sxp Pubertät · sxy Menstruationszyklus · sxf Befruchtung & Geschlechtsverkehr · sxs Baby im Bauch · sxk Körperpflege & Lebensphasen
+     (sxz Zwillinge bleibt im Code, kommt laut Frau Hedtke aber NICHT in der Arbeit dran und ist deshalb aus Training, Proben und Menü raus.)
      Jedes Kapitel mischt Formate wie in einer Arbeit: Lückentext, Ankreuzen (mehrere richtig), Auswahl, Richtig/Falsch, Bild beschriften.
      Jeder Merksatz hat eine Kennung – so merkt sich die App einzeln, was noch wackelt (wie bei den Baderegeln). */
   var SX_FAKT = {
@@ -4803,6 +4808,37 @@ window.EULE = (function () {
     f_20: 'Ab Woche 20 kann man das Geschlecht erkennen.',
     f_28: 'Bis Woche 28 kann der Fötus Purzelbäume schlagen, am Daumen lutschen und die Augen öffnen.',
     f_8m: 'Ab dem 8. Monat ist der Fötus vollständig entwickelt und dreht sich mit dem Kopf nach unten.',
+    p_horm: 'Die Geschlechtshormone: Das weibliche heißt Östrogen, das männliche heißt Testosteron.',
+    p_spaet: 'Bei Jungen beginnt die Pubertät meist etwas später als bei Mädchen. Sie beginnt nicht bei allen zum gleichen Zeitpunkt.',
+    p_zeug: 'Sobald ein Junge zum ersten Mal einen Samenerguss hatte, kann er ein Baby zeugen.',
+    p_bart: 'Wachsen bei Jungen und Männern um den Mund herum Haare, nennt man das Bartwuchs.',
+    y_400: 'In den Eierstöcken sind an die 400 000 Eianlagen vorhanden.',
+    b_steif: 'Beim Geschlechtsverkehr wird der Penis stärker durchblutet. Er wird groß und steif. Der Mann führt ihn in die Scheide der Frau ein.',
+    b_org: 'Wenn der Mann einen Orgasmus hat, bekommt er einen Samenerguss.',
+    b_eil: 'Die Samenzellen schwimmen im Körper der Frau in den Eileiter. Ist dort eine Eizelle, verschmelzen Eizelle und Samenzelle.',
+    j_lage: 'Penis und Hodensack kann man zwischen den Beinen des Mannes erkennen.',
+    j_hoden: 'Im Hodensack befinden sich zwei kleine Kugeln: die Hoden. In den Hoden werden die Samenzellen produziert.',
+    j_teile: 'Der Penis besteht aus Schaft und Eichel.',
+    j_eichel: 'Die Eichel ist das vordere Ende des Penis. Sie ist sehr empfindlich und wird durch die Vorhaut geschützt.',
+    j_oeff: 'An der Spitze der Eichel ist eine kleine Öffnung. Beim kleinen Jungen kommt dort nur der Urin heraus.',
+    j_samen: 'Bei Männern kann auch Samenflüssigkeit herauskommen. Darin befinden sich die Samenzellen. Urin und Samenflüssigkeit mischen sich nie.',
+    j_leiter: 'Durch den Samenleiter gelangen die Samenzellen von den Hoden zur Harnröhre.',
+    j_harn: 'Der Urin wird in der Harnblase gesammelt und fließt durch die Harnröhre im Penis nach außen.',
+    s_gm: 'Die Gebärmutter ist ungefähr so groß wie eine Faust. Sie kann sich ausdehnen wie ein Luftballon und passt sich dem wachsenden Fötus an.',
+    s_emb: 'Aus dem befruchteten Ei entwickelt sich der Embryo. So nennt man das Baby ganz am Anfang der Schwangerschaft.',
+    s_foet: 'Nach der 10. Schwangerschaftswoche nennt man das Baby Fötus.',
+    s_blut: 'In der Gebärmutter verbindet sich die Zelle mit dem Blutkreislauf der Frau.',
+    s_blase: 'Der Fötus liegt in der Fruchtblase. Sie ist mit Fruchtwasser gefüllt und schützt ihn vor Verletzungen und Stößen.',
+    s_plaz: 'Der Mutterkuchen (Plazenta) ist das Organ, das an der Seite der Gebärmutter wächst. Durch ihn wird der Fötus versorgt.',
+    s_nabel: 'Durch die Nabelschnur ist der Fötus mit dem Mutterkuchen verbunden und erhält Sauerstoff und Nahrung.',
+    s_bauchn: 'Der Bauchnabel ist die Stelle, wo man mit seiner Mutter durch die Nabelschnur verbunden war.',
+    k_teile: 'Körperteile, die Mädchen und Jungen gleich haben: Stirn, Kinn, Hals, Brust, Ellenbogen, Bauch, Bauchnabel, Bein, Knie, Fuß.',
+    k_unter: 'Mädchen und Jungen unterscheiden sich durch die Geschlechtsorgane: Mädchen haben eine Scheide, Jungen einen Penis und einen Hodensack.',
+    k_haut: 'In der Pubertät bekommen viele Pickel, weil die Haut viel Talg (Fett) produziert. Tipp: das Gesicht gründlich waschen und pflegen.',
+    k_haar: 'Durch den Talg werden die Haare schnell fettig und strähnig. Tipp: die Haare öfter waschen.',
+    k_schw: 'Der Körper produziert mehr Schweiß. Er kann unangenehm riechen, vor allem an den Achselhöhlen und den Geschlechtsorganen. Tipp: gründlich waschen, Deo benutzen, frische Kleidung anziehen.',
+    k_pflege: 'In der Pubertät ist Körperpflege besonders wichtig.',
+    k_leb: 'Die Lebensphasen: Fötus im Bauch der Mutter → Säugling → Kleinkind → Schulkind → Jugendlicher → junger Erwachsener → Erwachsener mittleren Alters → Erwachsener im fortgeschrittenen Alter → älterer Mensch.',
     z_ein: 'Eineiige Zwillinge: Eine befruchtete Eizelle teilt sich in zwei Teile.',
     z_einG: 'Eineiige Zwillinge haben die gleiche DNA und IMMER das gleiche Geschlecht. Sie sind kaum zu unterscheiden.',
     z_einB: 'Eineiige Zwillinge wachsen in einer Fruchtblase und werden von der gleichen Plazenta ernährt.',
@@ -4858,7 +4894,33 @@ window.EULE = (function () {
       { f: 't', r: 'p_alter', s: 'Die Pubertät dauert nur ein paar Wochen.', ok: 0 },
       { f: 't', r: 'p_alter', s: 'Bei allen Kindern beginnt die Pubertät genau am 12. Geburtstag.', ok: 0 },
       { f: 't', r: 'p_beide', s: 'Auch Mädchen bekommen in der Pubertät Pickel.', ok: 1 },
-      { f: 't', r: 'p_j_in', s: 'Bei Jungen werden in der Pubertät Samenzellen produziert.', ok: 1 }
+      { f: 't', r: 'p_j_in', s: 'Bei Jungen werden in der Pubertät Samenzellen produziert.', ok: 1 },
+      { f: 'g', r: 'p_horm', s: 'Das weibliche Geschlechtshormon heißt ___.', a: ['Östrogen', 'Oestrogen'] },
+      { f: 'g', r: 'p_horm', s: 'Das männliche Geschlechtshormon heißt ___.', a: ['Testosteron'] },
+      { f: 'g', r: 'p_bart', s: 'Wachsen bei Jungen um den Mund herum Haare, nennt man das ___.', a: ['Bartwuchs'] },
+      { f: 'g', r: 'p_j_in', s: 'In der Pubertät beginnen sich in den Hoden die ___ zu bilden.', a: ['Spermien', 'Samenzellen'] },
+      { f: 'g', r: 'p_m_in', s: 'Mit der ersten Menstruation hat der weibliche Körper reife ___.', a: ['Eizellen'] },
+      { f: 'g', r: 'p_m_aus', s: 'Rätsel: Sie werden beim Mädchen in der Pubertät breiter. Das sind die ___.', a: ['Hüften'] },
+      { f: 'g', r: 'p_beide', s: 'Rätsel: Sie wachsen um die Scheide und den Penis herum. Das sind die ___.', a: ['Schamhaare'] },
+      { f: 'g', r: 'p_beide', s: 'Rätsel: Sie sprießen bei Jungen und Mädchen unter den Armen. Das sind die ___.', a: ['Achselhaare'] },
+      { f: 'g', r: 'p_m_aus', s: 'Rätsel: Sie beginnen beim Mädchen zu wachsen. Später kann ein Baby daraus Milch saugen. Das sind die ___.', a: ['Brüste', 'Brust'] },
+      { f: 'g', r: 'p_beide', s: 'Rätsel: Sie sprießen im Gesicht, weil die Haut mehr Fett herstellt. Das sind ___.', a: ['Pickel'] },
+      { f: 'm', r: 'p_horm', q: 'Wie heißt das männliche Geschlechtshormon?', a: 'Testosteron', w: ['Östrogen', 'Eisprung'] },
+      { f: 'm', r: 'p_horm', q: 'Wie heißt das weibliche Geschlechtshormon?', a: 'Östrogen', w: ['Testosteron', 'Eianlage'] },
+      { f: 'm', r: 'p_spaet', q: 'Wer kommt meistens etwas später in die Pubertät?', a: 'die Jungen', w: ['die Mädchen', 'alle genau gleichzeitig'] },
+      { f: 'm', r: 'y_hyg', q: 'Rätsel: Damit kann ein Mädchen während der Menstruation das Blut im Inneren des Körpers aufnehmen.', a: 'Tampon', w: ['Binde', 'Pflaster'] },
+      { f: 't', r: 'p_horm', s: 'Das männliche Geschlechtshormon heißt Östrogen.', ok: 0 },
+      { f: 't', r: 'p_horm', s: 'Das weibliche Geschlechtshormon heißt Östrogen.', ok: 1 },
+      { f: 't', r: 'p_horm', s: 'Das männliche Geschlechtshormon heißt Testosteron.', ok: 1 },
+      { f: 't', r: 'p_spaet', s: 'Bei den Jungen tritt die Pubertät etwas später ein als bei den Mädchen.', ok: 1 },
+      { f: 't', r: 'p_spaet', s: 'Die Pubertät beginnt bei jedem Menschen zum gleichen Zeitpunkt.', ok: 0 },
+      { f: 't', r: 'p_zeug', s: 'Sobald ein Junge zum ersten Mal einen Samenerguss hat, kann er ein Baby zeugen.', ok: 1 },
+      { f: 't', r: 'p_m_aus', s: 'Bei den Mädchen werden Penis und Hoden größer.', ok: 0 },
+      { f: 't', r: 'p_beide', s: 'Nur bei den Jungen beginnen Scham- und Achselhaare zu wachsen.', ok: 0 },
+      { f: 't', r: 'p_j_in', s: 'Jungen bekommen in der Pubertät zum ersten Mal ihre Menstruation.', ok: 0 },
+      { f: 't', r: 'p_beide', s: 'In der Pubertät finden keine Veränderungen statt.', ok: 0 },
+      { f: 't', r: 'y_schw', s: 'Mädchen können in der Pubertät noch kein Baby bekommen.', ok: 0 },
+      { f: 't', r: 'p_m_aus', s: 'In der Pubertät werden die weiblichen Hüften runder.', ok: 1 }
     ],
     sxy: [
       { f: 'g', r: 'y_eis', s: 'Etwa alle ___ Tage löst sich ein Ei aus dem Eierstock.', a: ['28', 'achtundzwanzig'] },
@@ -4888,7 +4950,9 @@ window.EULE = (function () {
       { f: 't', r: 'y_blut', s: 'Die Periode dauert immer genau einen Tag.', ok: 0 },
       { f: 't', r: 'y_blut', s: 'Bei der Periode fließen Blut und Schleim aus der Gebärmutter durch die Scheide heraus.', ok: 1 },
       { f: 't', r: 'y_schw', s: 'Ein Mädchen kann erst nach der ersten Periode schwanger werden.', ok: 0 },
-      { f: 't', r: 'y_wand', s: 'Während die Eizelle durch den Eileiter wandert, kann sie befruchtet werden.', ok: 1 }
+      { f: 't', r: 'y_wand', s: 'Während die Eizelle durch den Eileiter wandert, kann sie befruchtet werden.', ok: 1 },
+      { f: 'g', r: 'y_400', s: 'In den Eierstöcken sind an die ___ Eianlagen vorhanden.', a: ['400 000', '400000', '400.000', 'vierhunderttausend'] },
+      { f: 'm', r: 'y_400', q: 'Wie viele Eianlagen sind ungefähr in den Eierstöcken?', a: 'an die 400 000', w: ['etwa 40', 'genau 2'] }
     ],
     sxf: [
       { f: 'g', r: 'b_renn', s: 'Beim Wettrennen zur Eizelle schwimmen 20 bis ___ Millionen Spermien mit.', a: ['150', 'hundertfünfzig'] },
@@ -4918,7 +4982,88 @@ window.EULE = (function () {
       { f: 't', r: 'b_samerg', s: 'Beim Samenerguss kommen die Samenzellen aus dem Penis heraus.', ok: 1 },
       { f: 't', r: 'b_schw', s: 'Wenn das Spermium in die Eizelle eindringt, fällt sein Schwanz ab.', ok: 1 },
       { f: 't', r: 'b_teil', s: 'Nach der Befruchtung teilt sich die Zelle nur ein einziges Mal.', ok: 0 },
-      { f: 't', r: 'f_8m', s: 'Kurz vor der Geburt dreht sich das Baby mit dem Kopf nach unten.', ok: 1 }
+      { f: 't', r: 'f_8m', s: 'Kurz vor der Geburt dreht sich das Baby mit dem Kopf nach unten.', ok: 1 },
+      { f: 'g', r: 'b_steif', s: 'Beim Geschlechtsverkehr wird der Penis stärker ___. Er wird groß und steif.', a: ['durchblutet'] },
+      { f: 'g', r: 'b_steif', s: 'Der Mann führt seinen steifen Penis in die ___ der Frau ein.', a: ['Scheide'] },
+      { f: 'g', r: 'b_org', s: 'Wenn der Mann einen Orgasmus hat, bekommt er einen ___.', a: ['Samenerguss'] },
+      { f: 'g', r: 'b_eil', s: 'Die Samenzellen schwimmen im Körper der Frau in den ___.', a: ['Eileiter'] },
+      { f: 'm', r: 'b_eil', q: 'Wohin schwimmen die Samenzellen im Körper der Frau?', a: 'in den Eileiter', w: ['in die Harnblase', 'in den Bauchnabel'] },
+      { f: 'k', r: ['b_gv'], q: 'Welche Wörter bedeuten Geschlechtsverkehr?', o: [['Sex haben', 1], ['miteinander schlafen', 1], ['Eisprung', 0]] }
+    ],
+    sxj: [
+      { f: 'pic', set: 'jung' }, { f: 'pic', set: 'jung' }, { f: 'pic', set: 'jung' }, { f: 'pic', set: 'jung' }, { f: 'pic', set: 'jung' }, { f: 'pic', set: 'jung' },
+      { f: 'g', r: 'j_lage', s: 'Penis und ___ kann man zwischen den Beinen des Mannes erkennen.', a: ['Hodensack'] },
+      { f: 'g', r: 'j_hoden', s: 'Im Hodensack befinden sich zwei kleine Kugeln, die ___.', a: ['Hoden'] },
+      { f: 'g', r: 'j_hoden', s: 'In den Hoden werden die ___ produziert.', a: ['Samenzellen', 'Samen', 'Spermien'] },
+      { f: 'g', r: 'j_teile', s: 'Der Penis besteht aus Schaft und ___.', a: ['Eichel'] },
+      { f: 'g', r: 'j_teile', s: 'Der Penis besteht aus ___ und Eichel.', a: ['Schaft'] },
+      { f: 'g', r: 'j_eichel', s: 'Die Eichel ist sehr empfindlich. Sie wird durch die ___ geschützt.', a: ['Vorhaut'] },
+      { f: 'g', r: 'j_eichel', s: 'Die ___ ist das vordere Ende des Penis.', a: ['Eichel'] },
+      { f: 'g', r: 'j_oeff', s: 'An der Spitze der Eichel findet man eine kleine ___.', a: ['Öffnung'] },
+      { f: 'g', r: 'j_oeff', s: 'Beim kleinen Jungen kommt durch die Öffnung nur der ___.', a: ['Urin', 'Pipi'] },
+      { f: 'g', r: 'j_samen', s: 'Urin und Samenflüssigkeit mischen sich ___.', a: ['nie', 'niemals'] },
+      { f: 'g', r: 'j_leiter', s: 'Durch den ___ gelangen die Samenzellen von den Hoden zur Harnröhre.', a: ['Samenleiter'] },
+      { f: 'g', r: 'j_harn', s: 'Der Urin fließt durch die ___ im Penis nach außen.', a: ['Harnröhre'] },
+      { f: 'm', r: 'j_eichel', q: 'Was schützt die empfindliche Eichel?', a: 'die Vorhaut', w: ['der Hodensack', 'der Samenleiter'] },
+      { f: 'm', r: 'j_hoden', q: 'Wo werden beim Mann die Samenzellen produziert?', a: 'in den Hoden', w: ['in der Eichel', 'in der Harnblase'] },
+      { f: 'm', r: 'j_samen', q: 'Was kommt bei Männern außer Urin noch aus dem Penis?', a: 'Samenflüssigkeit mit den Samenzellen', w: ['Blut', 'Fruchtwasser'] },
+      { f: 'm', r: 'j_leiter', q: 'Welchen Weg nehmen die Samenzellen?', a: 'Hoden → Samenleiter → Harnröhre → Öffnung an der Eichel', w: ['Harnblase → Hoden → Bauchnabel', 'Eichel → Hoden → Harnblase'] },
+      { f: 'k', r: ['j_teile', 'j_eichel'], q: 'Was gehört zum Penis?', o: [['Schaft', 1], ['Eichel', 1], ['Vorhaut', 1], ['Eierstock', 0]] },
+      { f: 'k', r: ['j_oeff', 'j_samen'], q: 'Was stimmt über die Öffnung an der Eichel?', o: [['Beim kleinen Jungen kommt nur Urin heraus.', 1], ['Bei Männern kann auch Samenflüssigkeit herauskommen.', 1], ['Urin und Samenflüssigkeit kommen gemischt heraus.', 0]] },
+      { f: 't', r: 'j_samen', s: 'Urin und Samenflüssigkeit mischen sich nie.', ok: 1 },
+      { f: 't', r: 'j_eichel', s: 'Die Eichel ist das hintere Ende des Penis.', ok: 0 },
+      { f: 't', r: 'j_hoden', s: 'Im Hodensack befinden sich drei Hoden.', ok: 0 },
+      { f: 't', r: 'j_eichel', s: 'Die Eichel ist sehr empfindlich.', ok: 1 },
+      { f: 't', r: 'j_leiter', s: 'Der Samenleiter bringt die Samenzellen von den Hoden zur Harnröhre.', ok: 1 }
+    ],
+    sxs: [
+      { f: 'pic', set: 'baby' }, { f: 'pic', set: 'baby' }, { f: 'pic', set: 'baby' }, { f: 'pic', set: 'baby' }, { f: 'pic', set: 'baby' }, { f: 'pic', set: 'baby' },
+      { f: 'fot' }, { f: 'fot' },
+      { f: 'g', r: 's_gm', s: 'Die Gebärmutter ist ungefähr so groß wie eine ___.', a: ['Faust'] },
+      { f: 'g', r: 's_gm', s: 'Die Gebärmutter kann sich ausdehnen wie ein ___.', a: ['Luftballon', 'Ballon'] },
+      { f: 'g', r: 's_emb', s: 'Aus dem befruchteten Ei entwickelt sich der ___.', a: ['Embryo'] },
+      { f: 'g', r: 's_foet', s: 'Nach der 10. Schwangerschaftswoche nennt man das Baby ___.', a: ['Fötus', 'Foetus', 'Fetus'] },
+      { f: 'g', r: 's_foet', s: 'Nach der ___. Schwangerschaftswoche nennt man das Baby Fötus.', a: ['10', 'zehnten', 'zehn'] },
+      { f: 'g', r: 's_blut', s: 'In der Gebärmutter verbindet sich die Zelle mit dem ___ der Frau.', a: ['Blutkreislauf'] },
+      { f: 'g', r: 's_blase', s: 'Damit der Fötus vor Verletzungen und Stößen geschützt wird, liegt er in der ___.', a: ['Fruchtblase'] },
+      { f: 'g', r: 's_blase', s: 'Die Fruchtblase ist mit ___ gefüllt.', a: ['Fruchtwasser'] },
+      { f: 'g', r: 's_plaz', s: 'Durch den Mutterkuchen wird der Fötus ___.', a: ['versorgt', 'ernährt'] },
+      { f: 'g', r: 's_nabel', s: 'Durch die ___ ist der Fötus mit dem Mutterkuchen verbunden.', a: ['Nabelschnur'] },
+      { f: 'g', r: 's_nabel', s: 'Durch die Nabelschnur erhält der Fötus Sauerstoff und ___.', a: ['Nahrung', 'Essen'] },
+      { f: 'g', r: 's_bauchn', s: 'Der Bauchnabel ist die Stelle, wo man mit seiner ___ durch die Nabelschnur verbunden war.', a: ['Mutter', 'Mama'] },
+      { f: 'g', r: 's_bauchn', s: 'Der Bauchnabel ist die Stelle, wo man mit seiner Mutter durch die Nabelschnur ___ war.', a: ['verbunden'] },
+      { f: 'm', r: 's_emb', q: 'Wie nennt man das Baby ganz am Anfang der Schwangerschaft?', a: 'Embryo', w: ['Fötus', 'Säugling'] },
+      { f: 'm', r: 's_blase', q: 'Was schützt den Fötus vor Stößen?', a: 'die Fruchtblase mit dem Fruchtwasser', w: ['die Nabelschnur', 'der Eileiter'] },
+      { f: 'm', r: 's_nabel', q: 'Was bekommt der Fötus durch die Nabelschnur?', a: 'Sauerstoff und Nahrung', w: ['nur Wasser', 'gar nichts'] },
+      { f: 'm', r: 's_bauchn', q: 'Was ist der Bauchnabel?', a: 'die Stelle, wo die Nabelschnur war', w: ['ein Organ, das Urin sammelt', 'ein Muskel'] },
+      { f: 'k', r: ['s_blase', 's_plaz', 's_nabel'], q: 'Was gehört zum Fötus im Bauch der Mutter?', o: [['Fruchtblase', 1], ['Fruchtwasser', 1], ['Mutterkuchen (Plazenta)', 1], ['Nabelschnur', 1], ['Hodensack', 0]] },
+      { f: 'k', r: ['s_emb', 's_foet'], q: 'Was stimmt?', o: [['Am Anfang heißt das Baby Embryo.', 1], ['Nach der 10. Woche heißt es Fötus.', 1], ['Ein Fötus ist ein Baby, das schon laufen kann.', 0]] },
+      { f: 't', r: 's_gm', s: 'Die Gebärmutter ist so groß wie ein Fußball und kann sich nicht ausdehnen.', ok: 0 },
+      { f: 't', r: 's_plaz', s: 'Mutterkuchen ist ein anderes Wort für Plazenta.', ok: 1 },
+      { f: 't', r: 's_nabel', s: 'Die Nabelschnur verbindet den Fötus mit dem Mutterkuchen.', ok: 1 },
+      { f: 't', r: 's_foet', s: 'Schon ab dem ersten Tag nennt man das Baby Fötus.', ok: 0 },
+      { f: 't', r: 's_blase', s: 'Der Fötus schwimmt im Fruchtwasser.', ok: 1 }
+    ],
+    sxk: [
+      { f: 'pic', set: 'koerp' }, { f: 'pic', set: 'koerp' }, { f: 'pic', set: 'koerp' }, { f: 'pic', set: 'koerp' }, { f: 'pic', set: 'koerp' },
+      { f: 'leb' }, { f: 'leb' }, { f: 'leb' }, { f: 'leb' },
+      { f: 'g', r: 'k_haut', s: 'Viele bekommen in der Pubertät Pickel, weil die Haut viel ___ (Fett) produziert.', a: ['Talg'] },
+      { f: 'g', r: 'k_haar', s: 'Durch den Talg werden die ___ schnell fettig.', a: ['Haare'] },
+      { f: 'g', r: 'k_schw', s: 'Der Körper produziert in der Pubertät mehr ___.', a: ['Schweiß', 'Schweiss'] },
+      { f: 'g', r: 'k_pflege', s: 'In der Pubertät ist ___ besonders wichtig.', a: ['Körperpflege', 'Koerperpflege', 'Körperhygiene', 'Hygiene'] },
+      { f: 'g', r: 'k_leb', s: 'Ein ganz kleines Baby, das noch gestillt wird, nennt man ___.', a: ['Säugling'] },
+      { f: 'm', r: 'k_haut', q: 'Mein Tipp gegen Pickel:', a: 'das Gesicht gründlich waschen und pflegen', w: ['die Pickel aufkratzen', 'gar nichts machen'] },
+      { f: 'm', r: 'k_haar', q: 'Mein Tipp, wenn die Haare schnell fettig werden:', a: 'die Haare öfter waschen', w: ['die Haare nie waschen', 'mehr Fett essen'] },
+      { f: 'm', r: 'k_schw', q: 'Mein Tipp gegen Schweißgeruch:', a: 'gründlich waschen, Deo benutzen, frische Kleidung anziehen', w: ['viel Parfüm statt Waschen', 'die gleiche Kleidung eine Woche tragen'] },
+      { f: 'm', r: 'k_schw', q: 'Wo riecht Schweiß vor allem unangenehm?', a: 'an den Achselhöhlen und den Geschlechtsorganen', w: ['an den Ohren', 'an den Fingernägeln'] },
+      { f: 'm', r: 'k_unter', q: 'Welche Körperteile unterscheiden sich bei Mädchen und Jungen?', a: 'die Geschlechtsorgane: Scheide – Penis und Hodensack', w: ['Knie und Ellenbogen', 'Stirn und Kinn'] },
+      { f: 'k', r: ['k_teile'], q: 'Welche Körperteile haben Mädchen UND Jungen?', o: [['Bauchnabel', 1], ['Ellenbogen', 1], ['Knie', 1], ['Hodensack', 0], ['Scheide', 0]] },
+      { f: 'k', r: ['k_haut', 'k_haar', 'k_schw'], q: 'Was gehört zur Körperpflege in der Pubertät?', o: [['Gesicht waschen und pflegen', 1], ['öfter Haare waschen', 1], ['Deo benutzen', 1], ['nur einmal im Monat duschen', 0]] },
+      { f: 'k', r: ['k_leb'], q: 'Welche Lebensphasen kommen VOR dem Jugendlichen?', o: [['Säugling', 1], ['Kleinkind', 1], ['Schulkind', 1], ['älterer Mensch', 0]] },
+      { f: 't', r: 'k_unter', s: 'Mädchen und Jungen unterscheiden sich durch die Geschlechtsorgane.', ok: 1 },
+      { f: 't', r: 'k_teile', s: 'Nur Jungen haben einen Bauchnabel.', ok: 0 },
+      { f: 't', r: 'k_leb', s: 'Nach dem Kleinkind kommt das Schulkind.', ok: 1 },
+      { f: 't', r: 'k_leb', s: 'Der Säugling ist älter als das Schulkind.', ok: 0 }
     ],
     sxz: [
       { f: 'ez' }, { f: 'ez' }, { f: 'ez' }, { f: 'ez' }, { f: 'ez' }, { f: 'ezb' }, { f: 'ezb' },
@@ -4937,7 +5082,7 @@ window.EULE = (function () {
   /* Pubertät: Wer bekommt das? · außen oder innen? */
   var SX_WER = [
     ['Pickel', 'beide', 'p_beide'], ['Achselhaare', 'beide', 'p_beide'], ['Schamhaare', 'beide', 'p_beide'], ['fettigere Haut', 'beide', 'p_beide'], ['Man schwitzt leichter.', 'beide', 'p_beide'],
-    ['Der Bart wächst.', 'Jungen', 'p_j_aus'], ['Stimmbruch', 'Jungen', 'p_j_aus'], ['Schultern und Oberkörper werden breiter.', 'Jungen', 'p_j_aus'], ['erster Samenerguss', 'Jungen', 'p_j_in'], ['Samenzellen werden produziert.', 'Jungen', 'p_j_in'],
+    ['Der Bart wächst.', 'Jungen', 'p_j_aus'], ['Bartwuchs', 'Jungen', 'p_bart'], ['Stimmbruch', 'Jungen', 'p_j_aus'], ['Schultern und Oberkörper werden breiter.', 'Jungen', 'p_j_aus'], ['erster Samenerguss', 'Jungen', 'p_j_in'], ['Samenzellen werden produziert.', 'Jungen', 'p_j_in'],
     ['Die Brust wächst.', 'Mädchen', 'p_m_aus'], ['Die Hüften werden breiter.', 'Mädchen', 'p_m_aus'], ['Die Taille wird sichtbar.', 'Mädchen', 'p_m_aus'], ['erster Eisprung', 'Mädchen', 'p_m_in'], ['erste Periodenblutung', 'Mädchen', 'p_m_in'], ['Die Eizellen reifen heran.', 'Mädchen', 'p_m_in']
   ];
   var SX_INN = [
@@ -4953,6 +5098,7 @@ window.EULE = (function () {
     ['ab Woche 20', 'Man kann das Geschlecht erkennen.', 'f_20'], ['bis Woche 28', 'Er schlägt Purzelbäume, lutscht am Daumen und öffnet die Augen.', 'f_28'],
     ['ab dem 8. Monat', 'Er ist vollständig entwickelt und dreht sich mit dem Kopf nach unten.', 'f_8m']
   ];
+  var SX_LEB = ['Fötus im Bauch der Mutter', 'Säugling', 'Kleinkind', 'Schulkind', 'Jugendlicher', 'junger Erwachsener', 'Erwachsener mittleren Alters', 'Erwachsener im fortgeschrittenen Alter', 'älterer Mensch'];
   var SX_EZ = [
     ['Eine befruchtete Eizelle teilt sich in zwei Teile.', 1, 'z_ein'], ['Zwei Eizellen werden von zwei verschiedenen Samenzellen befruchtet.', 0, 'z_zwei'],
     ['Die Babys haben die gleiche DNA.', 1, 'z_einG'], ['Die Zwillinge sind ein Junge und ein Mädchen.', 0, 'z_zweiG'], ['Jedes Baby hat eine eigene Fruchtblase und eine eigene Plazenta.', 0, 'z_zweiB'],
@@ -4988,6 +5134,69 @@ window.EULE = (function () {
     var g = '<line class="sx-line" x1="' + lab[0] + '" y1="' + lab[1] + '" x2="' + pt[0] + '" y2="' + pt[1] + '"></line><circle class="sx-dot" cx="' + pt[0] + '" cy="' + pt[1] + '" r="4"></circle>';
     if (wide) { var w = Math.max(44, txt.length * 6.6 + 12), x = Math.min(Math.max(lab[0] - w / 2, 2), 298 - w); return g + '<rect class="sx-tag" x="' + x + '" y="' + (lab[1] - 11) + '" width="' + w + '" height="22" rx="8"></rect><text class="sx-ttxt" x="' + (x + w / 2) + '" y="' + (lab[1] + 4.5) + '" text-anchor="middle">' + txt + '</text>'; }
     return g + '<circle class="sx-q" cx="' + lab[0] + '" cy="' + lab[1] + '" r="15"></circle><text class="sx-qt" x="' + lab[0] + '" y="' + (lab[1] + 6) + '" text-anchor="middle">' + txt + '</text>';
+  }
+  /* Weitere Bilder zum Beschriften: der Junge (von vorn) · Baby im Bauch · der Körper */
+  var SX_SETS = {
+    jung: { hint: 'Folge der Linie: Ist es oben (Blase), ein Rohr, eine Kugel oder die Spitze?', parts: {
+      harnblase: { n: 'Harnblase', r: 'j_harn', pt: [134, 36], lab: [52, 24] },
+      samenleiter: { n: 'Samenleiter', r: 'j_leiter', pt: [100, 104], lab: [44, 80] },
+      harnroehre: { n: 'Harnröhre', r: 'j_harn', pt: [150, 150], lab: [258, 118] },
+      penis: { n: 'Schaft (Penis)', sn: 'Schaft', r: 'j_teile', pt: [140, 130], lab: [46, 136] },
+      hoden: { n: 'Hoden', r: 'j_hoden', pt: [196, 168], lab: [266, 172] },
+      hodensack: { n: 'Hodensack', r: 'j_lage', pt: [84, 186], lab: [44, 214] },
+      eichel: { n: 'Eichel', r: 'j_eichel', pt: [156, 216], lab: [250, 222] }
+    }, draw: function (hl) {
+      return '<path class="sx-tube' + hl('samenleiter') + '" d="M104 150 Q92 72 132 74 Q146 78 150 98"></path><path class="sx-tube' + hl('samenleiter') + '" d="M196 150 Q208 72 168 74 Q154 78 150 98"></path>' +
+        '<circle class="sx-bl' + hl('harnblase') + '" cx="150" cy="42" r="26"></circle>' +
+        '<path class="sx-sack' + hl('hodensack') + '" d="M128 150 Q126 202 104 200 Q78 198 82 156 Q86 136 104 140 M172 150 Q174 202 196 200 Q222 198 218 156 Q214 136 196 140"></path>' +
+        '<ellipse class="sx-ov' + hl('hoden') + '" cx="104" cy="168" rx="15" ry="19"></ellipse><ellipse class="sx-ov' + hl('hoden') + '" cx="196" cy="168" rx="15" ry="19"></ellipse>' +
+        '<path class="sx-skin' + hl('penis') + '" d="M136 108 V196 H164 V108"></path>' +
+        '<path class="sx-eich' + hl('eichel') + '" d="M134 196 Q134 224 150 226 Q166 224 166 196 Z"></path>' +
+        '<path class="sx-ur' + hl('harnroehre') + '" d="M150 68 V222"></path>';
+    } },
+    baby: { hint: 'Von außen nach innen: Gebärmutter → Fruchtblase → Fruchtwasser → Fötus. Oben an der Seite der Mutterkuchen.', parts: {
+      gebaer: { n: 'Gebärmutter', r: 's_gm', pt: [104, 24], lab: [44, 12] },
+      fblase: { n: 'Fruchtblase', r: 's_blase', pt: [52, 118], lab: [40, 196] },
+      fwasser: { n: 'Fruchtwasser', r: 's_blase', pt: [82, 92], lab: [52, 58] },
+      plazenta: { n: 'Mutterkuchen (Plazenta)', sn: 'Plazenta', r: 's_plaz', pt: [236, 92], lab: [266, 32] },
+      nabel: { n: 'Nabelschnur', r: 's_nabel', pt: [200, 112], lab: [262, 156] },
+      foetus: { n: 'Fötus', r: 's_foet', pt: [150, 118], lab: [250, 214] }
+    }, draw: function (hl) {
+      return '<ellipse class="sx-ut' + hl('gebaer') + '" cx="150" cy="122" rx="122" ry="106"></ellipse>' +
+        '<ellipse class="sx-bag' + hl('fblase') + '" cx="150" cy="124" rx="100" ry="86"></ellipse>' +
+        (hl('fwasser') ? '<ellipse class="sx-hlw" cx="82" cy="92" rx="22" ry="18"></ellipse>' : '') +
+        '<path class="sx-sh' + hl('plazenta') + '" d="M196 46 Q246 60 250 122 Q236 96 200 72 Z"></path>' +
+        '<ellipse class="sx-skin' + hl('foetus') + '" cx="152" cy="116" rx="42" ry="32"></ellipse><circle class="sx-skin' + hl('foetus') + '" cx="114" cy="166" r="30"></circle>' +
+        '<path class="sx-limb" d="M128 142 Q140 150 152 146"></path><path class="sx-limb" d="M176 132 Q186 150 170 160"></path><path class="sx-eye" d="M102 172 q5 4 10 0"></path>' +
+        '<path class="sx-cord' + hl('nabel') + '" d="M226 84 q-16 4 -22 18 t-16 18 t-18 4"></path>';
+    } },
+    koerp: { hint: 'Zeig mit dem Finger auf deinen eigenen Körper: Wo ist diese Stelle?', parts: {
+      stirn: { n: 'Stirn', r: 'k_teile', pt: [150, 26], lab: [64, 18] },
+      kinn: { n: 'Kinn', r: 'k_teile', pt: [150, 60], lab: [236, 50] },
+      hals: { n: 'Hals', r: 'k_teile', pt: [150, 70], lab: [64, 70] },
+      brust: { n: 'Brust', r: 'k_teile', pt: [168, 96], lab: [252, 92] },
+      ellenbogen: { n: 'Ellenbogen', r: 'k_teile', pt: [92, 122], lab: [38, 120] },
+      bauchnabel: { n: 'Bauchnabel', r: 'k_teile', pt: [150, 132], lab: [250, 136] },
+      knie: { n: 'Knie', r: 'k_teile', pt: [129, 208], lab: [56, 204] },
+      fuss: { n: 'Fuß', r: 'k_teile', pt: [182, 250], lab: [252, 244] }
+    }, draw: function (hl) {
+      return '<path class="sx-limb sx-arm" d="M114 80 L92 122 L86 166"></path><path class="sx-limb sx-arm" d="M186 80 L208 122 L214 166"></path>' +
+        '<path class="sx-limb sx-arm" d="M134 158 L129 208 L126 248"></path><path class="sx-limb sx-arm" d="M166 158 L171 208 L174 248"></path>' +
+        '<path class="sx-limb" d="M126 250 L112 252 M174 250 L188 252"></path>' +
+        '<path class="sx-skin" d="M143 62 V74 H157 V62"></path>' +
+        '<path class="sx-skin" d="M112 76 Q150 68 188 76 L180 164 L120 164 Z"></path>' +
+        '<circle class="sx-dotb" cx="134" cy="96" r="2"></circle><circle class="sx-dotb" cx="166" cy="96" r="2"></circle><circle class="sx-dotb" cx="150" cy="132" r="2"></circle>' +
+        '<circle class="sx-skin" cx="150" cy="38" r="24"></circle><path class="sx-eye" d="M140 36 q3 2 6 0 M154 36 q3 2 6 0 M144 48 q6 5 12 0"></path>';
+    } }
+  };
+  function sxSetSvg(set, o) {
+    o = o || {}; var S = SX_SETS[set];
+    var hl = function (k) { return o.hl === k ? ' sx-hl' : ''; };
+    var s = '<svg class="ex-svg sx-svg" viewBox="0 0 300 260" style="max-width:330px" aria-hidden="true">' + S.draw(hl);
+    if (o.all) Object.keys(S.parts).forEach(function (k) { var P = S.parts[k]; s += sxLab(P.pt, P.lab, P.sn || P.n, true); });
+    else if (o.hl) s += sxLab(S.parts[o.hl].pt, S.parts[o.hl].lab, '?');
+    else if (o.letters) Object.keys(o.letters).forEach(function (k) { var P = S.parts[k]; s += sxLab(P.pt, P.lab, o.letters[k]); });
+    return s + '</svg>';
   }
   /* Zwillinge als Bild: links ein Ei + eine Samenzelle → teilt sich · rechts zwei Eier + zwei Samenzellen */
   function sxSperm(x, y) { return '<path class="sx-sp" d="M' + x + ' ' + y + ' q-8 -6 -14 0 t-14 0 t-12 0"></path><ellipse class="sx-sph" cx="' + (x + 3) + '" cy="' + y + '" rx="5" ry="3.5"></ellipse>'; }
@@ -5048,6 +5257,25 @@ window.EULE = (function () {
       return SU({ type: type, key: 'sxbl-' + t, items: [SX_PARTS[t].r], q: '<b>Welcher Buchstabe zeigt: ' + SX_PARTS[t].n + '?</b>', vis: sxOrgans({ letters: L }),
         opts: fixedOpts(['A', 'B', 'C', 'D'], L[t]), grid2: true, center: true, hint: SX_FAKT[SX_PARTS[t].r], ex: '<b>' + L[t] + '</b> zeigt ' + SX_PARTS[t].n + '. ' + SX_FAKT[SX_PARTS[t].r] });
     }
+    if (it.f === 'pic') {
+      var S = SX_SETS[it.set], pk = Object.keys(S.parts);
+      if (Math.random() < 0.6) {
+        var k2 = pk[pickByRegel(pk, function (x) { return [S.parts[x].r]; })], P2 = S.parts[k2];
+        var wrong = shuffle(pk.filter(function (x) { return x !== k2 && S.parts[x].n !== P2.n; })).slice(0, 3).map(function (x) { return S.parts[x].n; });
+        return SU({ type: type, key: 'sxp-' + it.set + '-' + k2, items: [P2.r], q: '<b>Bild beschriften:</b> Was zeigt das Fragezeichen?', vis: sxSetSvg(it.set, { hl: k2 }),
+          opts: opts(P2.n, wrong), hint: S.hint, ex: 'Das ist <b>' + P2.n + '</b>. ' + SX_FAKT[P2.r] });
+      }
+      var four2 = shuffle(pk).slice(0, 4), L2 = {}, t2 = pick(four2);
+      four2.forEach(function (x, j) { L2[x] = 'ABCD'[j]; });
+      return SU({ type: type, key: 'sxpl-' + it.set + '-' + t2, items: [S.parts[t2].r], q: '<b>Welcher Buchstabe zeigt: ' + S.parts[t2].n + '?</b>', vis: sxSetSvg(it.set, { letters: L2 }),
+        opts: fixedOpts(['A', 'B', 'C', 'D'], L2[t2]), grid2: true, center: true, hint: S.hint, ex: '<b>' + L2[t2] + '</b> zeigt ' + S.parts[t2].n + '. ' + SX_FAKT[S.parts[t2].r] });
+    }
+    if (it.f === 'leb') {
+      var li = rnd(0, SX_LEB.length - 2), fw = Math.random() < 0.6, tgt = fw ? li + 1 : li, from = fw ? li : li + 1;
+      var oth = shuffle(SX_LEB.filter(function (x, n) { return n !== tgt && n !== from; })).slice(0, 2);
+      return SU({ type: type, key: 'sxl-' + from + (fw ? '+' : '-'), items: ['k_leb'], q: '<b>Lebensphasen: Was kommt direkt ' + (fw ? 'danach' : 'davor') + '?</b><br>' + SX_LEB[from],
+        opts: opts(SX_LEB[tgt], oth), hint: 'Vom Bauch der Mutter bis ins hohe Alter: Fötus → Säugling → Kleinkind → Schulkind → Jugendlicher → …', ex: (fw ? 'Danach: ' : 'Davor: ') + '<b>' + SX_LEB[tgt] + '</b><br>' + SX_FAKT.k_leb });
+    }
     if (it.f === 'wer') {
       var W = SX_WER[pickByRegel(SX_WER, function (x) { return [x[2]]; })];
       return SU({ type: type, key: 'sxw-' + W[0], items: [W[2]], q: '<b>Pubertät: Bei wem passiert das?</b><br>' + W[0], opts: fixedOpts(['Mädchen', 'Jungen', 'beide'], W[1]), grid3: true, center: true,
@@ -5087,8 +5315,8 @@ window.EULE = (function () {
         ex: e1 ? 'Eine Eizelle wird befruchtet und <b>teilt sich in zwei Teile</b>: <b>eineiige Zwillinge</b>. Sie haben eine Fruchtblase.' : '<b>Zwei Eizellen</b> werden von zwei Samenzellen befruchtet: <b>zweieiige Zwillinge</b>. Jedes Baby hat eine eigene Fruchtblase.' });
     }
   }
-  function sxGen(type) { return function () { var L = SX[type], i = pickByRegel(L, function (x) { return x.r ? sxIds(x) : x.f === 'bild' ? ['o_gm', 'o_es', 'o_el', 'o_sch', 'o_sh'] : x.f === 'wer' || x.f === 'inn' ? ['p_beide', 'p_j_aus', 'p_m_aus', 'p_j_in', 'p_m_in'] : x.f === 'seq' ? ['b_renn', 'b_schw', 'b_versch', 'b_teil', 'b_nist'] : x.f === 'fot' ? ['f_7', 'f_4m', 'f_20', 'f_28', 'f_8m'] : ['z_ein', 'z_zwei', 'z_einG', 'z_zweiG']; }); return sxTask(type, L[i], i); }; }
-  ['sxo', 'sxp', 'sxy', 'sxf', 'sxz'].forEach(function (k) { GEN[k] = sxGen(k); });
+  function sxGen(type) { return function () { var L = SX[type], i = pickByRegel(L, function (x) { return x.r ? sxIds(x) : x.f === 'bild' ? ['o_gm', 'o_es', 'o_el', 'o_sch', 'o_sh'] : x.f === 'wer' || x.f === 'inn' ? ['p_beide', 'p_j_aus', 'p_m_aus', 'p_j_in', 'p_m_in'] : x.f === 'seq' ? ['b_renn', 'b_schw', 'b_versch', 'b_teil', 'b_nist'] : x.f === 'fot' ? ['f_7', 'f_4m', 'f_20', 'f_28', 'f_8m'] : x.f === 'pic' ? Object.keys(SX_SETS[x.set].parts).map(function (k) { return SX_SETS[x.set].parts[k].r; }) : x.f === 'leb' ? ['k_leb'] : ['z_ein', 'z_zwei', 'z_einG', 'z_zweiG']; }); return sxTask(type, L[i], i); }; }
+  ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk', 'sxz'].forEach(function (k) { GEN[k] = sxGen(k); });
 
   window.EULE_REGELN = { list: Object.assign({}, REGELN, SX_FAKT), stats: regelStats, level: regelLevel, record: recordRegeln };
 
@@ -5892,7 +6120,9 @@ window.EULE = (function () {
       { v: cardsHtml(['<b>Mädchen</b><span>Brust wächst</span><span>Hüften breiter</span><span>Taille sichtbar</span>', '<b>beide</b><span>fettigere Haut, Pickel</span><span>schwitzen leichter</span><span>Achsel- und Schamhaare</span>', '<b>Jungen</b><span>Bart</span><span>Schultern, Oberkörper breiter</span><span>Muskeln, Stimmbruch</span>'], 'c3'),
         x: 'Was man <b>von außen</b> sieht: In der Mitte steht, was bei <b>Mädchen und Jungen gleich</b> ist. Die Pubertät beginnt bei manchen mit <b>10</b>, bei anderen erst mit <b>16</b> Jahren.' },
       { v: cardsHtml(['<b>Mädchen innen</b><span>Eizellen reifen heran</span><span>erster Eisprung</span><span>erste Periodenblutung</span>', '<b>Jungen innen</b><span>Samenzellen werden produziert</span><span>erster Samenerguss</span>']),
-        x: 'Auch <b>im Inneren</b> verändert sich etwas. Das sieht man nicht von außen.' }
+        x: 'Auch <b>im Inneren</b> verändert sich etwas. Das sieht man nicht von außen.' },
+      { v: cardsHtml(['<b>Östrogen</b><span>weibliches Geschlechtshormon</span>', '<b>Testosteron</b><span>männliches Geschlechtshormon</span>', '<b>Jungen</b><span>kommen meist etwas später in die Pubertät</span>', '<b>Erster Samenerguss</b><span>ab jetzt kann ein Junge ein Baby zeugen</span>']),
+        x: 'Merktrick: <b>Ö</b>strogen – wie <b>Ö</b>ma, also weiblich. <b>T</b>estosteron – wie <b>T</b>om, also männlich.' }
     ]; } };
     EXPL.sxy = { t: 'Der Menstruationszyklus', m: 'Eisprung etwa alle 28 Tage → ca. 4 Tage Wanderung → nicht befruchtet → Blutung ca. 3–6 Tage.', f: function () { return [
       { v: sxOrgans({ egg: [68, 104] }) + xrow([chip('1 · Eisprung', 'y', 1)]), x: 'Etwa <b>alle 28 Tage</b> löst sich ein Ei aus dem Eierstock. Das ist der <b>Eisprung</b>. Die Schleimhaut in der Gebärmutter wird dick und gut durchblutet.' },
@@ -5908,7 +6138,30 @@ window.EULE = (function () {
       { v: xrow([wrapAni(sxCells(1), 0), arrow('', 1), wrapAni(sxCells(2), 1), arrow('', 2), wrapAni(sxCells(4), 2), arrow('', 3), wrapAni(sxCells(8), 3)]),
         x: 'Die Zelle teilt sich immer wieder: aus <b>1</b> werden <b>2</b>, aus 2 werden <b>4</b>, aus 4 werden <b>8</b> … So entsteht ein <b>Zellhaufen</b>. Er wandert in die Gebärmutter und <b>nistet sich in der Schleimhaut ein</b>.' },
       { v: cardsHtml(SX_FOT.map(function (z) { return '<b>' + cap(z[0]) + '</b><span>' + z[1] + '</span>'; }), 'c2'),
-        x: 'Das Baby wächst in der <b>Fruchtblase</b> und wird über die <b>Plazenta (Mutterkuchen)</b> und die <b>Nabelschnur</b> ernährt. Nach etwa <b>9 Monaten</b> wird es geboren.' }
+        x: 'Das Baby wächst in der <b>Fruchtblase</b> und wird über die <b>Plazenta (Mutterkuchen)</b> und die <b>Nabelschnur</b> ernährt. Nach etwa <b>9 Monaten</b> wird es geboren.' },
+      { v: '<div class="xstack c">' + chip('Penis wird stärker durchblutet, groß und steif', 'ek wrap', 0) + arrow('', 1) + chip('Orgasmus → Samenerguss', 'b wrap', 1) + arrow('', 2) + chip('Samenzellen schwimmen in den Eileiter', 'b wrap', 2) + arrow('', 3) + chip('Ist dort eine Eizelle: Befruchtung', 'g wrap', 3) + '</div>',
+        x: 'Das nennt man <b>Geschlechtsverkehr</b>, <b>Sex haben</b> oder <b>miteinander schlafen</b>. Um ein Kind zu bekommen, muss man nicht verheiratet sein.' }
+    ]; } };
+    EXPL.sxj = { t: 'Der Junge', m: 'Penis = Schaft + Eichel. Die Vorhaut schützt die Eichel. Samenzellen: Hoden → Samenleiter → Harnröhre.', f: function () { return [
+      { v: sxSetSvg('jung', { all: true }), x: 'So sieht es <b>beim Jungen</b> aus. Im <b>Hodensack</b> liegen die zwei <b>Hoden</b>. Dort werden die <b>Samenzellen</b> produziert. Oben ist die <b>Harnblase</b> mit dem Urin.' },
+      { v: xrow([chip('Hoden', 'b', 0), arrow('', 1), chip('Samenleiter', 'r', 1), arrow('', 2), chip('Harnröhre', 'y', 2), arrow('', 3), chip('Öffnung an der Eichel', 'ek', 3)]),
+        x: 'Der <b>Weg der Samenzellen</b>. Beim kleinen Jungen kommt aus der Öffnung nur <b>Urin</b>. Bei Männern kann auch <b>Samenflüssigkeit</b> herauskommen. Urin und Samenflüssigkeit <b>mischen sich nie</b>.' },
+      { v: cardsHtml(['<b>Schaft</b><span>der lange Teil des Penis</span>', '<b>Eichel</b><span>vorderes Ende, sehr empfindlich</span>', '<b>Vorhaut</b><span>schützt die Eichel</span>'], 'c3'),
+        x: 'Der <b>Penis besteht aus Schaft und Eichel</b>. An der Spitze der Eichel ist eine kleine Öffnung.' }
+    ]; } };
+    EXPL.sxs = { t: 'Das Baby im Bauch', m: 'Embryo → ab der 10. Woche Fötus. Fruchtblase mit Fruchtwasser schützt. Nabelschnur bringt Sauerstoff und Nahrung vom Mutterkuchen.', f: function () { return [
+      { v: sxSetSvg('baby', { all: true }), x: 'Von außen nach innen: <b>Gebärmutter</b> → <b>Fruchtblase</b> → <b>Fruchtwasser</b> → <b>Fötus</b>. An der Seite der Gebärmutter wächst der <b>Mutterkuchen (Plazenta)</b>. Die <b>Nabelschnur</b> verbindet ihn mit dem Baby.' },
+      { v: xrow([chip('befruchtetes Ei', 'y', 0), arrow('', 1), chip('Embryo', 'g', 1), arrow('ab 10. Woche', 2), chip('Fötus', 'b', 2)]),
+        x: 'Am Anfang heißt das Baby <b>Embryo</b>. Nach der <b>10. Schwangerschaftswoche</b> heißt es <b>Fötus</b>. Die Gebärmutter ist erst so groß wie eine <b>Faust</b> und dehnt sich aus wie ein <b>Luftballon</b>.' },
+      { v: cardsHtml(['<b>Fruchtblase + Fruchtwasser</b><span>schützen vor Verletzungen und Stößen</span>', '<b>Mutterkuchen</b><span>versorgt den Fötus</span>', '<b>Nabelschnur</b><span>bringt Sauerstoff und Nahrung</span>', '<b>Bauchnabel</b><span>hier warst du mit deiner Mutter verbunden</span>']),
+        x: 'Schau mal auf deinen <b>Bauchnabel</b>: Da war früher deine Nabelschnur!' }
+    ]; } };
+    EXPL.sxk = { t: 'Körper, Körperpflege und Lebensphasen', m: 'Mädchen und Jungen unterscheiden sich durch die Geschlechtsorgane. In der Pubertät ist Körperpflege besonders wichtig.', f: function () { return [
+      { v: sxSetSvg('koerp', { all: true }), x: 'Diese Körperteile haben <b>Mädchen und Jungen gleich</b>. Unterschiedlich sind nur die <b>Geschlechtsorgane</b>: Scheide – Penis und Hodensack.' },
+      { v: cardsHtml(['<b>Pickel</b><span>Haut macht viel Talg (Fett)</span><span>Tipp: Gesicht waschen und pflegen</span>', '<b>fettige Haare</b><span>auch durch Talg</span><span>Tipp: öfter Haare waschen</span>', '<b>Schweiß</b><span>Achseln, Geschlechtsorgane</span><span>Tipp: gründlich waschen, Deo, frische Kleidung</span>'], 'c3'),
+        x: 'In der Pubertät ist <b>Körperpflege</b> besonders wichtig. Das war auch das Lösungswort im Kreuzworträtsel!' },
+      { v: '<div class="xstack c">' + SX_LEB.map(function (z, i) { return chip((i + 1) + ' · ' + z, i < 4 ? 'y wrap' : i < 5 ? 'g wrap' : 'b wrap', i); }).join('') + '</div>',
+        x: 'Die <b>Lebensphasen</b> der Reihe nach – vom Bauch der Mutter bis zum älteren Menschen.' }
     ]; } };
     EXPL.sxz = { t: 'Eineiig oder zweieiig?', m: 'Eineiig: EINE Eizelle teilt sich – gleiche DNA, immer gleiches Geschlecht. Zweieiig: ZWEI Eizellen – wie Geschwister.', f: function () { return [
       { v: xrow([xg(sxTwins(true, true) + chip('eineiig', 'g')), xg(sxTwins(false, true) + chip('zweieiig', 'b'))]),
@@ -7377,12 +7630,12 @@ window.EULE = (function () {
     stw: 'Stellenwerte', rund: 'Runden', zstr: 'Zahlenstrahl', folge: 'Zahlenfolgen', sadd: 'Schriftlich plus', ssub: 'Schriftlich minus', smul: 'Schriftlich mal', sdiv: 'Schriftlich geteilt', ueb: 'Überschlagen',
     kst: 'Stellentafel', kbu: 'Bündeln', kze: 'Zerlegen & Zusammensetzen', kwo: 'Zahlwörter', kvg: 'Größer, kleiner, gleich', kor: 'Ordnen', kre: 'Zahlen fortsetzen', kna: 'Nachbarzahlen', kra: 'Zahlenrätsel', kkr: 'Große Zahlen im Kopf', kei: 'Zahl suchen', kzs: 'Zahlenstrahl fein',
     mvn: 'Vorgänger & Nachfolger', mzw: 'Zahlwörter bis 1 Million', mdik: 'Zahlendiktat', mkr: 'Kreis & Zirkel', sbr: 'Baderegeln: Situationen', sbk: 'Baderegeln ankreuzen', sbl: 'Baderegeln: Lückentext',
-    sxo: 'Körper & Geschlechtsorgane', sxp: 'Pubertät', sxy: 'Menstruationszyklus', sxf: 'Befruchtung & Baby', sxz: 'Zwillinge',
+    sxo: 'Körper & Geschlechtsorgane', sxp: 'Pubertät', sxy: 'Menstruationszyklus', sxf: 'Befruchtung & Geschlechtsverkehr', sxj: 'Der Junge', sxs: 'Baby im Bauch', sxk: 'Körperpflege & Lebensphasen', sxz: 'Zwillinge',
     lkk: 'Komma → kleine Einheit', lkg: 'Mit Komma schreiben', lkm: 'm und cm ↔ Komma', lkw: 'Welche Schreibweise?', lkv: 'Längen vergleichen', lkr: 'Rechnen mit Längen',
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
-    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxp', 'sxy', 'sxf', 'sxz'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr'] },
+    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
     { n: 'Rechenpakete', t: ['pk1', 'pk2'] }, { n: 'Die Uhr', t: ['uhr', 'uhrw', 'zsp', 'zum'] }, { n: 'Längen und Gewichte', t: ['len', 'gew', 'kom', 'cmp'] },
@@ -7470,14 +7723,17 @@ window.EULE = (function () {
       { id: 'muhoer', n: 'Hör-Rätsel', t: ['mhoer'], len: 8 }
     ],
     su: [
-      { id: 'sxtest', n: 'Training: Sexualkunde', ka: true, len: 15, t: ['sxo', 'sxo', 'sxo', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxy', 'sxf', 'sxf', 'sxf', 'sxz', 'sxz'] },
+      { id: 'sxtest', n: 'Training: Sexualkunde', ka: true, len: 15, t: ['sxo', 'sxo', 'sxj', 'sxj', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxf', 'sxf', 'sxs', 'sxs', 'sxk', 'sxk'] },
       { id: 'sxkarten', n: 'Sexualkunde-Karten', cards: true, deck: 'sx', t: [] },
-      { id: 'sxprobe1', n: 'Sexualkunde-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 15, t: ['sxo', 'sxo', 'sxo', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxy', 'sxf', 'sxf', 'sxf', 'sxz', 'sxz', 'sxz'] },
-      { id: 'sxprobe2', n: 'Sexualkunde-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['sxo', 'sxo', 'sxo', 'sxo', 'sxp', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxy', 'sxy', 'sxf', 'sxf', 'sxf', 'sxf', 'sxz', 'sxz', 'sxz', 'sxz'] },
+      { id: 'sxprobe1', n: 'Sexualkunde-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 16, t: ['sxo', 'sxo', 'sxo', 'sxj', 'sxj', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxf', 'sxf', 'sxs', 'sxs', 'sxk', 'sxk'] },
+      { id: 'sxprobe2', n: 'Sexualkunde-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 21, t: ['sxo', 'sxo', 'sxo', 'sxj', 'sxj', 'sxj', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxy', 'sxf', 'sxf', 'sxf', 'sxs', 'sxs', 'sxs', 'sxk', 'sxk', 'sxk'] },
       { id: 'sxkoerper', n: 'Körper & Geschlechtsorgane', len: 12, t: ['sxo'] },
       { id: 'sxpub', n: 'Pubertät', len: 12, t: ['sxp'] },
       { id: 'sxzyklus', n: 'Menstruationszyklus', len: 12, t: ['sxy'] },
-      { id: 'sxbaby', n: 'Befruchtung & Baby', len: 12, t: ['sxf'] },
+      { id: 'sxbaby', n: 'Befruchtung & Geschlechtsverkehr', len: 12, t: ['sxf'] },
+      { id: 'sxjunge', n: 'Der Junge', len: 12, t: ['sxj'] },
+      { id: 'sxbauch', n: 'Baby im Bauch', len: 12, t: ['sxs'] },
+      { id: 'sxpflege', n: 'Körperpflege & Lebensphasen', len: 12, t: ['sxk'] },
       { id: 'sxzwill', n: 'Zwillinge', len: 8, t: ['sxz'] },
       { id: 'sutest', n: 'Baderegeln (Test vorbei)', ka: true, len: 15, t: ['sbk', 'sbk', 'sbk', 'sbk', 'sbl', 'sbl', 'sbl', 'sbl', 'sbr', 'sbr'] },
       { id: 'sukarten', n: 'Karteikarten-Check', cards: true, deck: 'su', t: [] },
@@ -8527,14 +8783,26 @@ window.EULE = (function () {
     { id: 'b6', c: 'baby', q: 'Der Fötus: bis Woche 28? ab dem 8. Monat?', a: 'Purzelbäume, Daumen lutschen, Augen öffnen. Vollständig entwickelt, dreht sich mit dem Kopf nach unten.' },
     { id: 'b7', c: 'baby', q: 'Wie nennt man Geschlechtsverkehr noch? Was ist ein Samenerguss?', a: 'Sex haben oder miteinander schlafen. Beim Samenerguss kommen die Samenzellen aus dem Penis.' },
     { id: 'b8', c: 'baby', q: 'Muss man verheiratet sein, um ein Kind zu bekommen?', a: 'Nein. Und etwa neun Monate nach der Befruchtung wird das Baby geboren.' },
-    { id: 'z1', c: 'zwill', q: 'Wie entstehen eineiige Zwillinge?', a: 'Eine befruchtete Eizelle teilt sich in zwei Teile. Eine Fruchtblase, gleiche Plazenta.' },
-    { id: 'z2', c: 'zwill', q: 'Was ist bei eineiigen Zwillingen immer gleich?', a: 'Die DNA (Erbinformation) und das Geschlecht. Sie sind kaum zu unterscheiden.' },
-    { id: 'z3', c: 'zwill', q: 'Wie entstehen zweieiige Zwillinge?', a: 'Zwei Eizellen werden von zwei verschiedenen Samenzellen befruchtet. Jedes Baby hat eine eigene Fruchtblase und Plazenta.' },
-    { id: 'z4', c: 'zwill', q: 'Ein Junge und ein Mädchen als Zwillinge – eineiig oder zweieiig?', a: 'Zweieiig. Sie sehen sich ähnlich wie Geschwister.' }
+    { id: 'j1', c: 'junge', q: 'Woraus besteht der Penis? Was schützt die Eichel?', a: 'Aus Schaft und Eichel. Die Eichel ist sehr empfindlich und wird durch die Vorhaut geschützt.' },
+    { id: 'j2', c: 'junge', q: 'Was liegt im Hodensack? Was passiert dort?', a: 'Zwei kleine Kugeln: die Hoden. Dort werden die Samenzellen produziert.' },
+    { id: 'j3', c: 'junge', q: 'Welchen Weg nehmen die Samenzellen?', a: 'Hoden → Samenleiter → Harnröhre → Öffnung an der Spitze der Eichel.' },
+    { id: 'j4', c: 'junge', q: 'Was kommt aus der Öffnung an der Eichel?', a: 'Beim kleinen Jungen nur Urin. Bei Männern auch Samenflüssigkeit mit den Samenzellen. Beides mischt sich nie.' },
+    { id: 'p7', c: 'pub', q: 'Wie heißen die Geschlechtshormone?', a: 'Weiblich: Östrogen. Männlich: Testosteron.' },
+    { id: 'p8', c: 'pub', q: 'Wer kommt meist später in die Pubertät? Ab wann kann ein Junge ein Baby zeugen?', a: 'Die Jungen. Ab dem ersten Samenerguss.' },
+    { id: 'y8', c: 'zyklus', q: 'Wie viele Eianlagen sind in den Eierstöcken?', a: 'An die 400 000.' },
+    { id: 'b9', c: 'baby', q: 'Was passiert beim Geschlechtsverkehr?', a: 'Der Penis wird stärker durchblutet, groß und steif. Der Mann führt ihn in die Scheide. Beim Orgasmus kommt es zum Samenerguss. Die Samenzellen schwimmen in den Eileiter.' },
+    { id: 's1', c: 'bauch', q: 'Embryo oder Fötus?', a: 'Am Anfang heißt das Baby Embryo. Nach der 10. Schwangerschaftswoche heißt es Fötus.' },
+    { id: 's2', c: 'bauch', q: 'Wie groß ist die Gebärmutter?', a: 'Ungefähr so groß wie eine Faust. Sie dehnt sich aus wie ein Luftballon.' },
+    { id: 's3', c: 'bauch', q: 'Was schützt den Fötus vor Stößen?', a: 'Die Fruchtblase. Sie ist mit Fruchtwasser gefüllt.' },
+    { id: 's4', c: 'bauch', q: 'Mutterkuchen und Nabelschnur: Was machen sie?', a: 'Der Mutterkuchen (Plazenta) wächst an der Seite der Gebärmutter und versorgt den Fötus. Durch die Nabelschnur bekommt er Sauerstoff und Nahrung.' },
+    { id: 's5', c: 'bauch', q: 'Was ist der Bauchnabel?', a: 'Die Stelle, wo man mit seiner Mutter durch die Nabelschnur verbunden war.' },
+    { id: 'h1', c: 'pflege', q: 'Deine Tipps: Pickel, fettige Haare, Schweiß?', a: 'Gesicht waschen und pflegen. Öfter Haare waschen. Gründlich waschen, Deo, frische Kleidung.' },
+    { id: 'h2', c: 'pflege', q: 'Worin unterscheiden sich Mädchen und Jungen?', a: 'In den Geschlechtsorganen: Mädchen Scheide, Jungen Penis und Hodensack. Alles andere (Stirn, Knie, Bauchnabel …) haben beide.' },
+    { id: 'h3', c: 'pflege', q: 'Nenne die Lebensphasen der Reihe nach.', a: 'Fötus → Säugling → Kleinkind → Schulkind → Jugendlicher → junger Erwachsener → Erwachsener mittleren Alters → Erwachsener im fortgeschrittenen Alter → älterer Mensch.' },
   ];
   var FCK = { st: 'eule-karten', run: 'eule-karten-runde', cat: 'eule-karten-thema' };
   var DECKS = {
-    sx: { cards: FC_SX, cat: { koerper: 'Körper', pub: 'Pubertät', zyklus: 'Zyklus', baby: 'Vom Ei zum Baby', zwill: 'Zwillinge' }, sfx: '-sx', badge: 'sach1', intro: function (n) { return 'Für die Sachunterricht-Arbeit Sexualkunde: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini ist stolz auf dich!' },
+    sx: { cards: FC_SX, cat: { koerper: 'Körper', junge: 'Der Junge', pub: 'Pubertät', zyklus: 'Zyklus', baby: 'Vom Ei zum Baby', bauch: 'Baby im Bauch', pflege: 'Pflege & Lebensphasen' }, sfx: '-sx', badge: 'sach1', intro: function (n) { return 'Für die Sachunterricht-Arbeit Sexualkunde: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini ist stolz auf dich!' },
     su: { cards: FC_SU, cat: { bade: 'Baderegeln', bad2: 'Im Schwimmbad' }, sfx: '-su', badge: 'sach1', intro: function (n) { return 'Zum Sachtest Schwimmen: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini springt vor Freude ins Wasser!' },
     mu: { cards: FC, cat: FC_CAT, sfx: '', badge: 'musik1', intro: function (n) { return 'Zum Musiktest: alles aus deinem Heft auf ' + n + ' Karten.'; }, cheer: 'Fini klatscht im Takt!' },
     en: { cards: FC_EN, cat: { tiere: 'Wild animals', farben: 'Colours', zahlen: 'Zahlen 1–10', saetze: 'Sätze' }, sfx: '-en', badge: 'englisch1', intro: function (n) { return 'Zum Englischtest am Freitag: Deutsch lesen, Englisch laut sagen und auf einen Zettel schreiben. ' + n + ' Karten.'; }, cheer: 'Fini sagt: Well done!' },
@@ -8824,7 +9092,7 @@ window.EULE = (function () {
   function R0(topic) { var d = planLog(), n = 0; Object.keys(d).forEach(function (k) { n += d[k][topic] ? 1 : 0; }); return n; }
   /* Sexualkunde: das Kapitel, das am wenigsten sitzt */
   function sxWeakest() {
-    var st = loadStats(), map = { sxo: 'sxkoerper', sxp: 'sxpub', sxy: 'sxzyklus', sxf: 'sxbaby', sxz: 'sxzwill' }, rank = { weak: 0, 'new': 1, ok: 2, good: 3 }, best = 'sxtest', br = 9;
+    var st = loadStats(), map = { sxo: 'sxkoerper', sxj: 'sxjunge', sxp: 'sxpub', sxy: 'sxzyklus', sxf: 'sxbaby', sxs: 'sxbauch', sxk: 'sxpflege' }, rank = { weak: 0, 'new': 1, ok: 2, good: 3 }, best = 'sxtest', br = 9;
     Object.keys(map).forEach(function (t) { var r = rank[levelOf(st[t])]; if (r == null) r = 1; if (r < br) { br = r; best = map[t]; } });
     return br >= 3 ? 'sxtest' : best;
   }
@@ -9016,21 +9284,24 @@ window.EULE = (function () {
       bonus.push(['Musik-Karteikarten', 'mkarten']);
     } else bonus.push(['Musik', 'mumix']);
     /* Sachunterricht: Sexualkunde – Lernplan bis zur Arbeit: jeden Tag ein Kapitel, die letzten zwei Tage Probearbeiten mit Note und das wackligste Kapitel */
-    var SXC = [['sxkoerper', 'Bild beschriften, Lückentext wie im Heft', 10], ['sxpub', 'Was verändert sich bei Mädchen, Jungen, beiden?', 10], ['sxzyklus', 'Eisprung, Wanderung, Periode', 10], ['sxbaby', 'Wettrennen, Zellteilung, Fötus im Bauch', 10], ['sxzwill', 'Eineiig oder zweieiig?', 5]];
+    /* [Thema, Beschreibung, Minuten, Tage vor der Arbeit]. Emilia war krank – deshalb ab Fr 4.12. (5 Tage vorher) zwei bis drei Kapitel pro Tag. */
+    var SXC = [['sxkoerper', 'Bild beschriften, Lückentext wie im Heft', 10, 6], ['sxjunge', 'Schaft, Eichel, Vorhaut, Samenleiter – mit Bild', 8, 5], ['sxpflege', 'Körperteile, Pflege-Tipps, Lebensphasen', 8, 5],
+      ['sxpub', 'Mädchen, Jungen, beide? Hormone, Rätsel', 10, 4], ['sxzyklus', 'Eisprung, Wanderung, Periode', 8, 4], ['sxbaby', 'Wettrennen, Befruchtung, Geschlechtsverkehr', 8, 3], ['sxbauch', 'Embryo, Fötus, Fruchtblase, Nabelschnur', 8, 3]];
     if (near('su', 2)) {
       var ps = nextProbe(['sxprobe1', 'sxprobe2'], dn), tps = topicById(ps.id), wk = sxWeakest();
       items.push({ s: 'su', d: D.su, title: 'Sachunterricht: ' + tps.n.replace(' · ', ' – ') + (ps.again ? ' noch einmal' : ''), sub: 'Wie in der Arbeit: ohne Tipps, mit Note · ca. 15 Min', min: 15, done: ps.done, btn: ps.done ? 'Nochmal' : 'Schreiben', topic: ps.id });
       items.push({ s: 'su', d: D.su, title: 'Sachunterricht: Wackliges festigen – ' + topicById(wk).n, sub: 'Das Kapitel, das noch am wenigsten sitzt · ca. 5 Min', min: 5, done: !!L[wk], btn: L[wk] ? 'Nochmal' : 'Los', topic: wk });
       bonus.push(['Sexualkunde-Karten', 'sxkarten']);
     } else if (D.su !== null && D.su >= 3 && D.su <= 6) {
-      /* 6 Tage vorher: Körper · 5: Pubertät · 4: Zyklus · 3: Befruchtung & Baby + Zwillinge.
-         Fällt ein Tag aus (z. B. Geschichten-Tag), wird das Kapitel am nächsten Tag nachgeholt. */
-      var upto = D.su === 3 ? 4 : 6 - D.su, shown = 0;
-      for (var ci = 0; ci <= upto && shown < 3; ci++) {
-        var cp = SXC[ci], before = R0(cp[0]) - (L[cp[0]] ? 1 : 0);
+      /* Jedes Kapitel hat seinen Tag. Was an einem früheren Tag liegen geblieben ist (z. B. krank), wird nachgeholt – höchstens 3 Kapitel am Tag. */
+      var shown = 0;
+      for (var ci = 0; ci < SXC.length && shown < 3; ci++) {
+        var cp = SXC[ci];
+        if (cp[3] < D.su) continue;
+        var before = R0(cp[0]) - (L[cp[0]] ? 1 : 0);
         if (before > 0) continue;
         shown++;
-        items.push({ s: 'su', d: D.su, title: 'Sachunterricht: ' + topicById(cp[0]).n + (ci < 6 - D.su && !(D.su === 3 && ci === 4) ? ' (nachholen)' : ''), sub: cp[1] + ' · 1 Runde · ca. ' + cp[2] + ' Min', min: cp[2], done: !!L[cp[0]], btn: L[cp[0]] ? 'Nochmal' : 'Los', topic: cp[0] });
+        items.push({ s: 'su', d: D.su, title: 'Sachunterricht: ' + topicById(cp[0]).n + (cp[3] > D.su ? ' (nachholen)' : ''), sub: cp[1] + ' · 1 Runde · ca. ' + cp[2] + ' Min', min: cp[2], done: !!L[cp[0]], btn: L[cp[0]] ? 'Nochmal' : 'Los', topic: cp[0] });
       }
       if (!shown) items.push({ s: 'su', d: D.su, title: 'Sachunterricht: Training Sexualkunde', sub: 'Alle Kapitel gemischt · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-su'], btn: L['s-su'] ? 'Nochmal' : 'Los', topic: 'sxtest' });
       bonus.push(['Sexualkunde-Karten', 'sxkarten'], ['Sexualkunde gemischt', 'sxtest']);
@@ -9326,13 +9597,13 @@ window.EULE = (function () {
     d: [['Grammatik: Die 4 Fälle', ['genit', 'nomi', 'faelle']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
     mu: [['Für den Musiktest', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
-    su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxpub', 'sxzyklus', 'sxbaby', 'sxzwill']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
+    su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxjunge', 'sxpub', 'sxpflege', 'sxzyklus', 'sxbaby', 'sxbauch']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
     en: [['Fit für Klasse 5', ['k5mix', 'k5probe', 'k5karten']], ['Zahlen', ['k5zahl']], ['Wörter', ['k5tier', 'k5farb', 'k5schul', 'k5fam', 'k5tage']], ['Sätze', ['k5klasse', 'k5ich']], ['Grundschule: Safari Park', ['etest', 'ekarten', 'etiere', 'efarben', 'eschreib', 'elesen']]]
   };
   var FACH_DESC = {
     ka1m: 'Vorgänger & Nachfolger, Zahlwörter, Zahlendiktat, Kreis', zprobe1: 'Ohne Tipps, mit Note', zprobe2: 'Alles wie in der Arbeit, mit Note', zvn: 'Vorgänger, Nachfolger, Nachbarzahlen bis 1 Million', zzw: 'Zahlwörter lesen und selbst schreiben', zdik: 'Zahl anhören und mit Ziffern schreiben', kreis: 'Mittelpunkt, Radius, Durchmesser, Zirkel einstellen',
     sxtest: 'Alle Kapitel gemischt: Lückentext, Ankreuzen, Bild beschriften', sxkarten: 'Alles aus dem Heft zum Umdrehen', sxprobe1: 'Ohne Tipps, mit Note', sxprobe2: 'Alles wie in der Arbeit, mit Note',
-    sxkoerper: 'Gebärmutter, Eileiter, Eierstock, Scheide, Hoden – mit Bild', sxpub: 'Was verändert sich bei Mädchen, Jungen, beiden? Außen oder innen?', sxzyklus: 'Eisprung, Wanderung, Periode, Hygieneartikel', sxbaby: 'Wettrennen, Befruchtung, Zellteilung, Fötus', sxzwill: 'Eineiig oder zweieiig? Mit Bildern',
+    sxkoerper: 'Gebärmutter, Eileiter, Eierstock, Scheide, Hoden – mit Bild', sxjunge: 'Schaft, Eichel, Vorhaut, Hoden, Samenleiter – mit Bild', sxbauch: 'Embryo, Fötus, Fruchtblase, Fruchtwasser, Nabelschnur – mit Bild', sxpflege: 'Körperteile, Körperpflege-Tipps, Lebensphasen der Reihe nach', sxpub: 'Was verändert sich bei Mädchen, Jungen, beiden? Außen oder innen?', sxzyklus: 'Eisprung, Wanderung, Periode, Hygieneartikel', sxbaby: 'Wettrennen, Befruchtung, Zellteilung, Fötus', sxzwill: 'Eineiig oder zweieiig? Mit Bildern',
     lkom: 'km, m, cm, mm mit Komma – alles gemischt', lkumw: '3,05 m = ? cm und zurück', lkschreib: '3 m 5 cm = 3,05 m – die Null-Falle', lkvgl: '2,5 m ○ 205 cm', lkrech: 'Weitsprung, Wanderweg, Geschenkband', lkprobe: 'Ohne Tipps, mit Note',
     sutest: 'Ankreuzen, Lückentext, Situationen', sukarten: 'Alle Baderegeln zum Umdrehen', suprobe1: 'Ohne Tipps, mit Note', suprobe2: 'Alles wie im Test, mit Note', suank: 'Es können mehrere Antworten stimmen', suluecke: 'Das fehlende Wort selbst schreiben', subade: 'Situationen und Richtig oder falsch',
     ka: 'Zahlen bis 100 000: Stellenwerte, Runden, Zahlenstrahl', kaprobe: 'Wie eine echte Arbeit, mit 20 Aufgaben', mcheck: 'Knifflige Aufgaben zum Knobeln',
