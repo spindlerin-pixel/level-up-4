@@ -1713,7 +1713,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
         <p class="lv-legend" style="margin-bottom:6px">Was geübt wird, passend zum Teilrahmenplan Grundschule Rheinland-Pfalz:</p>
         <ul class="rlp">
           <li><b>Größen und Messen:</b> Geld, Zeit (Uhrzeit, Zeitspannen, Zeiteinheiten), Längen und Gewichte umwandeln, Kommaschreibweise.</li>
-          <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Im Tagesplan bis zu den Weihnachtsferien.</li>
+          <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Neu: Radwanderkarte aus dem Mathebuch (S. 65, Aufg. 2) – Wege über mehrere Orte zusammenrechnen, in km und m. Im Tagesplan bis zu den Weihnachtsferien.</li>
           <li><b>Deutsch – Die 4 Fälle (neu, Dez. 2026):</b> 3. Fall Dativ (Wem?): Dativ im Satz finden, die Wem-Frage aufschreiben, Dativ-Form wählen (dem Vater / der Tante / den Schafen), Sätze mit schenken, bringen, helfen, erzählen, Mehrzahl mit -n. Fälle-Mix (Nominativ, Genitiv, Dativ) und eine Fälle-Probe mit Note kurz vor der Deutscharbeit.</li>
           <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Geschlechtsverkehr und Samenerguss, der Junge (Schaft, Eichel, Vorhaut, Samenleiter, Harnröhre), Baby im Bauch (Embryo, Fötus, Fruchtblase, Fruchtwasser, Mutterkuchen, Nabelschnur, Bauchnabel), Hormone (Östrogen, Testosteron), Körperteile, Körperpflege und Lebensphasen. Laut Frau Hedtke NICHT dran: Zwillinge, typisch Jungs/typisch Mädchen, Gefühle. Lernplan: jeden Tag Kapitel (Liegengebliebenes wird nachgeholt), die letzten zwei Tage Probearbeiten mit Note.</li>
           <li><b>Zahlen und Operationen:</b> Rechenregeln (Klammer, Punkt vor Strich), Sachaufgaben mit mehreren Schritten.</li>
@@ -2303,6 +2303,76 @@ window.EULE = (function () {
     return { type: 'lkp', key: 'lkp-' + shown + style, inp: 'mc', p: {}, q: '<b>Welche Länge ist gleich lang?</b> <span class="expr">' + shown + '</span>', opts: opts(right, bad),
       hint: 'Wandle alles in m um. Bei km mit Komma: Komma 3 Stellen nach rechts. Fehlt eine Ziffer, fülle mit 0 auf.',
       ex: F.concat(F.indexOf(right) < 0 ? [right] : []).join(' = ') + ' – also <b>' + right + '</b>.' };
+  }
+
+  /* ---------- Radwanderkarte (Mathebuch S. 65, Aufg. 2, Dez. 2026): Wege über mehrere Orte zusammenrechnen ----------
+     So soll Emilia es ins Heft schreiben: jede Strecke als km und m, dann km und m getrennt addieren, 1 000 m = 1 km. */
+  var KA_ORT = { A: ['Altenburg', 78, 52], S: ['Spielplatz', 262, 40], F: ['Fischerhütte', 424, 96], H: ['Schutzhütte', 214, 156], E: ['Eiscafé', 66, 252], R: ['Reiterhof', 410, 252] };
+  var KA_WEG = [['A', 'S', 9500, '9 km 500 m'], ['S', 'F', 7500, '7 km 500 m', 0.36], ['A', 'H', 3000, '3 km'], ['A', 'E', 3800, '3,8 km'], ['E', 'H', 1500, '1 ½ km'],
+    ['H', 'F', 5500, '5 ½ km'], ['H', 'R', 6200, '6,2 km'], ['E', 'R', 8500, '8 km 500 m'], ['R', 'F', 1500, '1 ½ km']];
+  var KA_BUCH = [['A', 'S', 'F'], ['E', 'H', 'F'], ['H', 'A', 'S', 'F'], ['A', 'E', 'R', 'F']];
+  function kaWeg(a, b) { for (var i = 0; i < KA_WEG.length; i++) { var w = KA_WEG[i]; if ((w[0] === a && w[1] === b) || (w[0] === b && w[1] === a)) return w; } return null; }
+  function karteSvg(route) {
+    var on = {}, s = '<svg class="ex-svg" viewBox="0 0 480 300" role="img" aria-label="Radwanderkarte">';
+    s += '<rect x="2" y="2" width="476" height="296" rx="14" fill="#FBF3C8" stroke="#C9B25A" stroke-width="2"/>';
+    (route || []).forEach(function (p, i) { if (i) on[[route[i - 1], p].sort().join('')] = i; });
+    KA_WEG.forEach(function (w) {
+      var a = KA_ORT[w[0]], b = KA_ORT[w[1]], k = on[[w[0], w[1]].sort().join('')];
+      s += '<line x1="' + a[1] + '" y1="' + a[2] + '" x2="' + b[1] + '" y2="' + b[2] + '" stroke="' + (k ? '#E8763A' : '#8A7A55') + '" stroke-width="' + (k ? 7 : 3) + '" stroke-linecap="round"' + (k ? '' : ' stroke-dasharray="1 0"') + '/>';
+    });
+    KA_WEG.forEach(function (w) {
+      var a = KA_ORT[w[0]], b = KA_ORT[w[1]], f = w[4] || 0.5, mx = a[1] + (b[1] - a[1]) * f, my = a[2] + (b[2] - a[2]) * f, k = on[[w[0], w[1]].sort().join('')], tw = w[3].length * 6.6 + 12;
+      s += '<rect x="' + (mx - tw / 2) + '" y="' + (my - 11) + '" width="' + tw + '" height="20" rx="6" fill="' + (k ? '#E8763A' : '#FFFFFF') + '" stroke="' + (k ? '#B4511F' : '#8A7A55') + '" stroke-width="1.4"/>';
+      s += '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + (k ? '#FFFFFF' : '#23243A') + '" font-family="sans-serif">' + w[3] + '</text>';
+    });
+    Object.keys(KA_ORT).forEach(function (id) {
+      var o = KA_ORT[id], i = (route || []).indexOf(id), tw = o[0].length * 7.4 + 14, ty = o[2] > 150 ? o[2] + 16 : o[2] - 34;
+      s += '<circle cx="' + o[1] + '" cy="' + o[2] + '" r="9" fill="' + (i >= 0 ? '#E8763A' : '#FFFFFF') + '" stroke="#23243A" stroke-width="2.4"/>';
+      if (i >= 0) s += '<text x="' + o[1] + '" y="' + (o[2] + 4.5) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="sans-serif">' + (i + 1) + '</text>';
+      var tx = Math.min(476 - tw / 2, Math.max(4 + tw / 2, o[1]));
+      s += '<rect x="' + (tx - tw / 2) + '" y="' + ty + '" width="' + tw + '" height="20" rx="5" fill="#FFE27A" stroke="#B58A00" stroke-width="1.4"/>';
+      s += '<text x="' + tx + '" y="' + (ty + 14.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#23243A" font-family="sans-serif">' + o[0] + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function kaRoute() {
+    if (Math.random() < 0.35) return pick(KA_BUCH);
+    for (var n = 0; n < 200; n++) {
+      var len = pick([2, 2, 3, 3, 4]), r = [pick(Object.keys(KA_ORT))];
+      while (r.length <= len) {
+        var last = r[r.length - 1], nb = KA_WEG.filter(function (w) { return w[0] === last || w[1] === last; }).map(function (w) { return w[0] === last ? w[1] : w[0]; }).filter(function (x) { return r.indexOf(x) < 0; });
+        if (!nb.length) break;
+        r.push(pick(nb));
+      }
+      if (r.length === len + 1) return r;
+    }
+    return KA_BUCH[0];
+  }
+  function kaFrage(r) {
+    var N = function (id) { return KA_ORT[id][0]; };
+    var zu = function (id) { return id === 'A' ? 'nach Altenburg' : (id === 'S' || id === 'R' || id === 'E' ? 'zum ' : 'zur ') + N(id); };
+    var von = function (id) { return id === 'A' ? 'von Altenburg' : (id === 'S' || id === 'R' || id === 'E' ? 'vom ' : 'von der ') + N(id); };
+    var t = 'Wie weit ist es ' + von(r[0]) + ' ' + zu(r[1]);
+    for (var i = 2; i < r.length; i++) t += (i === r.length - 1 ? ' und weiter ' : ', weiter ') + zu(r[i]);
+    return t + '?';
+  }
+  function kaRechnung(r) {
+    var legs = [], sum = 0, kmS = 0, mS = 0;
+    for (var i = 1; i < r.length; i++) { var w = kaWeg(r[i - 1], r[i]); legs.push(w); sum += w[2]; kmS += Math.floor(w[2] / 1000); mS += w[2] % 1000; }
+    var mixed = legs.map(function (w) { return lkMix(w[2], KM); });
+    var sol = legs.map(function (w, i) { return KA_ORT[r[i]][0] + ' → ' + KA_ORT[r[i + 1]][0] + ': ' + w[3] + (lkMix(w[2], KM).replace(/\s/g, ' ') !== w[3] ? ' = ' + lkMix(w[2], KM) : ''); });
+    sol.push('Im Heft: ' + mixed.join(' + ') + ' = ?');
+    var mL = legs.filter(function (w) { return w[2] % 1000; });
+    sol.push('km zusammen: ' + legs.map(function (w) { return Math.floor(w[2] / 1000); }).join(' + ') + ' = ' + q(kmS, 'km') + (mS ? ' · m zusammen: ' + (mL.length > 1 ? mL.map(function (w) { return q(w[2] % 1000, 'm'); }).join(' + ') + ' = ' : '') + q(mS, 'm') + (mS >= 1000 ? ' = ' + lkMix(mS, KM) : '') : ''));
+    sol.push('Ergebnis: <b>' + lkMix(sum, KM) + '</b>' + (sum % 1000 ? ' = <b>' + fmt(sum / 1000) + NB + 'km</b>' : ''));
+    return { sum: sum, sol: sol };
+  }
+  function genLkwg() {
+    var r = kaRoute(), c = kaRechnung(r);
+    return { type: 'lkwg', key: 'lkwg-' + r.join(''), inp: 'num', unit: 'km', ans: c.sum / 1000, p: {},
+      q: '<b>Radwanderkarte:</b> ' + kaFrage(r) + '<br><small>Gib das Ergebnis in km an, z. B. 13,8.</small>', vis: karteSvg(r),
+      hint: 'Schreib jede Strecke als km und m: 1 ½ km = 1 km 500 m, 3,8 km = 3 km 800 m. Dann erst alle km, dann alle m zusammenzählen. 1 000 m sind 1 km.',
+      sol: c.sol };
   }
 
 
@@ -3897,7 +3967,7 @@ window.EULE = (function () {
     pk1: function () { return genPk(false); }, pk2: function () { return genPk(true); },
     uhr: genUhr, uhrw: genUhrWort, zsp: genZsp, zum: genZum,
     len: genLen, gew: genGew, kom: genKom, cmp: genCmp,
-    lkk: genLkk, lkg: genLkg, lkm: genLkm, lkw: genLkw, lkv: genLkv, lkr: genLkr, lkb: genLkb, lkrd: genLkrd, lke: genLke, lkp: genLkp,
+    lkk: genLkk, lkg: genLkg, lkm: genLkm, lkw: genLkw, lkv: genLkv, lkr: genLkr, lkb: genLkb, lkrd: genLkrd, lke: genLke, lkp: genLkp, lkwg: genLkwg,
     pvs: genPvs, kla: genKla, rzu: genRzu, kset: genKset, sach: genSach,
     verl: function () { return genRs('verl'); }, ablt: function () { return genRs('ablt'); }, vokal: function () { return genRs('vokal'); },
     slaut: function () { return genRs('slaut'); }, dass: function () { return genRs('dass'); }, gross: genGross,
@@ -6323,6 +6393,13 @@ window.EULE = (function () {
         x: '<b>Ergänzen zum vollen km:</b> Schau auf die m nach dem Komma: 850 m. Bis 1 000 m fehlen <b>150 m</b> = 0,150 km. Also 2,850 km + 0,150 km = <b>3 km</b>.' }
     ]; } };
     ['lkrd', 'lke'].forEach(function (k) { EXPL[k] = Object.assign({}, EXPL.lkb, { alias: true }); });
+    EXPL.lkwg = { t: 'Wege auf der Karte zusammenrechnen', m: 'Jede Strecke als km und m schreiben · km + km, m + m · 1 000 m = 1 km', f: function () { return [
+      { v: karteSvg(['A', 'E', 'R', 'F']), x: 'Fahr den Weg mit dem Finger ab: <b>Altenburg → Eiscafé → Reiterhof → Fischerhütte</b>. Schreib die Zahl an jedem Wegstück auf.' },
+      { v: '<div class="xstack c">' + chip('3,8 km = 3 km 800 m', 'ek wrap') + chip('8 km 500 m', 'ek wrap', 1) + chip('1 ½ km = 1 km 500 m', 'ek wrap', 2) + '</div>',
+        x: 'Schreib <b>alle Strecken gleich</b>: als km und m. Bei 3,8 km stehen nach dem Komma die m: 800 m. Ein halber km sind 500 m.' },
+      { v: '<div class="xstack c">' + chip('km: 3 + 8 + 1 = 12 km', 'y wrap') + chip('m: 800 + 500 + 500 = 1 800 m', 'y wrap', 1) + arrow('1 800 m = 1 km 800 m', 2) + chip('12 km + 1 km 800 m = 13 km 800 m', 'g wrap', 3) + '</div>',
+        x: 'Erst die <b>km</b> zusammen, dann die <b>m</b>. Sind es 1 000 m oder mehr, wird daraus 1 km. Ergebnis: <b>13 km 800 m = 13,8 km</b>.' }
+    ]; } };
 
     /* Fini erklärt: Sexualkunde */
     EXPL.sxo = { t: 'Die Geschlechtsorgane', m: 'Eierstock → Eileiter → Gebärmutter → Scheide. Beim Jungen entstehen die Samenzellen in den Hoden.', f: function () { return [
@@ -7849,11 +7926,11 @@ window.EULE = (function () {
     kst: 'Stellentafel', kbu: 'Bündeln', kze: 'Zerlegen & Zusammensetzen', kwo: 'Zahlwörter', kvg: 'Größer, kleiner, gleich', kor: 'Ordnen', kre: 'Zahlen fortsetzen', kna: 'Nachbarzahlen', kra: 'Zahlenrätsel', kkr: 'Große Zahlen im Kopf', kei: 'Zahl suchen', kzs: 'Zahlenstrahl fein',
     mvn: 'Vorgänger & Nachfolger', mzw: 'Zahlwörter bis 1 Million', mdik: 'Zahlendiktat', mkr: 'Kreis & Zirkel', sbr: 'Baderegeln: Situationen', sbk: 'Baderegeln ankreuzen', sbl: 'Baderegeln: Lückentext',
     sxo: 'Körper & Geschlechtsorgane', sxp: 'Pubertät', sxy: 'Menstruationszyklus', sxf: 'Befruchtung & Geschlechtsverkehr', sxj: 'Der Junge', sxs: 'Baby im Bauch', sxk: 'Körperpflege & Lebensphasen', sxz: 'Zwillinge',
-    lkk: 'Komma → kleine Einheit', lkg: 'Mit Komma schreiben', lkm: 'm und cm ↔ Komma', lkw: 'Welche Schreibweise?', lkv: 'Längen vergleichen', lkr: 'Rechnen mit Längen', lkb: '½ km und ¼ km', lkrd: 'Aschenbahn: Runden', lke: 'Zu vollen km ergänzen', lkp: 'Gleiche Längen finden',
+    lkk: 'Komma → kleine Einheit', lkg: 'Mit Komma schreiben', lkm: 'm und cm ↔ Komma', lkw: 'Welche Schreibweise?', lkv: 'Längen vergleichen', lkr: 'Rechnen mit Längen', lkb: '½ km und ¼ km', lkrd: 'Aschenbahn: Runden', lke: 'Zu vollen km ergänzen', lkp: 'Gleiche Längen finden', lkwg: 'Radwanderkarte: Wege',
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
-    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'fall'] },
+    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'fall'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
     { n: 'Rechenpakete', t: ['pk1', 'pk2'] }, { n: 'Die Uhr', t: ['uhr', 'uhrw', 'zsp', 'zum'] }, { n: 'Längen und Gewichte', t: ['len', 'gew', 'kom', 'cmp'] },
@@ -7871,8 +7948,9 @@ window.EULE = (function () {
   ];
   var TOPICS = {
     m: [
-      { id: 'lkom', n: 'Längen mit Komma', len: 12, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkb', 'lkb', 'lkrd', 'lke', 'lkp'] },
-      { id: 'lkkm', n: 'km und m wie im Arbeitsblatt', len: 12, t: ['lkb', 'lkb', 'lkb', 'lkrd', 'lkrd', 'lkrd', 'lke', 'lke', 'lkp', 'lkp', 'lkg', 'lkk'] },
+      { id: 'lkom', n: 'Längen mit Komma', len: 12, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkb', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg', 'lkwg'] },
+      { id: 'lkkm', n: 'km und m wie im Arbeitsblatt', len: 12, t: ['lkb', 'lkb', 'lkb', 'lkrd', 'lkrd', 'lkrd', 'lke', 'lke', 'lkp', 'lkp', 'lkg', 'lkk', 'lkwg', 'lkwg', 'lkwg'] },
+      { id: 'lkkarte', n: 'Radwanderkarte: Wege berechnen', len: 8, t: ['lkwg'] },
       { id: 'lkprobe', n: 'Längen-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['lkk', 'lkk', 'lkk', 'lkg', 'lkg', 'lkg', 'lkm', 'lkm', 'lkw', 'lkw', 'lkv', 'lkv', 'lkr', 'lkr', 'lkb', 'lkb', 'lkrd', 'lke', 'lkp'] },
       { id: 'lkumw', n: 'Umwandeln mit Komma', t: ['lkk', 'lkk', 'lkg', 'lkg'] },
       { id: 'lkschreib', n: 'Schreibweisen & Null-Falle', t: ['lkm', 'lkm', 'lkw', 'lkw'] },
@@ -9819,7 +9897,7 @@ window.EULE = (function () {
 
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
-    m: [['Neu: Längen mit Komma', ['lkom', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
+    m: [['Neu: Längen mit Komma', ['lkom', 'lkkarte', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
     d: [['Grammatik: Die 4 Fälle', ['dativ', 'faelle', 'fprobe', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
     mu: [['Für den Musiktest', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
@@ -9830,7 +9908,7 @@ window.EULE = (function () {
     ka1m: 'Vorgänger & Nachfolger, Zahlwörter, Zahlendiktat, Kreis', zprobe1: 'Ohne Tipps, mit Note', zprobe2: 'Alles wie in der Arbeit, mit Note', zvn: 'Vorgänger, Nachfolger, Nachbarzahlen bis 1 Million', zzw: 'Zahlwörter lesen und selbst schreiben', zdik: 'Zahl anhören und mit Ziffern schreiben', kreis: 'Mittelpunkt, Radius, Durchmesser, Zirkel einstellen',
     sxtest: 'Alle Kapitel gemischt: Lückentext, Ankreuzen, Bild beschriften', sxkarten: 'Alles aus dem Heft zum Umdrehen', sxprobe1: 'Ohne Tipps, mit Note', sxprobe2: 'Alles wie in der Arbeit, mit Note',
     sxkoerper: 'Gebärmutter, Eileiter, Eierstock, Scheide, Hoden – mit Bild', sxjunge: 'Schaft, Eichel, Vorhaut, Hoden, Samenleiter – mit Bild', sxbauch: 'Embryo, Fötus, Fruchtblase, Fruchtwasser, Nabelschnur – mit Bild', sxpflege: 'Körperteile, Körperpflege-Tipps, Lebensphasen der Reihe nach', sxpub: 'Was verändert sich bei Mädchen, Jungen, beiden? Außen oder innen?', sxzyklus: 'Eisprung, Wanderung, Periode, Hygieneartikel', sxbaby: 'Wettrennen, Befruchtung, Zellteilung, Fötus', sxzwill: 'Eineiig oder zweieiig? Mit Bildern',
-    lkom: 'km, m, cm, mm mit Komma – alles gemischt', lkumw: '3,05 m = ? cm und zurück', lkschreib: '3 m 5 cm = 3,05 m – die Null-Falle', lkvgl: '2,5 m ○ 205 cm', lkrech: 'Weitsprung, Wanderweg, Geschenkband', lkprobe: 'Ohne Tipps, mit Note',
+    lkom: 'km, m, cm, mm mit Komma – alles gemischt', lkkarte: 'Wie im Buch S. 65: Wege auf der Karte zusammenrechnen', lkumw: '3,05 m = ? cm und zurück', lkschreib: '3 m 5 cm = 3,05 m – die Null-Falle', lkvgl: '2,5 m ○ 205 cm', lkrech: 'Weitsprung, Wanderweg, Geschenkband', lkprobe: 'Ohne Tipps, mit Note',
     sutest: 'Ankreuzen, Lückentext, Situationen', sukarten: 'Alle Baderegeln zum Umdrehen', suprobe1: 'Ohne Tipps, mit Note', suprobe2: 'Alles wie im Test, mit Note', suank: 'Es können mehrere Antworten stimmen', suluecke: 'Das fehlende Wort selbst schreiben', subade: 'Situationen und Richtig oder falsch',
     ka: 'Zahlen bis 100 000: Stellenwerte, Runden, Zahlenstrahl', kaprobe: 'Wie eine echte Arbeit, mit 20 Aufgaben', mcheck: 'Knifflige Aufgaben zum Knobeln',
     pak: 'Plus, minus, mal und geteilt', uhr: 'Uhrzeit, Zeitspannen, Zeiteinheiten', gro: 'Umwandeln: km, m, cm, kg, g', reg: 'Punkt vor Strich, Klammern',
