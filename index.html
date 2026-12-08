@@ -10888,6 +10888,10 @@ window.EULE = (function () {
 
 
 
+
+
+
+
 <!-- ===== Level Buddy (KI-Lernhelfer, Testphase) – nur sichtbar auf freigeschalteten Geräten ===== -->
 <style>
 .bd-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;width:66px;height:72px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -11051,6 +11055,7 @@ body.bd-on{padding-bottom:86px}
     if (!/^lumi-[0-9a-f]{6}-[0-9a-f]{6}$/.test(v)) return;
     t.value = ''; t.blur(); LS.setItem(KEY, v); code = v; enable(true);
   }, true);
+  if (!code) { try { var aid = LS.getItem('eule-bericht-id'); if (aid) fetch('/api/buddy?code=' + encodeURIComponent('auto:' + aid)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && !LS.getItem(KEY)) { LS.setItem(KEY, 'auto:' + aid); code = 'auto:' + aid; enable(false); } }).catch(function () {}); } catch (e) {} }
   if (code) enable(false);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
