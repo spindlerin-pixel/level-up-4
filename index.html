@@ -10884,6 +10884,10 @@ window.EULE = (function () {
 </script>
 
 
+
+
+
+
 <!-- ===== Level Buddy (KI-Lernhelfer, Testphase) – nur sichtbar auf freigeschalteten Geräten ===== -->
 <style>
 .bd-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;width:66px;height:72px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -11034,10 +11038,20 @@ body.bd-on{padding-bottom:86px}
     if (m) history.replaceState(null, '', location.pathname + location.hash);
   } catch (e) {}
   var code = LS.getItem(KEY);
-  if (!code) return;
-  fab.hidden = false; document.body.classList.add('bd-on');
-  if (!LS.getItem(SEEN)) { $('bdBubble').hidden = false; }
-  setTimeout(function () { fab.classList.add('bd-hop'); setTimeout(function () { fab.classList.remove('bd-hop'); }, 1400); }, 1500);
+  function enable(fresh) {
+    fab.hidden = false; document.body.classList.add('bd-on');
+    if (fresh) { LS.removeItem(SEEN); $('bdBubble').textContent = 'Hallo! Ich bin da! 👋'; }
+    if (!LS.getItem(SEEN)) { $('bdBubble').hidden = false; }
+    setTimeout(function () { fab.classList.add('bd-hop'); setTimeout(function () { fab.classList.remove('bd-hop'); }, 1400); }, fresh ? 300 : 1500);
+  }
+  /* Freischalten auch ohne Link: Code in irgendein Eingabefeld der App tippen oder einfügen (für App-Symbol auf dem Home-Bildschirm) */
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || typeof t.value !== 'string' || t.id === 'bdIn') return;
+    var v = t.value.trim().toLowerCase();
+    if (!/^lumi-[0-9a-f]{6}-[0-9a-f]{6}$/.test(v)) return;
+    t.value = ''; t.blur(); LS.setItem(KEY, v); code = v; enable(true);
+  }, true);
+  if (code) enable(false);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function md(t) {
