@@ -10954,7 +10954,18 @@ body.bd-on{padding-bottom:86px}
 .bd-ib:disabled{opacity:.45;cursor:default}
 .bd-ib:focus-visible,.bd-chips button:focus-visible{outline:3px solid var(--focus,#2563C9);outline-offset:2px}
 .bd-left{padding:0 14px 8px;margin-top:-6px;font-size:.78rem;color:var(--ink-soft,#5D6684)}
+/* Offen: Lumi fliegt in die Mitte und passt sich dem sichtbaren Bereich über der Tastatur an */
+.bd-panel{left:50%;right:auto;bottom:auto;top:var(--bd-top,10px);height:var(--bd-h,min(680px,calc(100dvh - 20px)));transform:translateX(-50%);transform-origin:100% 100%;animation:bdFlyIn .38s cubic-bezier(.2,1.2,.4,1)}
+.bd-panel.bd-leave{animation:bdFlyOut .3s ease-in forwards}
+@keyframes bdFlyIn{from{opacity:0;transform:translate(calc(50vw - 50% - 20px),30vh) scale(.15)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes bdFlyOut{to{opacity:0;transform:translate(calc(50vw - 50% - 20px),30vh) scale(.15)}}
+.bd-back{position:fixed;inset:0;z-index:69;background:rgba(16,23,42,.45);animation:bdFade .3s}
+.bd-back[hidden]{display:none}
+.bd-back.bd-leave{animation:bdFade .3s reverse forwards}
+@keyframes bdFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bd-panel,.bd-panel.bd-leave,.bd-back{animation:none}}
 </style>
+<div class="bd-back" id="bdBack" hidden></div>
 <button type="button" class="bd-fab" id="bdFab" hidden aria-label="Lumi fragen – dein KI-Lernbuddy">
   <span class="bd-bubble" id="bdBubble" hidden>Frag mich! 💬</span>
   <svg class="bd-art" viewBox="0 0 120 130" aria-hidden="true">
@@ -11082,14 +11093,33 @@ body.bd-on{padding-bottom:86px}
     add('ai', md("Huhu{n}! 🦉✨ Ich bin **Lumi**, deine Robo-Eule.\nSchick mir eine Frage oder ein **Foto** von einer Aufgabe. Ich verrate dir nicht die Lösung – aber ich zeige dir Schritt für Schritt, wie du selbst draufkommst!".replace('{n}', n ? ' ' + n : '')));
     add('sys', 'Ich bin eine KI, kein Mensch. Verrate mir keine Namen, Adressen oder Passwörter. Mama kann sehen, welche Fragen du stellst.');
   }
+  var back = $('bdBack'), vv = window.visualViewport, leaveT = null;
+  function fit() {
+    if (panel.hidden) return;
+    var h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
+    var ph = Math.max(240, Math.min(680, h - 20));
+    panel.style.setProperty('--bd-h', ph + 'px');
+    panel.style.setProperty('--bd-top', Math.round(top + Math.max(10, (h - ph) / 2)) + 'px');
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  window.addEventListener('resize', fit);
+  back.onclick = function () { close(); };
   function open() {
-    panel.hidden = false; fab.hidden = true; $('bdBubble').hidden = true; LS.setItem(SEEN, '1');
+    clearTimeout(leaveT); panel.classList.remove('bd-leave'); back.classList.remove('bd-leave');
+    back.hidden = false; document.documentElement.style.overflow = 'hidden';
+    panel.hidden = false; fit(); fab.hidden = true; $('bdBubble').hidden = true; LS.setItem(SEEN, '1');
     if (!msgsEl.childElementCount) { greet(); chips(); }
     showLeft();
     fetch('/api/buddy?code=' + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { left = j.left; showLeft(); } else if (j && j.ok === false) { add('sys', 'Dieser Buddy ist auf diesem Gerät nicht mehr freigeschaltet.'); } }).catch(function () {});
     setTimeout(function () { inp.focus({ preventScroll: true }); }, 50);
   }
-  function close() { panel.hidden = true; fab.hidden = false; fab.focus(); }
+  function close() {
+    if (panel.hidden || panel.classList.contains('bd-leave')) return;
+    inp.blur(); panel.classList.add('bd-leave'); back.classList.add('bd-leave');
+    var done = function () { panel.hidden = true; back.hidden = true; panel.classList.remove('bd-leave'); back.classList.remove('bd-leave'); document.documentElement.style.overflow = ''; fab.hidden = false; fab.classList.add('bd-hop'); setTimeout(function () { fab.classList.remove('bd-hop'); }, 1300); fab.focus({ preventScroll: true }); };
+    leaveT = setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 290);
+  }
   fab.onclick = open; $('bdClose').onclick = close;
   panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
