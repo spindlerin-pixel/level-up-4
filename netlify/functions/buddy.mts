@@ -58,8 +58,12 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&
 
 type Log = { days: Record<string, number>; q: { t: number; text: string; img: boolean }[] };
 /* Automatisch freigeschaltet: Geräte, die schon mit dem Familien-Code dieser App verbunden sind */
+/* Wochenbericht-Codes von Geräten, die fest freigeschaltet sind (nur als SHA-256-Prüfsumme) */
+const AUTO_IDS = new Set<string>(["32ca980af09bc802923090f98220de052370adedf02fa3b62ee1f24269df4b2e"]);
 async function autoOk(id: string): Promise<boolean> {
+  id = id.replace(/["\s]/g, "").toLowerCase();
   if (!/^[a-z0-9-]{8,60}$/.test(id)) return false;
+  if (AUTO_IDS.has(await sha(id))) return true;
   try {
     const d: any = await getStore({ name: "lu4-bericht", consistency: "strong" }).get(id, { type: "json" });
     return !!(d && d.latest && (id.startsWith("emilia-") || /emilia/i.test(String(d.latest.name || ""))));
