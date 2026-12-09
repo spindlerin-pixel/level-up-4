@@ -14,6 +14,23 @@
 .plan-sum b { color: var(--ink); }
 .plan-why { display: block; margin-top: 2px; font-weight: 700; }
 .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan-fit { margin-top: 14px; display: grid; gap: 10px; }
+.plan-fit .fit-h { margin: 4px 0 0; font-size: 1.05rem; }
+.fit-card { border-radius: 18px; padding: 12px 14px; background: rgba(128,128,128,0.10); border-left: 8px solid var(--fc, var(--c-d)); }
+.fit-card.mu { --fc: var(--c-mu); } .fit-card.d { --fc: var(--c-d); }
+.fit-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fit-n { font-weight: 800; line-height: 1.25; } .fit-n small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
+.fit-big { font-size: 1.7rem; font-weight: 900; white-space: nowrap; }
+.fit-big.good { color: #2E9E5B; } .fit-big.mid { color: #C98A0A; } .fit-big.low { color: #D2483F; }
+.fit-msg { margin: 4px 0 8px; font-size: .95rem; }
+.fit-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; }
+.fit-row { width: 100%; display: grid; grid-template-columns: minmax(0, 9.5em) 1fr 3.2em; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fit-l { font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fit-bar { height: 12px; border-radius: 99px; background: rgba(128,128,128,0.22); overflow: hidden; }
+.fit-bar i { display: block; height: 100%; border-radius: 99px; transition: width .4s; }
+.fit-bar i.good { background: #2E9E5B; } .fit-bar i.mid { background: #E3A21A; } .fit-bar i.low { background: #E0574E; }
+.fit-p { font-size: .9rem; text-align: right; }
+.fit-legend { margin: 0; font-size: .82rem; color: var(--ink-soft); }
 .plan-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: rgba(128,128,128,0.10); border-left: 8px solid var(--pc); }
 .plan-item.m { --pc: var(--c-m); } .plan-item.d { --pc: var(--c-d); } .plan-item.mu { --pc: var(--c-mu); } .plan-item.en { --pc: var(--c-en); }
 .plan-check { flex-shrink: 0; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--pc); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
@@ -1570,6 +1587,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
       <p class="plan-sum" id="planSum"></p>
       <ol class="plan-list" id="planList"></ol>
       <div class="plan-bonus" id="planBonus" hidden></div>
+      <div class="plan-fit" id="planFit" hidden></div>
     </section>
 
     <section class="ka-wrap" aria-label="Countdown Klassenarbeiten">
@@ -4829,32 +4847,192 @@ window.EULE = (function () {
   }
   GEN.dat = genDat;
 
-  /* Welcher Fall? – Emilia entscheidet selbst zwischen Nominativ und Genitiv */
+  /* =========== Grammatik: Der 4. Fall – Akkusativ (Wenfall) · Deutsch-Arbeit „Die 4 Fälle“ Do 17.12.2026 =========== */
+  /* [Satz, Wen-oder-was-Frage, falsche Frage] */
+  var AKK_S = [
+    ['{N:Der Hund} jagt {A:den Ball}.', 'Wen oder was jagt der Hund?', 'Wem jagt der Hund?'],
+    ['{N:Lena} besucht {A:ihre Oma}.', 'Wen besucht Lena?', 'Wem besucht Lena?'],
+    ['{N:Wir} sehen {A:einen Regenbogen}.', 'Wen oder was sehen wir?', 'Wer oder was sieht einen Regenbogen?'],
+    ['{N:Papa} repariert {A:das Fahrrad}.', 'Wen oder was repariert Papa?', 'Wessen Fahrrad repariert Papa?'],
+    ['{N:Die Kinder} bauen {A:einen Schneemann}.', 'Wen oder was bauen die Kinder?', 'Wer oder was baut einen Schneemann?'],
+    ['{N:Mia} füttert {A:das Pferd}.', 'Wen oder was füttert Mia?', 'Wem füttert Mia?'],
+    ['{N:Der Bauer} melkt {A:die Kuh}.', 'Wen oder was melkt der Bauer?', 'Wer oder was melkt die Kuh?'],
+    ['{N:Ich} suche {A:meinen Schlüssel}.', 'Wen oder was suche ich?', 'Wem suche ich?'],
+    ['{N:Die Lehrerin} lobt {A:den Schüler}.', 'Wen lobt die Lehrerin?', 'Wem lobt die Lehrerin?'],
+    ['{N:Oma} strickt {A:einen Schal}.', 'Wen oder was strickt Oma?', 'Wer oder was strickt einen Schal?'],
+    ['{N:Der Fuchs} fängt {A:eine Maus}.', 'Wen oder was fängt der Fuchs?', 'Wem fängt der Fuchs?'],
+    ['{N:Tim} ruft {A:seinen Freund} an.', 'Wen ruft Tim an?', 'Wem ruft Tim an?'],
+    ['{N:Die Katze} trinkt {A:die Milch}.', 'Wen oder was trinkt die Katze?', 'Wer oder was trinkt die Milch?'],
+    ['{N:Mama} kauft {A:einen Weihnachtsbaum}.', 'Wen oder was kauft Mama?', 'Wessen Weihnachtsbaum kauft Mama?'],
+    ['{N:Der Nussknacker} besiegt {A:den Mäusekönig}.', 'Wen besiegt der Nussknacker?', 'Wem besiegt der Nussknacker?'],
+    ['{N:Klara} bekommt {A:einen Nussknacker}.', 'Wen oder was bekommt Klara?', 'Wer oder was bekommt einen Nussknacker?'],
+    ['{N:Wir} schmücken {A:den Tannenbaum}.', 'Wen oder was schmücken wir?', 'Wem schmücken wir?'],
+    ['{N:Der Junge} schenkt {D:seiner Mutter} {A:einen Blumenstrauß}.', 'Wen oder was schenkt der Junge seiner Mutter?', 'Wem schenkt der Junge einen Blumenstrauß?'],
+    ['{N:Die Oma} liest {D:dem Enkel} {A:ein Märchen} vor.', 'Wen oder was liest die Oma dem Enkel vor?', 'Wem liest die Oma ein Märchen vor?'],
+    ['{N:Ben} gibt {D:dem Hund} {A:einen Knochen}.', 'Wen oder was gibt Ben dem Hund?', 'Wem gibt Ben einen Knochen?'],
+    ['{N:Der Trainer} zeigt {D:den Kindern} {A:eine neue Übung}.', 'Wen oder was zeigt der Trainer den Kindern?', 'Wem zeigt der Trainer eine neue Übung?'],
+    ['Am Abend liest {N:Papa} {A:die Zeitung}.', 'Wen oder was liest Papa?', 'Wer oder was liest die Zeitung?'],
+    ['Heute besuchen {N:wir} {A:den Zoo}.', 'Wen oder was besuchen wir?', 'Wem besuchen wir?'],
+    ['{N:Der Postbote} bringt {D:der Nachbarin} {A:ein Paket}.', 'Wen oder was bringt der Postbote der Nachbarin?', 'Wem bringt der Postbote ein Paket?']
+  ];
+  /* Satzbaukasten: Verben mit Wen oder was? (Akkusativ) und Verben mit Wem? (Dativ) */
+  var AKK_V = [['sieht', 'sehen'], ['sucht', 'suchen'], ['besucht', 'besuchen'], ['ruft', 'rufen'], ['fragt', 'fragen'], ['malt', 'malen']];
+  var DAT_V2 = [['hilft', 'helfen'], ['dankt', 'danken'], ['gratuliert', 'gratulieren'], ['folgt', 'folgen'], ['antwortet', 'antworten'], ['winkt', 'winken']];
+  var AKK_W = [
+    ['Wie heißt der <b>4. Fall</b>?', 'Akkusativ', ['Dativ', 'Genitiv'], 'Der 4. Fall heißt <b>Akkusativ</b>. Auf Deutsch sagt man auch <b>Wenfall</b>.'],
+    ['Mit welcher Frage findest du den <b>Akkusativ</b>?', 'Wen oder was?', ['Wem?', 'Wessen?'], 'Den Akkusativ findest du mit der Frage <b>Wen oder was?</b> – <i>Wen oder was jagt der Hund?</i> – <b>den Ball</b>.'],
+    ['Der Akkusativ heißt auf Deutsch auch …', 'Wenfall', ['Wemfall', 'Werfall'], 'Weil man ihn mit <b>Wen oder was?</b> erfragt, heißt er <b>Wenfall</b>.'],
+    ['Welche <b>bestimmten Artikel</b> stehen im Akkusativ?', 'den, die, das', ['dem, der, dem', 'des, der, des'], 'Im Akkusativ heißt es <b>den</b> Hund, <b>die</b> Katze, <b>das</b> Pferd – und in der Mehrzahl <b>die</b> Kinder.'],
+    ['Welche <b>unbestimmten Artikel</b> stehen im Akkusativ?', 'einen, eine, ein', ['einem, einer, einem', 'eines, einer, eines'], 'Im Akkusativ: <b>einen</b> Hund, <b>eine</b> Katze, <b>ein</b> Pferd.'],
+    ['Bei welchen Nomen <b>ändert</b> sich der Artikel im Akkusativ?', 'bei der-Wörtern: der Hund → den Hund', ['bei die-Wörtern: die Katze → den Katze', 'bei das-Wörtern: das Pferd → dem Pferd'], 'Nur bei <b>der</b>-Wörtern ändert sich etwas: der Hund → <b>den</b> Hund. Die Katze und das Pferd bleiben gleich wie im 1. Fall.'],
+    ['Was ist richtig?', 'Wen? → Akkusativ · Wem? → Dativ', ['Wen? → Dativ · Wem? → Akkusativ', 'Wen und Wem sind dasselbe'], 'Merktrick: Akkusativ hat ein <b>n</b> wie <b>Wen</b> und <b>den</b>. Dativ hat ein <b>m</b> wie <b>Wem</b> und <b>dem</b>.'],
+    ['Nach welchen Verben fragst du oft mit <b>Wen oder was?</b>', 'sehen, suchen, besuchen', ['helfen, danken, gratulieren', 'sein, werden, bleiben'], 'Wen oder was siehst du? Wen besuchst du? Danach steht der <b>Akkusativ</b>. Bei helfen, danken, gratulieren fragt man <b>Wem?</b>'],
+    ['Wie viele Fälle gibt es im Deutschen?', '4', ['3', '5'], 'Es gibt <b>4 Fälle</b>: Nominativ (Wer oder was?), Genitiv (Wessen?), Dativ (Wem?) und <b>Akkusativ (Wen oder was?)</b>.']
+  ];
+  function akkWrong(F) { return F[4] === 'm' ? [F[1], F[0], F[2]] : F[4] === 'f' ? [F[1]] : F[4] === 'n' ? [F[1], F[2]] : [F[1], F[2]]; }
+  function akkQ(S) { var q = S[1]; return [q, q.replace(/\?$/, '')].concat(/^Wen oder was /.test(q) ? [q.replace(/^Wen oder was /, 'Wen '), q.replace(/^Wen oder was /, 'Was ')] : [q.replace(/^Wen /, 'Wen oder was ')]); }
+  function genAkk() {
+    var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+    var k = pick(['finde', 'finde', 'finde', 'wen', 'wen', 'frage', 'frage', 'schreib', 'form', 'form', 'satz', 'satz', 'dd', 'dd', 'dd', 'alle', 'rf', 'rf', 'wissen', 'wissen']);
+    if (k === 'wissen') { var W = pick(AKK_W); return { type: 'akk', key: 'akk-w' + W[0], inp: 'mc', p: {}, deu: true, q: W[0], opts: opts(W[1], W[2]), hint: 'Merke: 4. Fall = Akkusativ = Wenfall. Frage: <b>Wen oder was?</b>', ex: W[3] }; }
+    if (k === 'form') {
+      var F = pick(DAT_F), bad = akkWrong(F);
+      return { type: 'akk', key: 'akk-o' + F[3] + F[4], inp: 'mc', p: {}, deu: true, center: true, grid2: bad.length < 2,
+        q: 'Welche Form steht im <b>4. Fall</b> (Akkusativ)?', opts: opts(F[3], shuffle(bad).slice(0, 2)),
+        hint: 'Setz die Form in einen Satz: <i>Ich sehe …</i> Passt es? Dann ist es der Akkusativ.',
+        ex: 'Ich sehe <b>' + F[3] + '</b>. – Wen oder was sehe ich? – ' + F[3] + '. Das ist der Akkusativ.' + (F[4] === 'm' ? ' Bei der-Wörtern wird <b>der → den</b>.' : ' Bei ' + (F[4] === 'p' ? 'der Mehrzahl' : F[4] === 'f' ? 'die-Wörtern' : 'das-Wörtern') + ' sieht der Akkusativ genauso aus wie der 1. Fall.') };
+    }
+    if (k === 'satz') {
+      var F2 = pick(DAT_F), V = pick(AKK_V), who = pick(NAMES), mk = function (f) { return who + ' ' + V[0] + ' ' + f + '.'; };
+      return { type: 'akk', key: 'akk-s' + F2[3] + V[0], inp: 'mc', p: {}, deu: true, grid2: F2[4] === 'f',
+        q: 'Welcher Satz ist richtig? <small>Verb: <b>' + V[1] + '</b></small>', opts: opts(mk(F2[3]), shuffle(akkWrong(F2)).slice(0, 2).map(mk)),
+        hint: 'Frag: <b>Wen oder was</b> ' + V[0] + ' ' + who + '? Danach steht der Akkusativ: den, die, das.',
+        ex: '<b>' + mk(F2[3]) + '</b> – Wen oder was ' + V[0] + ' ' + who + '? – ' + F2[3] + '.' };
+    }
+    if (k === 'dd') {
+      /* die große Falle: dem oder den? */
+      var Fm = pick(DAT_F.filter(function (x) { return x[4] === 'm' || x[4] === 'n'; })), isA = Math.random() < 0.5, V2 = isA ? pick(AKK_V) : pick(DAT_V2), who2 = pick(NAMES);
+      var noun = Fm[0].replace(/^\S+ /, ''), aArt = Fm[4] === 'm' ? 'den' : 'das', right = isA ? aArt : 'dem';
+      return { type: 'akk', key: 'akk-d' + noun + V2[0], inp: 'mc', p: {}, deu: true, center: true, grid2: true,
+        q: 'Welcher Artikel passt? <small>Verb: <b>' + V2[1] + '</b></small><br><span style="font-size:1.25rem">' + who2 + ' ' + V2[0] + ' <span class="gap">?</span> ' + noun + '.</span>',
+        opts: fixedOpts(['dem', aArt], right),
+        hint: 'Frag zuerst: <b>Wem</b> ' + V2[0] + ' ' + who2 + '? oder <b>Wen oder was</b> ' + V2[0] + ' ' + who2 + '? Wem → <b>dem</b> (Dativ). Wen → <b>' + aArt + '</b> (Akkusativ).',
+        ex: isA ? 'Wen oder was ' + V2[0] + ' ' + who2 + '? – <b>' + aArt + ' ' + noun + '</b>. Das ist der <b>Akkusativ</b>.' : 'Wem ' + V2[0] + ' ' + who2 + '? – <b>dem ' + noun + '</b>. Bei „' + V2[1] + '“ fragt man mit Wem → <b>Dativ</b>.' };
+    }
+    if (k === 'alle') {
+      var S1 = shuffle(AKK_S).slice(0, 2), groups = [], txt = [];
+      S1.forEach(function (S) { var P = geniParse(S[0]); txt.push(P.plain); P.g.forEach(function (g) { groups.push(g); }); });
+      var o = groups.map(function (g) { return { t: g.w, ok: g.c === 'A' }; });
+      return { type: 'akk', key: 'akk-a' + txt.join(''), inp: 'multi', p: {}, deu: true, opts: o,
+        q: '<b>Tippe alle Wortgruppen im 4. Fall an.</b> <small>Es können mehrere stimmen.</small><br><span style="font-size:1.15rem">' + txt.join(' ') + '</span>',
+        hint: 'Frag bei jedem Satz: <b>Wen oder was</b> …? Nur das, was darauf antwortet, steht im Akkusativ.',
+        ex: 'Im 4. Fall stehen: ' + groups.filter(function (g) { return g.c === 'A'; }).map(function (g) { return '<b>' + g.w + '</b>'; }).join(' und ') + '.' };
+    }
+    var S = pick(AKK_S), P = geniParse(S[0]), ai = 0; P.g.forEach(function (x, i) { if (x.c === 'A') ai = i; });
+    if (k === 'finde') {
+      return { type: 'akk', key: 'akk-f' + S[0], inp: 'mc', p: {}, deu: true,
+        q: 'Welche Wortgruppe steht im <b>Akkusativ</b> (4. Fall)?<br><span style="font-size:1.2rem">' + P.plain + '</span>',
+        opts: opts(P.g[ai].w, P.g.filter(function (x, i) { return i !== ai; }).map(function (x) { return x.w; }).slice(0, 2)),
+        hint: 'Frag: <b>Wen oder was</b> …? Wer tut etwas – und <b>wen oder was</b> trifft es?', ex: S[1] + ' – <b>' + P.g[ai].w + '</b>. Das ist der Akkusativ: ' + geniMark(S[0], ai) };
+    }
+    if (k === 'wen') {
+      return { type: 'akk', key: 'akk-b' + S[0], inp: 'text', word: true, unit: '', p: {}, deu: true,
+        q: 'Lies den Satz und beantworte die Frage.<br><span style="font-size:1.15rem">' + P.plain + '</span><br><b>' + S[1] + '</b>',
+        ans: P.g[ai].w, accept: [P.g[ai].w, cap(P.g[ai].w)], hint: 'Schreib nur die Wortgruppe im Akkusativ auf, mit Artikel.', ex: S[1] + ' – <b>' + P.g[ai].w + '</b>.' };
+    }
+    if (k === 'schreib') {
+      return { type: 'akk', key: 'akk-x' + S[0], inp: 'text', unit: '', p: {}, deu: true, full: S[1],
+        q: 'Schreib die richtige <b>Frage</b> nach dem Akkusativ auf.<br><span style="font-size:1.15rem">' + geniMark(S[0], ai) + '</span>',
+        ans: S[1], accept: akkQ(S),
+        hint: 'Die Frage beginnt mit <b>Wen oder was</b> (bei Menschen reicht <b>Wen</b>). Dann kommt das Verb und der Rest des Satzes – nur die unterstrichene Wortgruppe fällt weg. Am Ende ein Fragezeichen.',
+        ex: '<b>' + S[1] + '</b> – ' + P.g[ai].w + '.' };
+    }
+    if (k === 'frage') {
+      return { type: 'akk', key: 'akk-q' + S[0], inp: 'mc', p: {}, deu: true,
+        q: 'Welche Frage nach dem <b>Akkusativ</b> passt?<br><span style="font-size:1.2rem">' + geniMark(S[0], ai) + '</span>',
+        opts: opts(S[1], [S[2]]), grid2: true, hint: 'Nach dem Akkusativ fragst du mit <b>Wen oder was?</b> – nicht mit Wem oder Wessen.',
+        ex: '<b>' + S[1] + '</b> – ' + P.g[ai].w + '. So fragst du nach dem 4. Fall.' };
+    }
+    var ti = Math.random() < 0.5 ? ai : pick(P.g.map(function (x, i) { return i; }).filter(function (i) { return i !== ai; })), isAk = ti === ai;
+    return { type: 'akk', key: 'akk-r' + S[0] + ti, inp: 'mc', p: {}, deu: true, grid2: true, center: true,
+      q: 'Steht die <b>unterstrichene</b> Wortgruppe im <b>Akkusativ</b>?<br><span style="font-size:1.2rem">' + geniMark(S[0], ti) + '</span>',
+      opts: fixedOpts(['ja', 'nein'], isAk ? 'ja' : 'nein'), hint: 'Mach die Probe mit <b>Wen oder was?</b> Passt die unterstrichene Wortgruppe als Antwort?',
+      ex: isAk ? 'Ja! ' + S[1] + ' – <b>' + P.g[ai].w + '</b>. Das ist der Akkusativ.' : 'Nein. ' + S[1] + ' – <b>' + P.g[ai].w + '</b>. Nur das ist hier der Akkusativ. „' + P.g[ti].w + '“ ist ein anderer Fall.' };
+  }
+  GEN.akk = genAkk;
+
+  /* Fälle-Tabelle: ein Nomen durch alle 4 Fälle (wie die Tabelle im Heft) */
+  var FALL_NM = ['1. Fall – Nominativ', '2. Fall – Genitiv', '3. Fall – Dativ', '4. Fall – Akkusativ'], FALL_Q = ['Wer oder was?', 'Wessen?', 'Wem?', 'Wen oder was?'], FALL_DE = ['Werfall', 'Wesfall', 'Wemfall', 'Wenfall'];
+  function fForms(F) { return [F[0], F[2], F[1], F[3]]; }
+  function fSatz(c, f) { return c === 0 ? f.charAt(0).toUpperCase() + f.slice(1) + ' ist da.' : c === 1 ? 'Das ist die Mütze ' + f + '.' : c === 2 ? 'Ich helfe ' + f + '.' : 'Ich sehe ' + f + '.'; }
+  function genFtab() {
+    var k = pick(['tab', 'tab', 'tab', 'tab', 'schreib', 'schreib', 'schreib', 'rev', 'rev', 'name', 'name', 'reihe']);
+    if (k === 'name') {
+      var c = rnd(0, 3), mode = rnd(0, 2);
+      if (mode === 0) return { type: 'ftab', key: 'ftab-n' + c, inp: 'mc', p: {}, deu: true, grid2: true, center: true, q: 'Mit welcher Frage findest du den <b>' + FALL_NM[c] + '</b>?', opts: fixedOpts(FALL_Q, FALL_Q[c]),
+        hint: '1. Wer oder was? · 2. Wessen? · 3. Wem? · 4. Wen oder was?', ex: FALL_NM[c] + ' – Frage: <b>' + FALL_Q[c] + '</b> (' + FALL_DE[c] + ').' };
+      if (mode === 1) return { type: 'ftab', key: 'ftab-q' + c, inp: 'mc', p: {}, deu: true, grid2: true, q: 'Welcher Fall antwortet auf die Frage <b>' + FALL_Q[c] + '</b>', opts: fixedOpts(FALL_NM, FALL_NM[c]),
+        hint: 'Werfall, Wesfall, Wemfall, Wenfall – das Fragewort steckt im Namen.', ex: FALL_Q[c] + ' → <b>' + FALL_NM[c] + '</b> (' + FALL_DE[c] + ').' };
+      return { type: 'ftab', key: 'ftab-d' + c, inp: 'mc', p: {}, deu: true, grid2: true, center: true, q: 'Wie heißt der <b>' + FALL_DE[c] + '</b> mit seinem Fachwort?', opts: fixedOpts(['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ'], ['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ'][c]),
+        hint: FALL_DE[c] + ': Das Fragewort steckt drin. Welcher Fall fragt so?', ex: 'Der ' + FALL_DE[c] + ' ist der <b>' + FALL_NM[c] + '</b>. Frage: ' + FALL_Q[c] };
+    }
+    if (k === 'reihe') {
+      var j = rnd(0, 2), nm = ['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ'];
+      return { type: 'ftab', key: 'ftab-r' + j, inp: 'mc', p: {}, deu: true, grid2: true, center: true, q: 'Welcher Fall kommt nach dem <b>' + nm[j] + '</b>?', opts: fixedOpts(nm, nm[j + 1]),
+        hint: 'Die Reihenfolge: <b>N</b>ominativ, <b>G</b>enitiv, <b>D</b>ativ, <b>A</b>kkusativ. Merksatz: <i>Nie Geht Die Ameise</i>.', ex: 'Nach dem ' + nm[j] + ' kommt der <b>' + nm[j + 1] + '</b>. Reihenfolge: Nominativ – Genitiv – Dativ – Akkusativ.' };
+    }
+    var F = pick(DAT_F), fs = fForms(F), cs = rnd(0, 3);
+    if (k === 'tab') {
+      var uniq = fs.filter(function (x, i) { return fs.indexOf(x) === i; }), wrong = uniq.filter(function (x) { return x !== fs[cs]; });
+      return { type: 'ftab', key: 'ftab-t' + F[0] + cs, inp: 'mc', p: {}, deu: true, center: true, grid2: wrong.length < 2 || uniq.length === 4,
+        q: 'Fälle-Tabelle: <b>' + F[0] + '</b><br>Welche Form ist der <b>' + FALL_NM[cs] + '</b>? <small>(' + FALL_Q[cs] + ')</small>', opts: opts(fs[cs], wrong.slice(0, 3)),
+        hint: 'Mach die Satz-Probe: ' + ['<i>… ist da.</i>', '<i>Das ist die Mütze …</i>', '<i>Ich helfe …</i>', '<i>Ich sehe …</i>'][cs], ex: fSatz(cs, '<b>' + fs[cs] + '</b>') + ' – ' + FALL_NM[cs] + '. Die ganze Reihe: ' + fs.join(' · ') };
+    }
+    if (k === 'schreib') {
+      var c2 = pick([1, 2, 3, 3, 2]);
+      return { type: 'ftab', key: 'ftab-s' + F[0] + c2, inp: 'text', word: true, unit: '', p: {}, deu: true, center: true,
+        q: 'Fälle-Tabelle: Schreib den <b>' + FALL_NM[c2] + '</b> auf – mit Artikel.<br><span style="font-size:1.25rem">' + F[0] + ' → <span class="gap">?</span></span>',
+        ans: fs[c2], accept: [fs[c2]], hint: 'Satz-Probe: ' + ['', '<i>Das ist die Mütze …</i> (des/der + oft ein -s)', '<i>Ich helfe …</i> (dem/der – Mehrzahl den …n)', '<i>Ich sehe …</i> (den/die/das)'][c2],
+        ex: fSatz(c2, '<b>' + fs[c2] + '</b>') + ' – ganze Reihe: ' + fs.join(' · ') };
+    }
+    /* rev: Welcher Fall ist das? – nur bei eindeutigen Formen */
+    var un = [0, 1, 2, 3].filter(function (i) { return fs.filter(function (x) { return x === fs[i]; }).length === 1; });
+    if (!un.length) return genFtab();
+    var r = pick(un);
+    return { type: 'ftab', key: 'ftab-v' + fs[r], inp: 'mc', p: {}, deu: true, grid2: true,
+      q: 'In welchem Fall steht <b>' + fs[r] + '</b>?', opts: fixedOpts(FALL_NM, FALL_NM[r]),
+      hint: 'Setz die Form in die Probesätze: <i>… ist da. · Das ist die Mütze … · Ich helfe … · Ich sehe …</i>', ex: fSatz(r, '<b>' + fs[r] + '</b>') + ' – das ist der <b>' + FALL_NM[r] + '</b>.' };
+  }
+  GEN.ftab = genFtab;
+
+  /* Welcher Fall? – Emilia entscheidet selbst zwischen allen 4 Fällen */
   function genFall() {
-    var r0 = Math.random(), src = r0 < 0.45 ? pick(DAT_S)[0] : r0 < 0.75 ? pick(GENI_S)[0] : pick(NOM_S), P = geniParse(src);
-    /* Wortgruppen nach einer Präposition (auf dem Dach, über den See) fragt man mit Wo?/Wohin? – die kommen hier nicht dran */
     var PRAEP = /(^|\s)(auf|über|in|im|an|am|unter|vor|hinter|neben|zwischen|durch|für|gegen|um|ohne|mit|von|vom|zu|zum|zur|bei|beim|aus|nach|seit|ans|ins)\s*$/i;
-    var pre = [], cur = src; src.replace(/\{([NADG]):([^}]+)\}/g, function (m, c, w, off) { pre.push(PRAEP.test(src.slice(0, off).replace(/\{[NADG]:([^}]+)\}/g, '$1'))); return m; });
-    var idx = P.g.map(function (x, i) { return i; }).filter(function (i) { return !pre[i]; }), ok3 = idx.filter(function (i) { return 'NGD'.indexOf(P.g[i].c) >= 0; });
-    var ti = Math.random() < 0.12 && ok3.length < idx.length ? pick(idx.filter(function (i) { return ok3.indexOf(i) < 0; })) : (function () {
-      var pref = ok3.filter(function (i) { return P.g[i].c !== 'N'; }); return pref.length && Math.random() < 0.7 ? pick(pref) : pick(ok3); })();
+    var want = pick(['N', 'G', 'D', 'D', 'A', 'A']), src, P, ti = -1;
+    for (var tries = 0; tries < 40 && ti < 0; tries++) {
+      src = want === 'G' ? pick(GENI_S)[0] : want === 'A' ? (Math.random() < 0.6 ? pick(AKK_S)[0] : pick(DAT_S.concat(NOM_S.map(function (x) { return [x]; })))[0]) : want === 'D' ? pick(DAT_S)[0] : pick(NOM_S.concat(AKK_S.map(function (x) { return x[0]; })));
+      if (typeof src !== 'string') src = src[0];
+      P = geniParse(src);
+      var pre = []; src.replace(/\{([NADG]):([^}]+)\}/g, function (m, c, w, off) { pre.push(PRAEP.test(src.slice(0, off).replace(/\{[NADG]:([^}]+)\}/g, '$1'))); return m; });
+      var cand = P.g.map(function (x, i) { return i; }).filter(function (i) { return !pre[i] && P.g[i].c === want; });
+      if (cand.length) ti = pick(cand);
+    }
     var c = P.g[ti].c, w = P.g[ti].w;
-    var Q = { N: 'Wer oder was?', G: 'Wessen?', D: 'Wem?' }, nm = { N: '1. Fall – Nominativ', G: '2. Fall – Genitiv', D: '3. Fall – Dativ', X: '4. Fall – Akkusativ' };
-    var right = 'NGD'.indexOf(c) >= 0 ? c : 'X';
-    var ex = right === 'N' ? 'Frag: <b>Wer oder was</b> tut hier etwas? – <b>' + w + '</b>. Das ist der <b>Nominativ</b> (Werfall).'
-      : right === 'G' ? 'Frag: <b>Wessen</b>? – <b>' + w + '</b>. Das ist der <b>Genitiv</b> (Wesfall). Er zeigt, wem etwas gehört.'
-      : right === 'D' ? 'Frag: <b>Wem</b>? – <b>' + w + '</b>. Das ist der <b>Dativ</b> (Wemfall).'
-      : '„' + w + '“ passt auf <b>Wen oder was?</b> Das ist der 4. Fall, der Akkusativ (Wenfall).';
-    if (right !== 'X' && Math.random() < 0.4) {
-      return { type: 'fall', key: 'fall-q' + src + ti, inp: 'mc', p: {}, deu: true,
+    var Q = { N: 'Wer oder was?', G: 'Wessen?', D: 'Wem?', A: 'Wen oder was?' }, nm = { N: FALL_NM[0], G: FALL_NM[1], D: FALL_NM[2], A: FALL_NM[3] };
+    var ex = c === 'N' ? 'Frag: <b>Wer oder was</b> tut hier etwas? – <b>' + w + '</b>. Das ist der <b>Nominativ</b> (Werfall).'
+      : c === 'G' ? 'Frag: <b>Wessen</b>? – <b>' + w + '</b>. Das ist der <b>Genitiv</b> (Wesfall). Er zeigt, wem etwas gehört.'
+      : c === 'D' ? 'Frag: <b>Wem</b>? – <b>' + w + '</b>. Das ist der <b>Dativ</b> (Wemfall).'
+      : 'Frag: <b>Wen oder was</b>? – <b>' + w + '</b>. Das ist der <b>Akkusativ</b> (Wenfall).';
+    if (Math.random() < 0.4) {
+      return { type: 'fall', key: 'fall-q' + src + ti, inp: 'mc', p: {}, deu: true, grid2: true,
         q: 'Mit welcher Frage findest du die <b>unterstrichene</b> Wortgruppe?<br><span style="font-size:1.2rem">' + geniMark(src, ti) + '</span>',
-        opts: fixedOpts(['Wer oder was?', 'Wessen?', 'Wem?'], Q[right]),
-        hint: 'Probier die Fragen aus: <b>Wer oder was</b> tut etwas? <b>Wessen</b> … ist das? <b>Wem</b> wird etwas gegeben oder geholfen?', ex: ex };
+        opts: fixedOpts(['Wer oder was?', 'Wessen?', 'Wem?', 'Wen oder was?'], Q[c]),
+        hint: 'Probier alle vier Fragen aus. Welche passt? <b>Wer oder was</b> tut etwas? <b>Wessen</b> … ist das? <b>Wem</b> wird etwas gegeben? <b>Wen oder was</b> sieht, sucht, hat jemand?', ex: ex };
     }
     return { type: 'fall', key: 'fall-c' + src + ti, inp: 'mc', p: {}, deu: true, grid2: true,
       q: 'In welchem Fall steht die <b>unterstrichene</b> Wortgruppe?<br><span style="font-size:1.2rem">' + geniMark(src, ti) + '</span>',
-      opts: fixedOpts([nm.N, nm.G, nm.D, nm.X], nm[right]),
-      hint: 'Mach die Probe: <b>Wer oder was?</b> → Nominativ. <b>Wessen?</b> → Genitiv. <b>Wem?</b> → Dativ.', ex: ex };
+      opts: fixedOpts([nm.N, nm.G, nm.D, nm.A], nm[c]),
+      hint: 'Mach die Probe: <b>Wer oder was?</b> → Nominativ. <b>Wessen?</b> → Genitiv. <b>Wem?</b> → Dativ. <b>Wen oder was?</b> → Akkusativ.', ex: ex };
   }
   GEN.fall = genFall;
 
@@ -5585,6 +5763,209 @@ window.EULE = (function () {
   function sxGen(type) { return function () { var L = SX[type], i = pickByRegel(L, function (x) { return x.r ? sxIds(x) : x.f === 'bild' ? ['o_gm', 'o_es', 'o_el', 'o_sch', 'o_sh'] : x.f === 'wer' || x.f === 'inn' ? ['p_beide', 'p_j_aus', 'p_m_aus', 'p_j_in', 'p_m_in'] : x.f === 'seq' ? ['b_renn', 'b_schw', 'b_versch', 'b_teil', 'b_nist'] : x.f === 'fot' ? ['f_7', 'f_4m', 'f_20', 'f_28', 'f_8m'] : x.f === 'pic' ? Object.keys(SX_SETS[x.set].parts).map(function (k) { return SX_SETS[x.set].parts[k].r; }) : x.f === 'leb' ? ['k_leb'] : ['z_ein', 'z_zwei', 'z_einG', 'z_zweiG']; }); return sxTask(type, L[i], i); }; }
   ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk', 'sxz'].forEach(function (k) { GEN[k] = sxGen(k); });
 
+  /* =========== Musik: Der Nussknacker (Musiktest Mi 16.12.2026) – alles aus dem Heft, Seite für Seite =========== */
+  var NK_FAKT = {
+    n_abend: 'Am Weihnachtsabend luden die Eltern von Klara und Franz einige Gäste zu einer Weihnachtsfeier ein.',
+    n_onkel: 'Auch Klaras Patenonkel Drosselmeyer kam zur Weihnachtsfeier.',
+    n_geschenk: 'Wie immer hatte der Patenonkel eine Überraschung für Klara dabei: einen bunt bemalten Nussknacker. Klara freute sich sehr darüber.',
+    n_nacht: 'In der Nacht wurde der Nussknacker lebendig. Er kämpfte gegen den Mäusekönig und seine ganze Mäuseschar.',
+    n_pantoffel: 'Klara warf dem Mäusekönig ihren Pantoffel an den Kopf. So schaffte es der Nussknacker, den Mäusekönig zu besiegen.',
+    n_reich: 'Zum Dank lud der Nussknacker Klara ins Reich der Süßigkeiten ein. Dort verwandelte er sich in einen schönen Prinzen.',
+    n_fee: 'Der Prinz holte die Zuckerfee herbei. Gemeinsam wollten sie Klara zu Ehren ein Fest geben.',
+    n_tanz: 'Alle Süßigkeiten tanzten: die spanische Schokolade, der arabische Kaffee, der chinesische Tee und die russischen Pfefferminzbonbons. Besonders gut gefiel Klara und dem Prinzen der Blumenwalzer.',
+    n_traum: 'Am Morgen erwachte Klara in ihrem Bett. Der Nussknacker lag an der Stelle, wo er am Abend hingelegt wurde. War vielleicht alles nur ein Traum?',
+    n_hoffmann: 'Die Geschichte hat E. T. A. Hoffmann geschrieben. Peter I. Tschaikowsky hat sie in seinem Orchesterwerk „Der Nussknacker“ musikalisch umgesetzt.',
+    n_pers: 'Die Hauptpersonen sind: Klara, der Nussknacker, der Mäusekönig, der Prinz und die Zuckerfee.',
+    n_klara: 'Klara ist das Mädchen im Kleid. Sie bekommt den Nussknacker geschenkt.',
+    n_maus: 'Der Mäusekönig ist der Anführer der Mäuse. Er trägt eine Krone und kämpft mit einem Säbel.',
+    n_prinz: 'Der Nussknacker verwandelt sich in einen schönen Prinzen. Prinz und Nussknacker sind also dieselbe Figur.',
+    n_zfee: 'Die Zuckerfee hat Flügel und ein Tutu. Sie lebt im Reich der Süßigkeiten und tanzt für Klara und den Prinzen.',
+    n_suite: '„Der Nussknacker“ wird auch „Nussknacker-Suite“ genannt. Unter einer Suite versteht man eine Abfolge von Orchesterstücken.',
+    n_ballett: '„Der Nussknacker“ ist eine Ballettmusik. Das Wort „Ballett“ kommt vom italienischen Wort „ballo“ und bedeutet „Tanz“.',
+    n_tanzm: 'Beim Ballett wird der Tanz durch Musik begleitet. Die Tänzer versuchen, die Musik und ihre Handlung mit ihren Bewegungen auszudrücken.',
+    n_geb: 'Pjotr Iljitsch Tschaikowsky wurde 1840 in einer kleinen Stadt in Russland geboren.',
+    n_klav: 'Schon mit vier Jahren lernte Tschaikowsky Klavier spielen. Er hatte großes Talent.',
+    n_beamt: 'Als er älter war, machte er eine Ausbildung im Justizministerium und wurde zunächst Beamter. Doch die Arbeit im Büro langweilte ihn.',
+    n_stud: 'Er wollte lieber Musik machen und eigene Stücke schreiben. Mit 22 Jahren begann er ein Musikstudium.',
+    n_erfolg: 'Es dauerte ein paar Jahre, bis Tschaikowsky als Komponist angesehen und berühmt war.',
+    n_1892: '1892 wurde das Ballett „Der Nussknacker“ zum ersten Mal aufgeführt. Es war ein voller Erfolg und ist bis heute eines seiner erfolgreichsten Stücke.',
+    n_komp: 'Ein Komponist ist jemand, der Musik erfindet und aufschreibt.',
+    n_marsch: 'Im Marsch setzt Tschaikowsky die Trompete ein. Sie klingt hell, kräftig und feierlich – genau richtig für einen Marsch.',
+    n_celesta: 'Für den Tanz der Zuckerfee verwendete Tschaikowsky ein damals neuartiges Instrument: die Celesta.',
+    n_celaus: 'Die Celesta sieht fast aus wie ein Klavier, klingt aber wie ein Glockenspiel.',
+    n_celinnen: 'Im Inneren der Celesta sind keine Saiten wie beim Klavier, sondern Platten aus Stahl. Kleine filzbezogene Hämmerchen, die mit den Tasten verbunden sind, bringen sie zum Klingen.',
+    n_celname: 'Der Name „Celesta“ kommt aus dem Französischen und bedeutet so viel wie „die Himmlische“.',
+    n_harfe: 'Am Beginn des Blumenwalzers lässt Tschaikowsky besonders die Harfe zum Einsatz kommen.',
+    n_harfsel: 'Die Harfe hört man eher selten in einem Orchesterstück. Meist wird sie als Soloinstrument eingesetzt.',
+    n_harfgr: 'Eine Harfe ist etwa 1,80 Meter hoch und 40 Kilogramm schwer. Sie ist eines der größten und schwersten Orchesterinstrumente.',
+    n_harfsait: 'Die Harfe hat 47 Saiten. Sie werden gezupft. Außerdem bedient man die Harfe mit 7 Fußpedalen.',
+    n_harfalt: 'Die Harfe ist eines der ältesten Instrumente der Menschheit. Schon die alten Ägypter spielten vor über 5000 Jahren einfache Harfen.',
+    n_zreich: 'Nachdem der Mäusekönig geschlagen ist, brechen Klara und der Nussknacker ins Reich der Zuckerfee auf. Dort besteht fast alles aus Süßigkeiten.',
+    n_ztanz: 'Im Tanz der Zuckerfee tanzt die Zuckerfee für Klara und den Prinzen. Man hört die Celesta.',
+    n_bw: 'Der Blumenwalzer bildet den Abschluss (das Finale) der Nussknacker-Suite. Am Ende tanzen Klara, der Prinz, die Zuckerfee und alle Süßigkeiten einen Walzer.',
+    n_bwblum: 'Neben allerlei Süßigkeiten gibt es im Land der Zuckerfee auch schöne Blumen.',
+    n_walzer: 'Ein Walzer ist ein Tanz im eingängigen Dreivierteltakt. Noch heute tanzen Menschen ihn gern, zum Beispiel auf Hochzeiten.',
+    n_stueck: 'Wichtige Stücke: die Ouvertüre, der Marsch, der Tanz der Zuckerfee, der Russische Tanz, der Arabische Tanz, der Chinesische Tanz, der Tanz der Rohrflöten und der Blumenwalzer.',
+    n_ouv: 'Die Ouvertüre ist das Eröffnungsstück. Mit ihr beginnt die Musik.'
+  };
+  /* Reihenfolge der Geschichte */
+  var NK_SEQ = [['Die Eltern laden am Weihnachtsabend Gäste ein.', 'n_abend'], ['Patenonkel Drosselmeyer schenkt Klara einen bunt bemalten Nussknacker.', 'n_geschenk'],
+    ['Klara legt den Nussknacker schlafen und kuschelt sich in ihr Bett.', 'n_nacht'], ['In der Nacht wird der Nussknacker lebendig und kämpft gegen den Mäusekönig.', 'n_nacht'],
+    ['Klara wirft dem Mäusekönig ihren Pantoffel an den Kopf.', 'n_pantoffel'], ['Der Nussknacker lädt Klara ins Reich der Süßigkeiten ein.', 'n_reich'],
+    ['Der Nussknacker verwandelt sich in einen schönen Prinzen.', 'n_reich'], ['Der Prinz holt die Zuckerfee herbei.', 'n_fee'],
+    ['Alle Süßigkeiten tanzen für Klara – am schönsten ist der Blumenwalzer.', 'n_tanz'], ['Am Morgen erwacht Klara in ihrem Bett.', 'n_traum']];
+  /* Wer ist das? – so wie die Bilder auf dem Blatt „Die Hauptpersonen“ */
+  var NK_WER = [['Ein Mädchen im Kleid mit Rüschen. Sie bekommt zu Weihnachten eine Holzfigur geschenkt.', 'Klara', 'n_klara'],
+    ['Eine Holzfigur in Uniform mit hohem Hut, auf einem kleinen Sockel. Mit ihm kann man Nüsse knacken.', 'der Nussknacker', 'n_geschenk'],
+    ['Er hat runde Ohren, trägt eine Krone und kämpft mit einem Säbel.', 'der Mäusekönig', 'n_maus'],
+    ['Ein junger Mann in roter Jacke mit Hut. In ihn hat sich der Nussknacker verwandelt.', 'der Prinz', 'n_prinz'],
+    ['Sie hat Flügel und ein Ballettkleid (Tutu) und tanzt im Reich der Süßigkeiten.', 'die Zuckerfee', 'n_zfee']];
+  /* Welche Süßigkeit kommt aus welchem Land? */
+  var NK_LAND = [['die Schokolade', 'spanisch', 'Spanischer Tanz'], ['der Kaffee', 'arabisch', 'Arabischer Tanz'], ['der Tee', 'chinesisch', 'Chinesischer Tanz'], ['die Pfefferminzbonbons', 'russisch', 'Russischer Tanz']];
+  var NK = {
+    nkg: [
+      { f: 'm', r: 'n_abend', q: 'Wann luden die Eltern von Klara und Franz einige Gäste ein?', a: 'am Weihnachtsabend', w: ['am Nikolaustag', 'an Silvester', 'an Klaras Geburtstag'] },
+      { f: 'm', r: 'n_abend', q: 'Wessen Eltern luden einige Gäste ein?', a: 'die Eltern von Klara und Franz', w: ['die Eltern von Drosselmeyer', 'die Eltern des Prinzen'] },
+      { f: 'm', r: 'n_onkel', q: 'Wer kam auch zur Weihnachtsfeier?', a: 'Klaras Patenonkel Drosselmeyer', w: ['der Mäusekönig', 'die Zuckerfee', 'Klaras Lehrerin'] },
+      { f: 'm', r: 'n_geschenk', q: 'Welche Überraschung hatte der Patenonkel für Klara?', a: 'einen bunt bemalten Nussknacker', w: ['eine Puppe aus Porzellan', 'einen Teddybären', 'eine Spieluhr'] },
+      { f: 'm', r: 'n_nacht', q: 'Gegen wen kämpfte der Nussknacker?', a: 'gegen den Mäusekönig und seine Mäuseschar', w: ['gegen den Prinzen', 'gegen Franz und seine Freunde', 'gegen die Zuckerfee'] },
+      { f: 'm', r: 'n_pantoffel', q: 'Was hat Klara getan, um dem Nussknacker zu helfen?', a: 'Sie warf dem Mäusekönig ihren Pantoffel an den Kopf.', w: ['Sie rief ihre Eltern.', 'Sie versteckte den Nussknacker im Schrank.', 'Sie gab dem Mäusekönig Käse.'] },
+      { f: 'm', r: 'n_reich', q: 'Wohin lud der Nussknacker Klara zum Dank ein?', a: 'ins Reich der Süßigkeiten', w: ['in sein Schloss am Meer', 'in den Wald der Mäuse', 'zu einem Ball beim König'] },
+      { f: 'm', r: 'n_reich', q: 'In wen verwandelte sich der Nussknacker?', a: 'in einen schönen Prinzen', w: ['in einen Mäusekönig', 'in einen Zauberer', 'in einen Zinnsoldaten'] },
+      { f: 'm', r: 'n_fee', q: 'Wen holte der Prinz herbei?', a: 'die Zuckerfee', w: ['den Mäusekönig', 'Klaras Eltern', 'den Patenonkel'] },
+      { f: 'm', r: 'n_tanz', q: 'Welcher Tanz gefiel Klara und dem Prinzen besonders gut?', a: 'der Blumenwalzer', w: ['der Marsch', 'der Russische Tanz', 'der Chinesische Tanz'] },
+      { f: 'm', r: 'n_nacht', q: 'Wann wurde der Nussknacker lebendig?', a: 'in der Nacht', w: ['am Morgen', 'beim Abendessen'] },
+      { f: 'm', r: 'n_traum', q: 'Wo erwachte Klara am Morgen?', a: 'in ihrem Bett', w: ['im Reich der Süßigkeiten', 'unter dem Weihnachtsbaum', 'im Schloss des Prinzen'] },
+      { f: 'm', r: 'n_hoffmann', q: 'Wer hat die Geschichte vom Nussknacker geschrieben?', a: 'E. T. A. Hoffmann', w: ['Peter I. Tschaikowsky', 'die Brüder Grimm'] },
+      { f: 'm', r: 'n_hoffmann', q: 'Wer hat die Musik zur Geschichte komponiert?', a: 'Peter I. Tschaikowsky', w: ['E. T. A. Hoffmann', 'Wolfgang Amadeus Mozart'] },
+      { f: 'g', r: 'n_onkel', s: 'Klaras Patenonkel heißt ___.', a: ['Drosselmeyer', 'Drosselmeier'] },
+      { f: 'g', r: 'n_abend', s: 'Klaras Bruder heißt ___.', a: ['Franz'] },
+      { f: 'g', r: 'n_pantoffel', s: 'Klara warf dem Mäusekönig ihren ___ an den Kopf.', a: ['Pantoffel', 'Hausschuh'] },
+      { f: 'g', r: 'n_reich', s: 'Der Nussknacker verwandelte sich in einen schönen ___.', a: ['Prinzen', 'Prinz'] },
+      { f: 'k', r: ['n_tanz'], q: 'Welche Süßigkeiten tanzten im Reich der Süßigkeiten?', o: [['spanische Schokolade', 1], ['arabischer Kaffee', 1], ['chinesischer Tee', 1], ['russische Pfefferminzbonbons', 1], ['französischer Käse', 0], ['italienische Pizza', 0]] },
+      { f: 't', r: 'n_geschenk', s: 'Den Nussknacker bekam Klara von ihren Eltern.', ok: false },
+      { f: 't', r: 'n_traum', s: 'Am Ende fragt man sich, ob alles nur ein Traum war.', ok: true },
+      { f: 't', r: 'n_abend', s: 'Klara und Franz luden die Gäste selbst ein.', ok: false },
+      { f: 't', r: 'n_pantoffel', s: 'Mit Klaras Hilfe besiegte der Nussknacker den Mäusekönig.', ok: true },
+      { f: 'nseq' }, { f: 'nseq' }, { f: 'nseq' }
+    ],
+    nkp: [
+      { f: 'nwer' }, { f: 'nwer' }, { f: 'nwer' }, { f: 'nwer' },
+      { f: 'm', r: 'n_onkel', q: 'Wer schenkt Klara den Nussknacker?', a: 'ihr Patenonkel Drosselmeyer', w: ['ihr Bruder Franz', 'die Zuckerfee'] },
+      { f: 'm', r: 'n_maus', q: 'Wer ist der Anführer der Mäuse?', a: 'der Mäusekönig', w: ['der Prinz', 'Franz'] },
+      { f: 'm', r: 'n_zfee', q: 'Wer tanzt für Klara und den Prinzen?', a: 'die Zuckerfee', w: ['der Mäusekönig', 'Franz'] },
+      { f: 'k', r: ['n_pers'], q: 'Wer gehört zu den Hauptpersonen?', o: [['Klara', 1], ['der Nussknacker', 1], ['der Mäusekönig', 1], ['die Zuckerfee', 1], ['Schneewittchen', 0], ['der Weihnachtsmann', 0]] },
+      { f: 'g', r: 'n_klara', s: 'Das Mädchen in der Geschichte heißt ___.', a: ['Klara', 'Clara'] },
+      { f: 't', r: 'n_zfee', s: 'Die Zuckerfee kämpft gegen den Nussknacker.', ok: false },
+      { f: 't', r: 'n_prinz', s: 'Der Prinz und der Nussknacker sind eigentlich dieselbe Figur.', ok: true }
+    ],
+    nkb: [
+      { f: 'm', r: 'n_ballett', q: 'Was ist „Der Nussknacker“?', a: 'eine Ballettmusik', w: ['ein Weihnachtslied', 'ein Theaterstück ohne Musik', 'ein Gedicht'] },
+      { f: 'm', r: 'n_suite', q: 'Wie nennt man den Nussknacker auch noch?', a: 'Nussknacker-Suite', w: ['Nussknacker-Sinfonie', 'Nussknacker-Polka'] },
+      { f: 'm', r: 'n_suite', q: 'Was versteht man unter einer <b>Suite</b>?', a: 'eine Abfolge von Orchesterstücken', w: ['ein einzelnes Lied für Klavier', 'ein Tanz im Dreivierteltakt', 'ein großes Musikinstrument'] },
+      { f: 'm', r: 'n_ballett', q: 'Aus welcher Sprache kommt das Wort „Ballett“?', a: 'aus dem Italienischen', w: ['aus dem Französischen', 'aus dem Russischen', 'aus dem Englischen'] },
+      { f: 'm', r: 'n_ballett', q: 'Was bedeutet das italienische Wort „ballo“?', a: 'Tanz', w: ['Ball', 'Musik', 'Fest'] },
+      { f: 'm', r: 'n_tanzm', q: 'Was versuchen die Tänzer beim Ballett?', a: 'die Musik und ihre Handlung mit Bewegungen auszudrücken', w: ['möglichst laut zu singen', 'die Instrumente selbst zu spielen'] },
+      { f: 'g', r: 'n_suite', s: 'Unter einer ___ versteht man eine Abfolge von Orchesterstücken.', a: ['Suite'] },
+      { f: 'g', r: 'n_ballett', s: 'Das Wort „Ballett“ kommt vom italienischen Wort „___“.', a: ['ballo', 'Ballo'] },
+      { f: 'g', r: 'n_tanzm', s: 'Beim Ballett wird der Tanz durch ___ begleitet.', a: ['Musik'] },
+      { f: 't', r: 'n_ballett', s: '„Ballo“ bedeutet „Tanz“.', ok: true },
+      { f: 't', r: 'n_suite', s: 'Eine Suite ist ein einzelnes, kurzes Lied.', ok: false }
+    ],
+    nkt: [
+      { f: 'g', r: 'n_geb', s: 'Pjotr Iljitsch Tschaikowsky ist ein berühmter Komponist aus ___.', a: ['Russland', 'einer kleinen Stadt in Russland'] },
+      { f: 'g', r: 'n_klav', s: 'Das Klavierspiel beginnt er bereits im Alter von ___ Jahren.', a: ['4', 'vier'] },
+      { f: 'g', r: 'n_beamt', s: 'Tschaikowsky wird zunächst im Justizministerium ___.', a: ['Beamter'] },
+      { f: 'g', r: 'n_beamt', s: 'Tschaikowsky wird zunächst ___ Beamter.', a: ['im Justizministerium', 'Justizministerium'] },
+      { f: 'g', r: 'n_stud', s: 'Er entscheidet sich dann aber für ein ___-Studium.', a: ['Musik'] },
+      { f: 'g', r: 'n_erfolg', s: 'Es dauert einige Jahre, bis Tschaikowsky Erfolg als ___ hat.', a: ['Komponist'] },
+      { f: 'g', r: 'n_1892', s: 'Das Ballett „Der ___“ ist bis heute eines seiner erfolgreichsten Stücke.', a: ['Nussknacker'] },
+      { f: 'm', r: 'n_geb', q: 'In welchem Jahr wurde Tschaikowsky geboren?', a: '1840', w: ['1892', '1740', '1940'] },
+      { f: 'm', r: 'n_geb', q: 'Wo wurde Tschaikowsky geboren?', a: 'in einer kleinen Stadt in Russland', w: ['in einer großen Stadt in Italien', 'in Wien in Österreich'] },
+      { f: 'm', r: 'n_1892', q: 'Wann wurde „Der Nussknacker“ zum ersten Mal aufgeführt?', a: '1892', w: ['1840', '1862', '1992'] },
+      { f: 'm', r: 'n_stud', q: 'Wie alt war Tschaikowsky, als er sein Musikstudium begann?', a: '22 Jahre', w: ['4 Jahre', '12 Jahre', '40 Jahre'] },
+      { f: 'm', r: 'n_klav', q: 'Welches Instrument lernte Tschaikowsky schon mit vier Jahren?', a: 'Klavier', w: ['Geige', 'Harfe', 'Trompete'] },
+      { f: 'm', r: 'n_beamt', q: 'Wo machte Tschaikowsky zuerst eine Ausbildung?', a: 'im Justizministerium', w: ['in einer Musikschule', 'in einer Bäckerei', 'in einem Theater'] },
+      { f: 'm', r: 'n_beamt', q: 'Warum hörte er mit der Arbeit im Büro auf?', a: 'Die Arbeit langweilte ihn. Er wollte lieber Musik machen.', w: ['Er wurde krank.', 'Er zog nach Amerika.'] },
+      { f: 'm', r: 'n_komp', q: 'Was ist ein <b>Komponist</b>?', a: 'jemand, der Musik erfindet und aufschreibt', w: ['jemand, der im Orchester Geige spielt', 'jemand, der Bühnenbilder malt'] },
+      { f: 't', r: 'n_1892', s: 'Die erste Aufführung des Nussknackers war ein voller Erfolg.', ok: true },
+      { f: 't', r: 'n_erfolg', s: 'Tschaikowsky war sofort nach dem Studium weltberühmt.', ok: false }
+    ],
+    nki: [
+      { f: 'm', r: 'n_marsch', q: 'Welches Instrument setzt Tschaikowsky im <b>Marsch</b> ein? (Schlagzeug, Trompete, Klavier oder Gitarre)', a: 'die Trompete', w: ['die Gitarre', 'das Klavier', 'das Schlagzeug'] },
+      { f: 'm', r: 'n_celesta', q: 'Wie heißt das neuartige Instrument im <b>Tanz der Zuckerfee</b>?', a: 'die Celesta', w: ['die Harfe', 'das Cello', 'die Trompete'] },
+      { f: 'm', r: 'n_celaus', q: 'Wie sieht die Celesta aus – und wie klingt sie?', a: 'sieht aus wie ein Klavier, klingt wie ein Glockenspiel', w: ['sieht aus wie eine Gitarre, klingt wie eine Trommel', 'sieht aus wie eine Harfe, klingt wie eine Trompete'] },
+      { f: 'm', r: 'n_celinnen', q: 'Was ist im Inneren der Celesta?', a: 'Platten aus Stahl', w: ['Saiten wie beim Klavier', 'Felle wie bei einer Trommel'] },
+      { f: 'm', r: 'n_celinnen', q: 'Womit werden die Stahlplatten der Celesta zum Klingen gebracht?', a: 'mit kleinen filzbezogenen Hämmerchen', w: ['mit einem Geigenbogen', 'mit den Fingern gezupft'] },
+      { f: 'm', r: 'n_celname', q: 'Was bedeutet der Name „Celesta“?', a: 'die Himmlische', w: ['die Süße', 'die Glocke', 'die Fee'] },
+      { f: 'm', r: 'n_celname', q: 'Aus welcher Sprache kommt der Name „Celesta“?', a: 'aus dem Französischen', w: ['aus dem Italienischen', 'aus dem Russischen'] },
+      { f: 'm', r: 'n_harfe', q: 'Welches Instrument hört man besonders am <b>Beginn des Blumenwalzers</b>?', a: 'die Harfe', w: ['die Celesta', 'die Trompete', 'das Schlagzeug'] },
+      { f: 'm', r: 'n_harfsel', q: 'Wie wird die Harfe meistens eingesetzt?', a: 'als Soloinstrument', w: ['als Begleitung im Marsch', 'nur in der Kirche'] },
+      { f: 'm', r: 'n_harfalt', q: 'Seit wann gibt es schon Harfen?', a: 'seit über 5000 Jahren – schon bei den alten Ägyptern', w: ['seit ungefähr 50 Jahren', 'erst seit Tschaikowsky'] },
+      { f: 'g', r: 'n_harfgr', s: 'Die Harfe ist etwa ___ Meter hoch.', a: ['1,80', '1.80', '1,8'] },
+      { f: 'g', r: 'n_harfgr', s: 'Eine Harfe wiegt ungefähr ___ Kilogramm.', a: ['40', 'vierzig'] },
+      { f: 'g', r: 'n_harfsait', s: 'Die Harfe hat ___ Saiten.', a: ['47'] },
+      { f: 'g', r: 'n_harfsait', s: 'Die Saiten der Harfe werden von der Spielerin oder dem Spieler ___.', a: ['gezupft'] },
+      { f: 'g', r: 'n_harfsait', s: 'Außerdem bedient man die Harfe mit ___ Fußpedalen.', a: ['7', 'sieben'] },
+      { f: 'g', r: 'n_harfalt', s: 'Schon die alten ___ spielten vor über 5000 Jahren einfache Harfen.', a: ['Ägypter'] },
+      { f: 'g', r: 'n_celesta', s: 'Im Tanz der Zuckerfee spielt die ___.', a: ['Celesta'] },
+      { f: 'k', r: ['n_harfsait', 'n_harfgr'], q: 'Welche Sätze über die <b>Harfe</b> stimmen?', o: [['Sie hat 47 Saiten.', 1], ['Sie wiegt etwa 40 kg.', 1], ['Die Saiten werden gezupft.', 1], ['Sie hat Tasten wie ein Klavier.', 0], ['Sie ist ein ganz neues Instrument.', 0]] },
+      { f: 'k', r: ['n_celaus', 'n_celinnen'], q: 'Welche Sätze über die <b>Celesta</b> stimmen?', o: [['Sie sieht aus wie ein kleines Klavier.', 1], ['Sie klingt wie ein Glockenspiel.', 1], ['Innen sind Platten aus Stahl.', 1], ['Sie hat 47 Saiten.', 0], ['Man bläst hinein.', 0]] },
+      { f: 't', r: 'n_harfgr', s: 'Die Harfe ist eines der größten und schwersten Orchesterinstrumente.', ok: true },
+      { f: 't', r: 'n_celinnen', s: 'Die Celesta hat Saiten wie ein Klavier.', ok: false }
+    ],
+    nks: [
+      { f: 'k', r: ['n_stueck'], q: 'Welche Stücke gehören zum <b>Nussknacker</b>?', o: [['die Ouvertüre', 1], ['der Marsch', 1], ['der Tanz der Zuckerfee', 1], ['der Blumenwalzer', 1], ['der Hummelflug', 0], ['die kleine Nachtmusik', 0]] },
+      { f: 'k', r: ['n_stueck'], q: 'Welche Tänze gehören zum <b>Nussknacker</b>?', o: [['der Russische Tanz', 1], ['der Arabische Tanz', 1], ['der Chinesische Tanz', 1], ['der Tanz der Rohrflöten', 1], ['der Ententanz', 0], ['der Schuhplattler', 0]] },
+      { f: 'm', r: 'n_bw', q: 'Welches Stück bildet den <b>Abschluss</b> (das Finale) der Nussknacker-Suite?', a: 'der Blumenwalzer', w: ['die Ouvertüre', 'der Marsch', 'der Tanz der Zuckerfee'] },
+      { f: 'm', r: 'n_ouv', q: 'Mit welchem Stück beginnt der Nussknacker?', a: 'mit der Ouvertüre', w: ['mit dem Blumenwalzer', 'mit dem Tanz der Rohrflöten'] },
+      { f: 'm', r: 'n_walzer', q: 'In welchem Takt tanzt man einen <b>Walzer</b>?', a: 'im Dreivierteltakt', w: ['im Viervierteltakt', 'im Zweivierteltakt'] },
+      { f: 'm', r: 'n_walzer', q: 'Wo tanzen Menschen noch heute gern Walzer?', a: 'zum Beispiel auf Hochzeiten', w: ['beim Fußballspiel', 'im Schwimmbad'] },
+      { f: 'm', r: 'n_bw', q: 'Wer tanzt am Ende den Blumenwalzer?', a: 'Klara, der Prinz, die Zuckerfee und alle Süßigkeiten', w: ['nur der Mäusekönig', 'nur Klaras Eltern'] },
+      { f: 'm', r: 'n_bwblum', q: 'Was gibt es im Land der Zuckerfee neben Süßigkeiten?', a: 'schöne Blumen', w: ['viele Mäuse', 'hohe Berge'] },
+      { f: 'm', r: 'n_zreich', q: 'Woraus besteht im Reich der Zuckerfee fast alles?', a: 'aus Süßigkeiten', w: ['aus Eis', 'aus Holz', 'aus Gold'] },
+      { f: 'm', r: 'n_zreich', q: 'Wann brechen Klara und der Nussknacker ins Reich der Zuckerfee auf?', a: 'nachdem der Mäusekönig geschlagen ist', w: ['bevor die Gäste kommen', 'am nächsten Weihnachtsabend'] },
+      { f: 'm', r: 'n_ztanz', q: 'Welches Instrument gehört zum <b>Tanz der Zuckerfee</b>?', a: 'die Celesta', w: ['die Harfe', 'die Trompete'] },
+      { f: 'm', r: 'n_harfe', q: 'Welches Instrument gehört zum Beginn des <b>Blumenwalzers</b>?', a: 'die Harfe', w: ['die Celesta', 'die Trompete'] },
+      { f: 'm', r: 'n_marsch', q: 'Welches Instrument gehört zum <b>Marsch</b>?', a: 'die Trompete', w: ['die Harfe', 'die Celesta'] },
+      { f: 'g', r: 'n_walzer', s: 'Ein Walzer ist ein Tanz im ___takt.', a: ['Dreiviertel', 'Dreiviertel-', '3/4'] },
+      { f: 'g', r: 'n_bw', s: 'Das letzte Stück, das Finale, ist der ___.', a: ['Blumenwalzer'] },
+      { f: 't', r: 'n_bw', s: 'Der Blumenwalzer ist das erste Stück des Nussknackers.', ok: false },
+      { f: 'nland' }, { f: 'nland' }, { f: 'nland' }
+    ]
+  };
+  function MU(o) { o.sach = false; o.mus = true; return o; }
+  function nkTask(type, it, i) {
+    if (it.f === 'nseq') {
+      var j = rnd(0, NK_SEQ.length - 2), fw = Math.random() < 0.7, tg = fw ? j + 1 : j, from = fw ? j : j + 1;
+      var oth = shuffle(NK_SEQ.filter(function (x, n) { return n !== tg && n !== from; })).slice(0, 2).map(function (x) { return x[0]; });
+      return MU(SU({ type: type, key: 'nkq-' + from + (fw ? '+' : '-'), items: [NK_SEQ[tg][1]], q: '<b>Die Geschichte: Was passiert direkt ' + (fw ? 'danach' : 'davor') + '?</b><br>' + NK_SEQ[from][0],
+        opts: opts(NK_SEQ[tg][0], oth), hint: 'Geh die Geschichte im Kopf durch: Gäste → Geschenk → Nacht → Kampf → Pantoffel → Reich der Süßigkeiten → Prinz → Zuckerfee → Tänze → Morgen.',
+        ex: (fw ? 'Danach: ' : 'Davor: ') + '<b>' + NK_SEQ[tg][0] + '</b>' }));
+    }
+    if (it.f === 'nwer') {
+      var W = NK_WER[pickByRegel(NK_WER, function (x) { return [x[2]]; })], names = NK_WER.map(function (x) { return x[1]; });
+      if (Math.random() < 0.6) return MU(SU({ type: type, key: 'nkw-' + W[1], items: [W[2]], q: '<b>Die Hauptpersonen: Wer ist das?</b><br>' + W[0], opts: fixedOpts(names, W[1]), grid2: true,
+        hint: 'Denk an die fünf Bilder auf deinem Blatt: Klara, Nussknacker, Mäusekönig, Prinz, Zuckerfee.', ex: '<b>' + W[1].charAt(0).toUpperCase() + W[1].slice(1) + '</b>. ' + NK_FAKT[W[2]] }));
+      var others = NK_WER.filter(function (x) { return x !== W; });
+      return MU(SU({ type: type, key: 'nkw2-' + W[1], items: [W[2]], q: '<b>Was passt zu: ' + W[1] + '?</b>', opts: opts(W[0], shuffle(others).slice(0, 2).map(function (x) { return x[0]; })),
+        hint: 'Denk an die fünf Bilder auf deinem Blatt.', ex: NK_FAKT[W[2]] }));
+    }
+    if (it.f === 'nland') {
+      var L = pick(NK_LAND), lands = NK_LAND.map(function (x) { return x[1]; });
+      if (Math.random() < 0.5) return MU(SU({ type: type, key: 'nkl-' + L[0], items: ['n_tanz'], q: '<b>Im Reich der Süßigkeiten tanzt ' + L[0] + '.</b> Aus welchem Land kommt sie?', opts: fixedOpts(lands, L[1]), grid2: true, center: true,
+        hint: 'Spanische Schokolade, arabischer Kaffee, chinesischer Tee, russische Pfefferminzbonbons.', ex: 'Es ist <b>' + L[1] + '</b>: ' + L[2] + '. ' + NK_FAKT.n_tanz }));
+      var sweets = NK_LAND.map(function (x) { return x[0]; });
+      return MU(SU({ type: type, key: 'nkl2-' + L[0], items: ['n_tanz'], q: '<b>Wer tanzt beim ' + L[2] + '?</b>', opts: fixedOpts(sweets, L[0]), grid2: true, center: true,
+        hint: 'Spanische Schokolade, arabischer Kaffee, chinesischer Tee, russische Pfefferminzbonbons.', ex: 'Beim ' + L[2] + ' tanzt <b>' + L[0] + '</b>.' }));
+    }
+    var t = sxTask(type, it, i); return MU(t);
+  }
+  function nkIds(x) { return x.f === 'nseq' ? ['n_nacht', 'n_pantoffel', 'n_reich', 'n_fee', 'n_traum'] : x.f === 'nwer' ? ['n_klara', 'n_maus', 'n_prinz', 'n_zfee'] : x.f === 'nland' ? ['n_tanz'] : sxIds(x); }
+  function nkGen(type) { return function () { var L = NK[type], i = pickByRegel(L, nkIds); return nkTask(type, L[i], i); }; }
+  Object.keys(NK_FAKT).forEach(function (k) { SX_FAKT[k] = NK_FAKT[k]; });
+  ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'].forEach(function (k) { GEN[k] = nkGen(k); });
+
   window.EULE_REGELN = { list: Object.assign({}, REGELN, SX_FAKT), stats: regelStats, level: regelLevel, record: recordRegeln };
 
   GEN.mteil = genMteil; GEN.mname = genMname; GEN.mmerk = genMmerk; GEN.mschl = genMschl; GEN.msilb = genMsilb; GEN.mzahl = genMzahl; GEN.mtakt = genMtakt; GEN.mhoer = genMhoer;
@@ -6241,7 +6622,55 @@ window.EULE = (function () {
     { v: '<div class="xstack c">' + xrow([chip('helfen', 'y'), chip('schenken', 'y'), chip('geben', 'y')]) + xrow([chip('bringen', 'y', 1), chip('erzählen', 'y', 1), chip('zeigen', 'y', 1)]) + '</div>',
       x: 'Nach diesen Verben steht oft ein Dativ. Wem hilfst du? Wem schenkst du etwas? Wem erzählst du etwas? Achtung: Man fragt <b>Wem</b>, nicht Wen!' }
   ]; } };
-  EXPL.fall = Object.assign({}, EXPL.geni, { t: 'Welcher Fall?', m: 'Wer oder was? → Nominativ. Wessen? → Genitiv. Wem? → Dativ. Wen oder was? → Akkusativ.', f: function () { return EXPL.nom.f().slice(0, 1).concat(EXPL.geni.f().slice(0, 1), EXPL.dat.f().slice(0, 1)); } });
+  EXPL.akk = { t: 'Der 4. Fall: Akkusativ', m: '4. Fall = Akkusativ = Wenfall. Frage: Wen oder was? Artikel: den, die, das', f: function () { return [
+    { v: '<div class="xstack c">' + chip('Der Hund jagt den Ball.', 'ek wrap') + arrow('Wen oder was jagt der Hund?', 1) + chip('den Ball', 'g', 2) + '</div>',
+      x: 'Frag: <b>Wen oder was</b> jagt der Hund? – <b>den Ball</b>. Diese Wortgruppe steht im <b>Akkusativ</b>, dem 4. Fall. Man sagt auch <b>Wenfall</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('d<b>en</b> Hund', 'b', 1), chip('die Katze', 'r', 1), chip('das Pferd', 'g', 1)]) + xrow([chip('ein<b>en</b> Hund', 'b', 2), chip('eine Katze', 'r', 2), chip('ein Pferd', 'g', 2)]) + '</div>',
+      x: 'Die Artikel im Akkusativ: <b>den</b>, die, das – oder <b>einen</b>, eine, ein. Nur bei <b>der</b>-Wörtern ändert sich etwas: der Hund → <b>den</b> Hund.' },
+    { v: '<div class="xstack c">' + xrow([chip('Wem? → dem', 'y', 1), chip('Wen? → den', 'g', 2)]) + xrow([chip('Ich helfe <b>dem</b> Hund.', 'y', 3)]) + xrow([chip('Ich sehe <b>den</b> Hund.', 'g', 4)]) + '</div>',
+      x: 'Die große Falle: <b>dem</b> oder <b>den</b>? Frag immer zuerst! <b>Wem</b> helfe ich? → <b>dem</b> (Dativ, mit m). <b>Wen</b> sehe ich? → <b>den</b> (Akkusativ, mit n). Merktrick: m zu m, n zu n.' },
+    { v: '<div class="xstack c">' + xrow([chip('sehen', 'g'), chip('suchen', 'g'), chip('besuchen', 'g')]) + xrow([chip('helfen', 'y', 1), chip('danken', 'y', 1), chip('gratulieren', 'y', 1)]) + '</div>',
+      x: 'Grün: Nach diesen Verben fragst du <b>Wen oder was?</b> → Akkusativ. Gelb: Nach helfen, danken, gratulieren fragst du <b>Wem?</b> → Dativ.' }
+  ]; } };
+  EXPL.ftab = { t: 'Die Fälle-Tabelle', m: 'Nominativ – Genitiv – Dativ – Akkusativ. Probesätze: … ist da · Das ist die Mütze … · Ich helfe … · Ich sehe …', f: function () { return [
+    { v: '<div class="xstack c">' + xrow([chip('1. Wer oder was?', 'b'), chip('der Hund', 'b', 1)]) + xrow([chip('2. Wessen?', 'r', 1), chip('des Hundes', 'r', 2)]) + xrow([chip('3. Wem?', 'y', 2), chip('dem Hund', 'y', 3)]) + xrow([chip('4. Wen oder was?', 'g', 3), chip('den Hund', 'g', 4)]) + '</div>',
+      x: 'So sieht die Tabelle für <b>der Hund</b> aus: der – des – dem – den. Merksatz für die Reihenfolge: <i><b>N</b>ie <b>G</b>eht <b>D</b>ie <b>A</b>meise</i> – Nominativ, Genitiv, Dativ, Akkusativ.' },
+    { v: '<div class="xstack c">' + xrow([chip('die Katze', 'b'), chip('der Katze', 'r', 1), chip('der Katze', 'y', 2), chip('die Katze', 'g', 3)]) + xrow([chip('das Pferd', 'b', 4), chip('des Pferdes', 'r', 4), chip('dem Pferd', 'y', 4), chip('das Pferd', 'g', 4)]) + '</div>',
+      x: 'Bei <b>die</b>-Wörtern: die – der – der – die. Bei <b>das</b>-Wörtern: das – des – dem – das. Manche Formen sehen gleich aus – dann hilft nur die <b>Frage</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('die Kinder', 'b'), chip('der Kinder', 'r', 1), chip('den Kinder<b>n</b>', 'y', 2), chip('die Kinder', 'g', 3)]) + '</div>',
+      x: 'In der <b>Mehrzahl</b>: die – der – <b>den …n</b> – die. Im Dativ bekommt das Nomen ein <b>-n</b>.' },
+    { v: '<div class="xstack c">' + chip('… ist da.', 'b') + chip('Das ist die Mütze …', 'r', 1) + chip('Ich helfe …', 'y', 2) + chip('Ich sehe …', 'g', 3) + '</div>',
+      x: 'Mit diesen <b>Probesätzen</b> findest du jede Form: <i>Der Hund ist da</i> (1.) · <i>Das ist die Mütze des Hundes</i> (2.) · <i>Ich helfe dem Hund</i> (3.) · <i>Ich sehe den Hund</i> (4.).' }
+  ]; } };
+  EXPL.fall = Object.assign({}, EXPL.geni, { t: 'Welcher Fall?', m: 'Wer oder was? → Nominativ. Wessen? → Genitiv. Wem? → Dativ. Wen oder was? → Akkusativ.', f: function () { return EXPL.nom.f().slice(0, 1).concat(EXPL.geni.f().slice(0, 1), EXPL.dat.f().slice(0, 1), EXPL.akk.f().slice(0, 1), EXPL.akk.f().slice(2, 3)); } });
+  EXPL.nkg = { t: 'Die Geschichte vom Nussknacker', m: 'Gäste → Geschenk → Kampf → Pantoffel → Reich der Süßigkeiten → Prinz → Zuckerfee → Tänze → Morgen im Bett', f: function () { return [
+    { v: '<div class="xstack c">' + chip('🎄 Weihnachtsabend', 'y') + arrow('', 1) + chip('Onkel Drosselmeyer schenkt einen Nussknacker', 'b wrap', 1) + '</div>', x: 'Am <b>Weihnachtsabend</b> laden die Eltern von Klara und Franz Gäste ein. Patenonkel <b>Drosselmeyer</b> schenkt Klara einen <b>bunt bemalten Nussknacker</b>.' },
+    { v: '<div class="xstack c">' + chip('🌙 In der Nacht', 'y') + arrow('', 1) + chip('Nussknacker gegen Mäusekönig', 'r wrap', 1) + arrow('', 2) + chip('🥿 Klaras Pantoffel trifft den Mäusekönig!', 'g wrap', 2) + '</div>', x: 'In der Nacht wird der Nussknacker <b>lebendig</b> und kämpft gegen den <b>Mäusekönig</b> und seine Mäuseschar. Klara wirft dem Mäusekönig ihren <b>Pantoffel</b> an den Kopf – so gewinnt der Nussknacker.' },
+    { v: '<div class="xstack c">' + chip('🍬 Reich der Süßigkeiten', 'y') + arrow('', 1) + chip('Nussknacker → Prinz', 'b', 1) + arrow('', 2) + chip('Zuckerfee', 'r', 2) + '</div>', x: 'Zum Dank lädt der Nussknacker Klara ins <b>Reich der Süßigkeiten</b> ein. Dort wird er ein <b>schöner Prinz</b>. Er holt die <b>Zuckerfee</b> herbei.' },
+    { v: '<div class="xstack c">' + xrow([chip('spanische Schokolade', 'b'), chip('arabischer Kaffee', 'b')]) + xrow([chip('chinesischer Tee', 'b', 1), chip('russische Pfefferminzbonbons', 'b', 1)]) + chip('🌸 Blumenwalzer', 'g', 2) + '</div>', x: 'Alle Süßigkeiten tanzen. Am besten gefällt Klara und dem Prinzen der <b>Blumenwalzer</b>. Am Morgen wacht Klara in ihrem <b>Bett</b> auf. War alles nur ein Traum?' }
+  ]; } };
+  EXPL.nkp = { t: 'Die Hauptpersonen', m: 'Klara · Nussknacker · Mäusekönig · Prinz · Zuckerfee', f: function () { return [
+    { v: '<div class="xstack c">' + xrow([chip('👧 Klara', 'r'), chip('🪖 Nussknacker', 'b', 1), chip('👑🐭 Mäusekönig', 'y', 2)]) + xrow([chip('🤴 Prinz', 'g', 3), chip('🧚 Zuckerfee', 'r', 4)]) + '</div>',
+      x: '<b>Klara</b>: Mädchen im Kleid. <b>Nussknacker</b>: Holzfigur in Uniform mit hohem Hut. <b>Mäusekönig</b>: Krone und Säbel. <b>Prinz</b>: rote Jacke – er war vorher der Nussknacker. <b>Zuckerfee</b>: Flügel und Tutu.' }
+  ]; } };
+  EXPL.nkb = { t: 'Ballett & Suite', m: 'Suite = Abfolge von Orchesterstücken · Ballett kommt von „ballo“ = Tanz', f: function () { return [
+    { v: '<div class="xstack c">' + chip('Suite', 'y') + arrow('bedeutet', 1) + xrow([chip('Stück 1', 'b', 2), chip('Stück 2', 'b', 2), chip('Stück 3', 'b', 2), chip('…', 'b', 2)]) + '</div>', x: 'Eine <b>Suite</b> ist eine <b>Abfolge von Orchesterstücken</b> – viele Stücke hintereinander. Darum sagt man auch <b>Nussknacker-Suite</b>.' },
+    { v: '<div class="xstack c">' + chip('Ballett', 'y') + arrow('italienisch', 1) + chip('ballo = Tanz', 'g', 2) + '</div>', x: '„Der Nussknacker“ ist eine <b>Ballettmusik</b>. „Ballett“ kommt vom italienischen <b>„ballo“</b> und heißt <b>Tanz</b>. Die Tänzer zeigen die Musik und die Geschichte mit Bewegungen.' }
+  ]; } };
+  EXPL.nkt = { t: 'Tschaikowsky', m: '1840 Russland · mit 4 Klavier · Beamter · mit 22 Musikstudium · 1892 Nussknacker', f: function () { return [
+    { v: '<div class="xstack c">' + chip('1840 · Russland', 'b') + arrow('', 1) + chip('mit 4: Klavier', 'y', 1) + arrow('', 2) + chip('Beamter (langweilig!)', 'r', 2) + arrow('', 3) + chip('mit 22: Musikstudium', 'g', 3) + arrow('', 4) + chip('1892: Der Nussknacker', 'b', 4) + '</div>',
+      x: 'Tschaikowsky wurde <b>1840</b> in einer kleinen Stadt in <b>Russland</b> geboren. Mit <b>4</b> Jahren lernte er <b>Klavier</b>. Zuerst wurde er <b>Beamter</b>, aber das Büro langweilte ihn. Mit <b>22</b> begann er ein <b>Musikstudium</b>. <b>1892</b> wurde „Der Nussknacker“ zum ersten Mal aufgeführt – ein voller Erfolg.' }
+  ]; } };
+  EXPL.nki = { t: 'Die Instrumente', m: 'Marsch → Trompete · Zuckerfee → Celesta · Blumenwalzer → Harfe', f: function () { return [
+    { v: '<div class="xstack c">' + xrow([chip('Marsch', 'b'), chip('🎺 Trompete', 'b', 1)]) + xrow([chip('Zuckerfee', 'r', 2), chip('Celesta', 'r', 3)]) + xrow([chip('Blumenwalzer', 'g', 4), chip('Harfe', 'g', 5)]) + '</div>', x: 'Drei Stücke – drei Instrumente: <b>Marsch → Trompete</b>, <b>Tanz der Zuckerfee → Celesta</b>, <b>Blumenwalzer → Harfe</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('sieht aus wie: Klavier', 'b'), chip('klingt wie: Glockenspiel', 'y', 1)]) + chip('innen: Stahlplatten + Filz-Hämmerchen', 'g', 2) + chip('„die Himmlische“ (französisch)', 'r', 3) + '</div>', x: 'Die <b>Celesta</b> sieht aus wie ein Klavier, klingt aber wie ein <b>Glockenspiel</b>. Innen sind <b>Platten aus Stahl</b>, die von <b>filzbezogenen Hämmerchen</b> angeschlagen werden. Der Name ist französisch und heißt <b>„die Himmlische“</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('1,80 m', 'b'), chip('40 kg', 'b', 1), chip('47 Saiten', 'y', 2)]) + xrow([chip('gezupft', 'g', 3), chip('7 Fußpedale', 'g', 3)]) + chip('Ägypter: vor über 5000 Jahren', 'r', 4) + '</div>', x: 'Die <b>Harfe</b>: etwa <b>1,80 m</b> hoch, etwa <b>40 kg</b> schwer, <b>47 Saiten</b>, die <b>gezupft</b> werden, dazu <b>7 Fußpedale</b>. Eines der ältesten Instrumente – schon die <b>alten Ägypter</b> spielten vor über 5000 Jahren Harfe. Im Orchester hört man sie selten, meist ist sie <b>Soloinstrument</b>.' }
+  ]; } };
+  EXPL.nks = { t: 'Die wichtigen Stücke', m: 'Ouvertüre · Marsch · Zuckerfee · Russisch · Arabisch · Chinesisch · Rohrflöten · Blumenwalzer (Finale)', f: function () { return [
+    { v: '<div class="xstack c">' + xrow([chip('Ouvertüre', 'b'), chip('Marsch', 'b', 1)]) + xrow([chip('Tanz der Zuckerfee', 'r', 2), chip('Russischer Tanz', 'y', 2)]) + xrow([chip('Arabischer Tanz', 'y', 3), chip('Chinesischer Tanz', 'y', 3)]) + xrow([chip('Tanz der Rohrflöten', 'y', 4), chip('Blumenwalzer', 'g', 5)]) + '</div>',
+      x: 'Die <b>Ouvertüre</b> eröffnet die Musik. Das <b>Finale</b> (der Abschluss) ist der <b>Blumenwalzer</b>.' },
+    { v: '<div class="xstack c">' + chip('Walzer', 'g') + arrow('', 1) + chip('Dreivierteltakt: 1 – 2 – 3', 'y', 1) + '</div>', x: 'Ein <b>Walzer</b> ist ein Tanz im <b>Dreivierteltakt</b> (1-2-3, 1-2-3). Noch heute tanzt man ihn gern, z. B. auf <b>Hochzeiten</b>.' }
+  ]; } };
   EXPL.nomad = { t: 'Groß oder klein?', m: 'Signalwort davor und danach kein Nomen mehr? Dann groß. Kommt noch ein Nomen? Dann klein.', f: function () { return [
     { v: '<div class="xstack c">' + xrow([chip('das', 'y'), chip('Spannende', 'g', 1)]) + xrow([chip('das', 'y', 2), chip('spannende', 'b', 2), chip('Buch', 'r', 3)]) + '</div>',
       x: 'Oben: Nach „das Spannende“ kommt <b>kein</b> Nomen mehr. Das Adjektiv ist selbst ein Nomen geworden: <b>groß</b>. Unten: „spannende“ beschreibt das <b>Buch</b>. Dann bleibt es <b>klein</b>.' },
@@ -7915,6 +8344,7 @@ window.EULE = (function () {
 
   /* ---------- Themen ---------- */
   var TYPE_LABEL = {
+    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
     pk1: 'Rechenpaket', pk2: 'Rechenpaket knifflig', uhr: 'Uhr ablesen', uhrw: 'Uhrzeit in Worten', zsp: 'Zeitspannen', zum: 'Zeit umrechnen',
     len: 'Längen', gew: 'Gewichte', kom: 'Kommazahlen', cmp: 'Größen vergleichen', pvs: 'Punkt vor Strich', kla: 'Klammern', rzu: 'Was zuerst?', kset: 'Klammer setzen', sach: 'Sachaufgabe',
     verl: 'Verlängern', ablt: 'Ableiten', vokal: 'Mitsprechen', slaut: 's, ss oder ß', dass: 'das oder dass', gross: 'Großschreibung',
@@ -7930,7 +8360,8 @@ window.EULE = (function () {
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
-    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'fall'] },
+    { n: 'Musiktest: Der Nussknacker', t: ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'] },
+    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'akk', 'ftab', 'fall'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
     { n: 'Rechenpakete', t: ['pk1', 'pk2'] }, { n: 'Die Uhr', t: ['uhr', 'uhrw', 'zsp', 'zum'] }, { n: 'Längen und Gewichte', t: ['len', 'gew', 'kom', 'cmp'] },
@@ -7986,9 +8417,12 @@ window.EULE = (function () {
       { id: 'rg5', n: 'Regel: ie, ß, ss und h', len: 12, t: ['rwlang', 'rwlang', 'rwlang', 'rwlang', 'slaut', 'slaut', 'slaut', 'vokal', 'dik', 'dik'] },
       { id: 'nomi', n: '1. Fall – Nominativ', len: 10, t: ['nom'] },
       { id: 'genit', n: '2. Fall – Genitiv', len: 10, t: ['geni'] },
-      { id: 'dativ', n: 'Neu: 3. Fall – Dativ', len: 10, t: ['dat'] },
-      { id: 'faelle', n: 'Fälle-Mix: Nominativ, Genitiv & Dativ', len: 12, t: ['fall', 'fall', 'fall', 'fall', 'nom', 'geni', 'geni', 'dat', 'dat', 'dat'] },
-      { id: 'fprobe', n: 'Fälle-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['dat', 'dat', 'dat', 'dat', 'dat', 'dat', 'geni', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'fall'] },
+      { id: 'dativ', n: '3. Fall – Dativ', len: 10, t: ['dat'] },
+      { id: 'akkus', n: 'Neu: 4. Fall – Akkusativ', len: 12, t: ['akk'] },
+      { id: 'ftab', n: 'Fälle-Tabelle', len: 10, t: ['ftab'] },
+      { id: 'faelle', n: 'Fälle-Mix: alle 4 Fälle', len: 12, t: ['fall', 'fall', 'fall', 'fall', 'nom', 'geni', 'dat', 'dat', 'akk', 'akk', 'akk', 'ftab', 'ftab'] },
+      { id: 'fprobe', n: 'Fälle-Probe mit Note', ka: true, pro: true, probe: true, len: 16, t: ['akk', 'akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab'] },
+      { id: 'fprobe2', n: 'Fälle-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 18, t: ['akk', 'akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'ftab'] },
       { id: 'rg6', n: 'Regel: das oder dass + Mix', len: 12, t: ['dass', 'dass', 'dass', 'rverl', 'rwabl', 'rsilb', 'rwsilb', 'rgross', 'dik', 'dik'] },
       { id: 'dprobe', n: 'Rechtschreib-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['rverl', 'rverl', 'rwverl', 'rwabl', 'rwabl', 'rwsilb', 'rwsilb', 'rwlang', 'rsilb', 'rgross', 'rgross', 'ablt', 'slaut', 'dass', 'dik', 'dik'] },
       { id: 'rskarten', n: 'Regel-Karten', cards: true, deck: 'rs', t: [] },
@@ -8007,7 +8441,17 @@ window.EULE = (function () {
       { id: 'dcheck', n: 'Profi-Check', pro: true, t: ['det', 'det', 'dass', 'gross', 'nomad', 'nomen', 'abc', 'grundf', 'dik', 'ablt', 'verl', 'adjs', 'adjf', 'rverl', 'rwsilb'], lesen: 4 }
     ],
     mu: [
-      { id: 'mtest', n: 'Training für den Musiktest', ka: true, len: 15, t: ['mteil', 'mteil', 'mname', 'mname', 'mmerk', 'mmerk', 'mschl', 'mschl', 'mschl', 'msilb', 'msilb', 'mzahl', 'mzahl', 'mzahl', 'mtakt', 'mtakt', 'mhoer', 'mpause', 'mpause', 'mpause', 'mpause'] },
+      { id: 'nktest', n: 'Training: Der Nussknacker', ka: true, len: 15, t: ['nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
+      { id: 'nkkarten', n: 'Nussknacker-Karten', cards: true, deck: 'nk', t: [] },
+      { id: 'nkprobe1', n: 'Nussknacker-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 16, t: ['nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
+      { id: 'nkprobe2', n: 'Nussknacker-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['nkg', 'nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks', 'nks'] },
+      { id: 'nkgesch', n: 'Die Geschichte von Klara', len: 12, t: ['nkg'] },
+      { id: 'nkpers', n: 'Die Hauptpersonen', len: 8, t: ['nkp'] },
+      { id: 'nkball', n: 'Ballett & Suite', len: 8, t: ['nkb'] },
+      { id: 'nktsch', n: 'Tschaikowsky', len: 10, t: ['nkt'] },
+      { id: 'nkinst', n: 'Marsch, Celesta & Harfe', len: 12, t: ['nki'] },
+      { id: 'nkstueck', n: 'Die wichtigen Stücke', len: 10, t: ['nks'] },
+      { id: 'mtest', n: 'Noten & Pausen (letzter Test)', ka: true, len: 15, t: ['mteil', 'mteil', 'mname', 'mname', 'mmerk', 'mmerk', 'mschl', 'mschl', 'mschl', 'msilb', 'msilb', 'mzahl', 'mzahl', 'mzahl', 'mtakt', 'mtakt', 'mhoer', 'mpause', 'mpause', 'mpause', 'mpause'] },
       { id: 'mkarten', n: 'Karteikarten-Check', cards: true, deck: 'mu', t: [] },
       { id: 'mprobe1', n: 'Probearbeit 1 · Warm-up', ka: true, pro: true, probe: true, len: 14, t: ['mteil', 'mteil', 'mname', 'mname', 'mmerk', 'mschl', 'mschl', 'mpause', 'mpause', 'mpause', 'msilb', 'mzahl'] },
       { id: 'mprobe2', n: 'Probearbeit 2 · Normal', ka: true, pro: true, probe: true, len: 16, t: ['mteil', 'mname', 'mmerk', 'mschl', 'mschl', 'msilb', 'msilb', 'mzahl', 'mzahl', 'mtakt', 'mtakt', 'mhoer', 'mpause', 'mpause', 'mpause'] },
@@ -9099,8 +9543,46 @@ window.EULE = (function () {
     { id: 'h2', c: 'pflege', q: 'Worin unterscheiden sich Mädchen und Jungen?', a: 'In den Geschlechtsorganen: Mädchen Scheide, Jungen Penis und Hodensack. Alles andere (Stirn, Knie, Bauchnabel …) haben beide.' },
     { id: 'h3', c: 'pflege', q: 'Nenne die Lebensphasen der Reihe nach.', a: 'Fötus → Säugling → Kleinkind → Schulkind → Jugendlicher → junger Erwachsener → Erwachsener mittleren Alters → Erwachsener im fortgeschrittenen Alter → älterer Mensch.' },
   ];
+  var FC_NK = [
+    { id: 'g1', c: 'gesch', q: 'Wann luden die Eltern von Klara und Franz Gäste ein?', a: 'Am Weihnachtsabend.' },
+    { id: 'g2', c: 'gesch', q: 'Wer kam auch – und was brachte er mit?', a: 'Klaras Patenonkel Drosselmeyer. Er brachte einen bunt bemalten Nussknacker mit.' },
+    { id: 'g3', c: 'gesch', q: 'Gegen wen kämpfte der Nussknacker in der Nacht?', a: 'Gegen den Mäusekönig und seine ganze Mäuseschar.' },
+    { id: 'g4', c: 'gesch', q: 'Wie half Klara dem Nussknacker?', a: 'Sie warf dem Mäusekönig ihren Pantoffel an den Kopf.' },
+    { id: 'g5', c: 'gesch', q: 'Wohin lud der Nussknacker Klara zum Dank ein?', a: 'Ins Reich der Süßigkeiten.' },
+    { id: 'g6', c: 'gesch', q: 'In wen verwandelte sich der Nussknacker? Wen holte er herbei?', a: 'In einen schönen Prinzen. Er holte die Zuckerfee herbei.' },
+    { id: 'g7', c: 'gesch', q: 'Welche Süßigkeiten tanzten?', a: 'Spanische Schokolade, arabischer Kaffee, chinesischer Tee und russische Pfefferminzbonbons.' },
+    { id: 'g8', c: 'gesch', q: 'Welcher Tanz gefiel Klara und dem Prinzen besonders gut?', a: 'Der Blumenwalzer.' },
+    { id: 'g9', c: 'gesch', q: 'Wie endet die Geschichte?', a: 'Am Morgen erwacht Klara in ihrem Bett. Der Nussknacker liegt da, wo er am Abend lag. War alles nur ein Traum?' },
+    { id: 'g10', c: 'gesch', q: 'Wer schrieb die Geschichte, wer die Musik?', a: 'Die Geschichte: E. T. A. Hoffmann. Die Musik: Peter I. Tschaikowsky.' },
+    { id: 'p1', c: 'pers', q: 'Nenne die 5 Hauptpersonen.', a: 'Klara, der Nussknacker, der Mäusekönig, der Prinz, die Zuckerfee.' },
+    { id: 'p2', c: 'pers', q: 'Wer trägt eine Krone und kämpft mit einem Säbel?', a: 'Der Mäusekönig.' },
+    { id: 'p3', c: 'pers', q: 'Wer hat Flügel und tanzt im Reich der Süßigkeiten?', a: 'Die Zuckerfee.' },
+    { id: 'b1', c: 'ball', q: 'Was ist eine Suite?', a: 'Eine Abfolge von Orchesterstücken. Darum heißt es auch „Nussknacker-Suite“.' },
+    { id: 'b2', c: 'ball', q: 'Was ist „Der Nussknacker“ für eine Musik?', a: 'Eine Ballettmusik.' },
+    { id: 'b3', c: 'ball', q: 'Woher kommt das Wort „Ballett“? Was bedeutet es?', a: 'Vom italienischen Wort „ballo“. Es bedeutet „Tanz“.' },
+    { id: 'b4', c: 'ball', q: 'Was machen die Tänzer beim Ballett?', a: 'Sie tanzen zur Musik und drücken die Musik und ihre Handlung mit Bewegungen aus.' },
+    { id: 't1', c: 'tsch', q: 'Wann und wo wurde Tschaikowsky geboren?', a: '1840 in einer kleinen Stadt in Russland.' },
+    { id: 't2', c: 'tsch', q: 'Was lernte er mit 4 Jahren?', a: 'Klavier spielen.' },
+    { id: 't3', c: 'tsch', q: 'Was wurde Tschaikowsky zuerst?', a: 'Beamter. Er machte eine Ausbildung im Justizministerium. Die Arbeit im Büro langweilte ihn.' },
+    { id: 't4', c: 'tsch', q: 'Mit wie vielen Jahren begann er sein Musikstudium?', a: 'Mit 22 Jahren.' },
+    { id: 't5', c: 'tsch', q: 'Wann wurde „Der Nussknacker“ zum ersten Mal aufgeführt?', a: '1892. Es war ein voller Erfolg.' },
+    { id: 'i1', c: 'inst', q: 'Welches Instrument passt besonders gut zum Marsch?', a: 'Die Trompete.' },
+    { id: 'i2', c: 'inst', q: 'Welches Instrument hört man beim Tanz der Zuckerfee?', a: 'Die Celesta – damals ein ganz neuartiges Instrument.' },
+    { id: 'i3', c: 'inst', q: 'Wie sieht die Celesta aus, wie klingt sie?', a: 'Sie sieht aus wie ein Klavier und klingt wie ein Glockenspiel.' },
+    { id: 'i4', c: 'inst', q: 'Was ist im Inneren der Celesta?', a: 'Platten aus Stahl. Filzbezogene Hämmerchen an den Tasten bringen sie zum Klingen.' },
+    { id: 'i5', c: 'inst', q: 'Was bedeutet „Celesta“?', a: 'Es kommt aus dem Französischen und bedeutet „die Himmlische“.' },
+    { id: 'i6', c: 'inst', q: 'Welches Instrument hört man am Beginn des Blumenwalzers?', a: 'Die Harfe.' },
+    { id: 'i7', c: 'inst', q: 'Harfe: Wie hoch, wie schwer, wie viele Saiten?', a: 'Etwa 1,80 m hoch, etwa 40 kg schwer, 47 Saiten. Eines der größten und schwersten Orchesterinstrumente.' },
+    { id: 'i8', c: 'inst', q: 'Wie spielt man die Harfe?', a: 'Die Saiten werden gezupft. Dazu bedient man 7 Fußpedale.' },
+    { id: 'i9', c: 'inst', q: 'Wie alt ist die Harfe als Instrument?', a: 'Sehr alt: Schon die alten Ägypter spielten vor über 5000 Jahren einfache Harfen.' },
+    { id: 's1', c: 'stueck', q: 'Nenne die 8 wichtigen Stücke.', a: 'Ouvertüre, Marsch, Tanz der Zuckerfee, Russischer Tanz, Arabischer Tanz, Chinesischer Tanz, Tanz der Rohrflöten, Blumenwalzer.' },
+    { id: 's2', c: 'stueck', q: 'Welches Stück ist das Finale (der Abschluss)?', a: 'Der Blumenwalzer.' },
+    { id: 's3', c: 'stueck', q: 'Was ist ein Walzer?', a: 'Ein Tanz im Dreivierteltakt. Man tanzt ihn noch heute, z. B. auf Hochzeiten.' },
+    { id: 's4', c: 'stueck', q: 'Wie sieht es im Reich der Zuckerfee aus?', a: 'Fast alles besteht aus Süßigkeiten. Es gibt auch schöne Blumen.' }
+  ];
   var FCK = { st: 'eule-karten', run: 'eule-karten-runde', cat: 'eule-karten-thema' };
   var DECKS = {
+    nk: { cards: FC_NK, cat: { gesch: 'Die Geschichte', pers: 'Hauptpersonen', ball: 'Ballett & Suite', tsch: 'Tschaikowsky', inst: 'Instrumente', stueck: 'Die Stücke' }, sfx: '-nk', badge: 'musik1', intro: function (n) { return 'Zum Musiktest Nussknacker: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini tanzt den Blumenwalzer!' },
     sx: { cards: FC_SX, cat: { koerper: 'Körper', junge: 'Der Junge', pub: 'Pubertät', zyklus: 'Zyklus', baby: 'Vom Ei zum Baby', bauch: 'Baby im Bauch', pflege: 'Pflege & Lebensphasen' }, sfx: '-sx', badge: 'sach1', intro: function (n) { return 'Für die Sachunterricht-Arbeit Sexualkunde: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini ist stolz auf dich!' },
     su: { cards: FC_SU, cat: { bade: 'Baderegeln', bad2: 'Im Schwimmbad' }, sfx: '-su', badge: 'sach1', intro: function (n) { return 'Zum Sachtest Schwimmen: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini springt vor Freude ins Wasser!' },
     mu: { cards: FC, cat: FC_CAT, sfx: '', badge: 'musik1', intro: function (n) { return 'Zum Musiktest: alles aus deinem Heft auf ' + n + ' Karten.'; }, cheer: 'Fini klatscht im Takt!' },
@@ -9281,8 +9763,8 @@ window.EULE = (function () {
   var ARBEITEN = [
     { s: 'su', n: 'Sachunterricht', what: 'Sachunterricht-Arbeit: Sexualkunde', topic: 'sxtest' },
     { s: 'm', n: 'Mathe', what: 'Mathe-Arbeit: Längen mit Komma (km, m, cm, mm)', topic: 'lkprobe' },
-    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die Fälle (Nominativ, Genitiv, Dativ)', topic: 'fprobe' },
-    { s: 'mu', n: 'Musik', what: 'Musiktest: Noten und Pausen', topic: 'mtest' }
+    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die 4 Fälle', topic: 'fprobe' },
+    { s: 'mu', n: 'Musik', what: 'Musiktest: Der Nussknacker', topic: 'nktest' }
   ];
   var HK = { days: 'eule-tage', dates: 'eule-arbeiten', home: 'eule-ansicht' };
   var DAY_GOAL = 15;
@@ -9305,6 +9787,8 @@ window.EULE = (function () {
     /* Termine von Emilias Klasse als Vorschlag – jede Familie kann sie bei „Für Eltern“ für ihre Klasse ändern */
     if (!d._k2611) { if (!d.su) d.su = '2026-11-25'; if (!d.m || daysUntil(d.m) < 0) d.m = '2026-11-26'; d._k2611 = 1; store(HK.dates, d); }
     /* Sachunterricht-Arbeit Sexualkunde: Mi 09.12.2026 (Emilias Klasse) – überschreibt nur einen alten, schon vergangenen Termin */
+    /* Musiktest Nussknacker Mi 16.12. und Deutsch-Arbeit „Die 4 Fälle“ Do 17.12.2026 (Emilias Klasse) – überschreibt nur leere oder vergangene Termine */
+    if (!d._nk1612) { if (!d.mu || daysUntil(d.mu) < 0) d.mu = '2026-12-16'; if (!d.d || daysUntil(d.d) < 0) d.d = '2026-12-17'; d._nk1612 = 1; store(HK.dates, d); }
     if (!d._sx0912) { if (!d.su || daysUntil(d.su) < 0) d.su = '2026-12-09'; d._sx0912 = 1; store(HK.dates, d); }
     return d; }
   function fmtDay(iso) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
@@ -9395,6 +9879,64 @@ window.EULE = (function () {
     Object.keys(map).forEach(function (t) { var r = rank[levelOf(st[t])]; if (r == null) r = 1; if (r < br) { br = r; best = map[t]; } });
     return br >= 3 ? 'sxtest' : best;
   }
+  /* ---------- Lernstand in Prozent für die nächsten Tests ----------
+     Je Kapitel zählen die letzten 10 Antworten (richtig = 1, beim 2. Versuch = ½). Wer noch keine 8 Antworten hat, bekommt den Rest als „noch nicht geübt“ – so steigen die Prozente erst mit genug Übung. */
+  function fitPct(type) { var e = loadStats()[type]; if (!e || !e.h || !e.h.length) return 0; var last = e.h.slice(-10), sc = 0; last.forEach(function (r) { sc += r === 'right' ? 1 : r === 'second' ? 0.5 : 0; }); return Math.round(sc / Math.max(last.length, 8) * 100); }
+  var FIT = {
+    mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck']], probes: ['nkprobe1', 'nkprobe2'] },
+    d: { n: 'Deutsch-Arbeit: Die 4 Fälle', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle']], probes: ['fprobe', 'fprobe2'] }
+  };
+  function fitWeakest(s) { return FIT[s].ch.slice().sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; }
+  function fitTotal(s) { var ch = FIT[s].ch; return Math.round(ch.reduce(function (a, c) { return a + fitPct(c[0]); }, 0) / ch.length); }
+  function renderFit(D) {
+    var box = document.getElementById('planFit'); if (!box) return;
+    var show = ['mu', 'd'].filter(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 14; }).sort(function (a, b) { return D[a] - D[b]; });
+    if (!show.length) { box.hidden = true; box.innerHTML = ''; return; }
+    var R = probeRes(), col = function (p) { return p >= 80 ? 'good' : p >= 50 ? 'mid' : 'low'; };
+    box.innerHTML = '<h3 class="fit-h">So fit bist du schon</h3>' + show.map(function (s) {
+      var F = FIT[s], tot = fitTotal(s), wk = fitWeakest(s), last = [];
+      F.probes.forEach(function (p) { (R[p] || []).forEach(function (x) { last.push(x); }); });
+      last.sort(function (a, b) { return a.d - b.d; });
+      var lg = last.length ? last[last.length - 1].g : null;
+      var msg = tot >= 85 ? 'Super – das sitzt! Jetzt nur noch wiederholen.' : tot >= 60 ? 'Schon richtig gut! Übe noch: <b>' + wk[1] + '</b>.' : tot > 0 ? 'Da geht noch was! Am meisten lohnt sich: <b>' + wk[1] + '</b>.' : 'Noch nicht geübt – fang mit dem Tagesplan an.';
+      return '<div class="fit-card ' + s + '"><div class="fit-top"><span class="fit-n">' + F.n + '<small>' + (D[s] === 0 ? 'heute' : D[s] === 1 ? 'morgen' : 'in ' + D[s] + ' Tagen') + (lg ? ' · letzte Probe: Note ' + lg : '') + '</small></span><span class="fit-big ' + col(tot) + '">' + tot + ' %</span></div>' +
+        '<p class="fit-msg">' + msg + '</p><ul class="fit-list">' + F.ch.map(function (c) { var p = fitPct(c[0]); return '<li><button type="button" class="fit-row" data-plan-topic="' + c[2] + '"><span class="fit-l">' + c[1] + '</span><span class="fit-bar"><i class="' + col(p) + '" style="width:' + Math.max(p, 3) + '%"></i></span><b class="fit-p">' + p + ' %</b></button></li>'; }).join('') + '</ul>' +
+        (s === 'mu' ? '<button type="button" class="plan-link" data-plan-topic="nkheft">📖 Heft-Lösungen ansehen</button>' : '') + '</div>';
+    }).join('') + '<p class="fit-legend">Die Prozente zeigen, wie sicher deine letzten Antworten waren. Grün ab 80 %. Tippe auf ein Kapitel, um es zu üben.</p>';
+    box.hidden = false;
+  }
+  /* ---------- Nussknacker-Heft: alle Arbeitsblätter mit Lösungen ---------- */
+  function openNkHeft() {
+    var ov = document.getElementById('nkHeft');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'nkHeft'; document.body.appendChild(ov); }
+    var box = 'background:var(--surface);color:var(--ink);border-radius:18px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);line-height:1.55';
+    var sec = function (t, body, c) { return '<div style="' + box + ';border-left:8px solid ' + (c || 'var(--c-mu)') + '"><p style="margin:0 0 6px;font-weight:800">' + t + '</p>' + body + '</div>'; };
+    var li = function (a) { return '<ul style="margin:0;padding-left:20px">' + a.map(function (x) { return '<li style="margin:3px 0">' + x + '</li>'; }).join('') + '</ul>'; };
+    var u = function (c, t) { return '<span style="border-bottom:4px solid ' + c + ';padding:0 2px">' + t + '</span>'; };
+    ov.innerHTML = '<div style="position:fixed;inset:0;z-index:60;overflow:auto;background:var(--paper,#F4F5FA);padding:18px 16px 40px;-webkit-overflow-scrolling:touch"><div style="max-width:620px;margin:0 auto">' +
+      '<button type="button" class="btn" data-nkheft="close" style="margin-bottom:14px">‹ Zurück</button>' +
+      '<p style="margin:0 0 4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;color:var(--ink-soft)">Musik · Der Nussknacker</p><h2 style="margin:0 0 12px;font-size:1.5rem">Dein Heft mit Lösungen</h2>' +
+      sec('Seite 1: Fragen zu „Ein Weihnachtsabend bei Klara“ – das unterstreichst du', li([
+        u('#3FA66B', 'Am Weihnachtsabend') + ' (grün – Wann?)', u('#7EC8F0', 'die Eltern von Klara und Franz') + ' (hellblau – Wessen Eltern?)', u('#8B5A2B', 'Klaras Patenonkel Drosselmeyer') + ' (braun – Wer kam auch?)',
+        u('#E04848', 'einen bunt bemalten Nussknacker') + ' (rot – Welche Überraschung?)', u('#F29B38', 'gegen den Mäusekönig und seine Mäuseschar') + ' (orange – Gegen wen?)', u('#8E5BC8', 'warf dem Mäusekönig ihren Pantoffel an den Kopf') + ' (lila – Was tat Klara?)',
+        u('#F2D02C', 'ins Reich der Süßigkeiten') + ' (gelb – Wohin?)', u('#999', 'in einen schönen Prinzen') + ' (grau – In wen?)', u('#2B4FA8', 'die Zuckerfee') + ' (dunkelblau – Wen holte der Prinz?)', u('#F29BC0', 'der Blumenwalzer') + ' (rosa – Welcher Tanz?)'])) +
+      sec('Seite 3: Die Hauptpersonen', li(['Mädchen im Kleid: <b>Klara</b>', 'Holzfigur in Uniform: <b>der Nussknacker</b>', 'Maus mit Krone und Säbel: <b>der Mäusekönig</b>', 'Junger Mann in roter Jacke: <b>der Prinz</b>', 'Fee mit Flügeln: <b>die Zuckerfee</b>'])) +
+      sec('Seite 4: Was ist „Der Nussknacker“ eigentlich?', li(['Eine <b>Suite</b> ist eine <b>Abfolge von Orchesterstücken</b>.', '„Der Nussknacker“ ist eine <b>Ballettmusik</b>.', '„Ballett“ kommt vom italienischen <b>„ballo“</b> = <b>Tanz</b>.', 'Die Tänzer drücken die Musik und ihre Handlung mit Bewegungen aus.'])) +
+      sec('Seite 5 + 6: Tschaikowsky – der Lückentext', li(['… ein berühmter Komponist aus <b>(einer kleinen Stadt in) Russland</b>.', 'Klavierspiel im Alter von <b>4</b> Jahren.', 'Tschaikowsky wird zunächst <b>im Justizministerium</b> Beamter …', '… entscheidet sich dann aber für ein <b>Musik</b>-Studium.', '… bis Tschaikowsky Erfolg als <b>Komponist</b> hat.', 'Das Ballett „Der <b>Nussknacker</b>“ ist bis heute eines seiner erfolgreichsten Stücke.', 'Dazu merken: geboren <b>1840</b> · Musikstudium mit <b>22</b> · erste Aufführung <b>1892</b>.'])) +
+      sec('Seite 7: Der Marsch', '<p style="margin:0">Es handelt sich um: <b>die Trompete</b> 🎺 – sie klingt hell, kräftig und feierlich wie bei einer Parade. (Das Klavier spielt im Nussknacker gar nicht mit – der Klavier-Doppelgänger ist die Celesta beim Tanz der Zuckerfee.)</p>', '#E04848') +
+      sec('Seite 9: Der Tanz der Zuckerfee', li(['Nach dem Sieg über den Mäusekönig geht es ins <b>Reich der Zuckerfee</b>. Fast alles ist aus <b>Süßigkeiten</b>.', 'Der Nussknacker ist jetzt ein <b>Prinz</b>. Die Zuckerfee tanzt für Klara und den Prinzen.', 'Instrument: die <b>Celesta</b> – sieht aus wie ein <b>Klavier</b>, klingt wie ein <b>Glockenspiel</b>.', 'Innen: <b>Platten aus Stahl</b>, angeschlagen von <b>filzbezogenen Hämmerchen</b>.', '„Celesta“ ist <b>französisch</b> und bedeutet <b>„die Himmlische“</b>.'])) +
+      sec('Seite 11: Der Blumenwalzer', li(['Der Blumenwalzer ist der <b>Abschluss (das Finale)</b> der Suite.', 'Klara, der Prinz, die Zuckerfee und alle Süßigkeiten tanzen einen <b>Walzer</b>.', 'Ein Walzer ist ein Tanz im <b>Dreivierteltakt</b> – heute z. B. auf Hochzeiten.', 'Am Beginn spielt besonders die <b>Harfe</b>. Sonst ist sie meist <b>Soloinstrument</b>.'])) +
+      sec('Seite 12: Hast du aufgepasst? (Harfe)', li(['… mit einer Höhe von über <b>1,80 Metern</b>', '… und einem Gewicht von ungefähr <b>40 Kilogramm</b> eines der größten und schwersten Orchesterinstrumente.', '<b>Die 47 Saiten</b> müssen von der Spielerin oder dem Spieler gezupft werden.', 'Hinzu kommt noch die Bedienung von <b>7 Fußpedalen</b>!', 'Schon die alten <b>Ägypter</b> spielten vor über 5000 Jahren einfache Harfen.'])) +
+      sec('Seite 13: Wichtige Stücke', li(['Die Ouvertüre (der Anfang)', 'Der Marsch – Trompete', 'Der Tanz der Zuckerfee – Celesta', 'Der Russische Tanz – russische Pfefferminzbonbons', 'Der Arabische Tanz – arabischer Kaffee', 'Der Chinesische Tanz – chinesischer Tee', 'Der Tanz der Rohrflöten', 'Der Blumenwalzer – Harfe, das Finale']) + '<p style="margin:8px 0 0;color:var(--ink-soft)">Ankreuzen, was du schon gehört hast, und dein Lieblingsstück anmalen – das darfst du selbst entscheiden.</p>') +
+      '<button type="button" class="btn primary" data-plan-topic="nktest" style="width:100%;padding:14px;font-size:1.1rem">Jetzt üben ✓</button>' +
+      '</div></div>';
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#nkHeft [data-nkheft], #nkHeft [data-plan-topic]'); if (!b) return;
+    var ov = document.getElementById('nkHeft'); ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = '';
+    if (b.hasAttribute('data-plan-topic')) openTopic(b.getAttribute('data-plan-topic'));
+  });
   var SUBJ_TEST = { m: 'Mathe-Arbeit', d: 'Deutsch-Arbeit', mu: 'Musiktest', su: 'Sachunterricht-Arbeit' };
 
   /* ---------- Geschichte schreiben: zweimal pro Woche, Emilia wählt selbst den Tag ----------
@@ -9574,13 +10116,29 @@ window.EULE = (function () {
     var D = {}; ['m', 'd', 'mu', 'su'].forEach(function (s) { D[s] = dates[s] ? daysUntil(dates[s]) : null; });
     function near(s, max) { return D[s] !== null && D[s] >= 1 && D[s] <= max; }
     var items = [], bonus = [];
-    /* Musik */
-    if (near('mu', 4)) {
-      var pm = nextProbe(PROBES_MU, dn), tpm = topicById(pm.id);
-      items.push({ s: 'mu', d: D.mu, title: 'Musik: ' + tpm.n.replace(' · ', ' – ') + (pm.again ? ' noch einmal' : ''), sub: 'Wie im Test: ohne Tipps, mit Note · ca. 15 Min', min: 15, done: pm.done, btn: pm.done ? 'Nochmal' : 'Schreiben', topic: pm.id });
-    } else if (near('mu', 10)) {
-      items.push({ s: 'mu', d: D.mu, title: 'Musik: Training für den Test', sub: 'Noten und Pausen · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-mu'], btn: L['s-mu'] ? 'Nochmal' : 'Los', topic: 'mtest' });
-      bonus.push(['Musik-Karteikarten', 'mkarten']);
+    /* Musik: Der Nussknacker (Test Mi 16.12.) – jeden Tag ein bis zwei Kapitel aus dem Heft, die letzten zwei Tage Probe mit Note und das wackligste Kapitel.
+       [Thema, Beschreibung, Minuten, Tage vor dem Test]. Was liegen geblieben ist, wird nachgeholt – höchstens 2 Kapitel am Tag. */
+    var NKC = [['nkgesch', 'Fragen zum Text und die Reihenfolge', 10, 7], ['nkpers', 'Wer ist wer? Wie auf dem Bilder-Blatt', 5, 6], ['nkball', 'Suite, Ballett, „ballo“', 5, 6],
+      ['nktsch', 'Lebenslauf und Lückentext wie im Heft', 8, 5], ['nkinst', 'Marsch, Celesta und Harfe', 10, 4], ['nkstueck', 'Zuckerfee, Blumenwalzer, die Tänze', 8, 3]];
+    if (near('mu', 2)) {
+      var pn = nextProbe(FIT.mu.probes, dn), tpn = topicById(pn.id), wkn = fitWeakest('mu');
+      items.push({ s: 'mu', d: D.mu, title: 'Musik: ' + tpn.n.replace(' · ', ' – ') + (pn.again ? ' noch einmal' : ''), sub: 'Wie im Test: ohne Tipps, mit Note · ca. 12 Min', min: 12, done: pn.done, btn: pn.done ? 'Nochmal' : 'Schreiben', topic: pn.id });
+      items.push({ s: 'mu', d: D.mu, title: 'Musik: Wackliges festigen – ' + wkn[1], sub: 'Sitzt erst zu ' + fitPct(wkn[0]) + ' % · ca. 5 Min', min: 5, done: !!L[wkn[2]], btn: L[wkn[2]] ? 'Nochmal' : 'Los', topic: wkn[2] });
+      bonus.push(['Nussknacker-Karten', 'nkkarten'], ['📖 Heft-Lösungen', 'nkheft']);
+    } else if (D.mu !== null && D.mu >= 3 && D.mu <= 7) {
+      var shownN = 0;
+      for (var ni = 0; ni < NKC.length && shownN < 2; ni++) {
+        var nc = NKC[ni];
+        if (nc[3] < D.mu) continue;
+        if (R0(nc[0]) - (L[nc[0]] ? 1 : 0) > 0) continue;
+        shownN++;
+        items.push({ s: 'mu', d: D.mu, title: 'Musik: ' + topicById(nc[0]).n + (nc[3] > D.mu ? ' (nachholen)' : ''), sub: nc[1] + ' · 1 Runde · ca. ' + nc[2] + ' Min', min: nc[2], done: !!L[nc[0]], btn: L[nc[0]] ? 'Nochmal' : 'Los', topic: nc[0] });
+      }
+      if (!shownN) items.push({ s: 'mu', d: D.mu, title: 'Musik: Training Nussknacker', sub: 'Alle Kapitel gemischt · 1 Runde · ca. 10 Min', min: 10, done: !!L.nktest, btn: L.nktest ? 'Nochmal' : 'Los', topic: 'nktest' });
+      bonus.push(['Nussknacker-Karten', 'nkkarten'], ['📖 Heft-Lösungen', 'nkheft'], ['Nussknacker gemischt', 'nktest']);
+    } else if (near('mu', 14)) {
+      items.push({ s: 'mu', d: D.mu, title: 'Musik: Training Nussknacker', sub: 'Alle Kapitel gemischt · 1 Runde · ca. 10 Min', min: 10, done: !!L.nktest, btn: L.nktest ? 'Nochmal' : 'Los', topic: 'nktest' });
+      bonus.push(['Nussknacker-Karten', 'nkkarten'], ['📖 Heft-Lösungen', 'nkheft']);
     } else bonus.push(['Musik', 'mumix']);
     /* Sachunterricht: Sexualkunde – Lernplan bis zur Arbeit: jeden Tag ein Kapitel, die letzten zwei Tage Probearbeiten mit Note und das wackligste Kapitel */
     /* [Thema, Beschreibung, Minuten, Tage vor der Arbeit]. Emilia war krank – deshalb ab Fr 4.12. (5 Tage vorher) zwei bis drei Kapitel pro Tag. */
@@ -9608,19 +10166,28 @@ window.EULE = (function () {
       items.push({ s: 'su', d: D.su, title: 'Sachunterricht: Training Sexualkunde', sub: 'Alle Kapitel gemischt · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-su'], btn: L['s-su'] ? 'Nochmal' : 'Los', topic: 'sxtest' });
       bonus.push(['Sexualkunde-Karten', 'sxkarten']);
     }
-    /* Deutsch: jeden Tag eine Regel, kurz vor einer Arbeit eine Probe */
-    var rule = topicById(todayRule()).n.replace('Regel: ', '');
-    items.push({ s: 'd', d: D.d, title: 'Deutsch: Regel des Tages', sub: rule + ' · mit Satz-Diktat · ca. 10 Min', min: 10, done: !!L.rsheute, btn: L.rsheute ? 'Nochmal' : 'Los', topic: 'rsheute' });
-    /* Die nächste Deutscharbeit sind voraussichtlich die Fälle: kurz vorher eine Fälle-Probe mit Note */
-    if (near('d', 4)) { items.push({ s: 'd', d: D.d, title: 'Deutsch: Fälle-Probe mit Note', sub: 'Nominativ, Genitiv, Dativ · ohne Tipps · ca. 12 Min', min: 12, done: !!L.fprobe, btn: L.fprobe ? 'Nochmal' : 'Schreiben', topic: 'fprobe' }); bonus.push(['Rechtschreib-Probe', 'dprobe']); }
-    if (daysUntil('2027-01-29') >= 0) {
-      /* Neu: 3. Fall (Dativ). Jeden 2. Tag der Fälle-Mix, damit Emilia die Fälle auseinanderhalten lernt. */
-      var fMix = dn % 2 === 1 && R0('dativ') >= 2;
-      items.push(fMix ? { s: 'd', d: D.d, title: 'Deutsch: Fälle-Mix', sub: 'Wer oder was? Wessen? Wem? · 12 Aufgaben · ca. 6 Min', min: 6, done: !!L.faelle, btn: L.faelle ? 'Nochmal' : 'Los', topic: 'faelle' }
-        : { s: 'd', d: D.d, title: 'Deutsch: Neu – 3. Fall (Dativ)', sub: 'Wem? · 10 Aufgaben · ca. 5 Min', min: 5, done: !!L.dativ, btn: L.dativ ? 'Nochmal' : 'Los', topic: 'dativ' });
-      bonus.push(fMix ? ['3. Fall – Dativ', 'dativ'] : ['Fälle-Mix', 'faelle'], ['2. Fall – Genitiv', 'genit']);
-      if (R0('faelle') >= 1 && !near('d', 4)) bonus.push(['Fälle-Probe mit Note', 'fprobe']);
-    }
+    /* Deutsch: Arbeit „Die 4 Fälle“ (Do 17.12.). In den 8 Tagen davor stehen die Fälle im Plan und die Regel des Tages wird Bonus. */
+    var rule = topicById(todayRule()).n.replace('Regel: ', ''), fSoon = D.d !== null && D.d >= 1 && D.d <= 8;
+    var ruleItem = { s: 'd', d: null, title: 'Deutsch: Regel des Tages', sub: rule + ' · mit Satz-Diktat · ca. 10 Min', min: 10, done: !!L.rsheute, btn: L.rsheute ? 'Nochmal' : 'Los', topic: 'rsheute' };
+    if (fSoon) bonus.push(['Regel des Tages', 'rsheute']); else items.push(ruleItem);
+    var FTXT = { akkus: ['Neu – 4. Fall (Akkusativ)', 'Wen oder was? · dem oder den? · ca. 6 Min', 6], ftab: ['Fälle-Tabelle', 'Ein Nomen durch alle 4 Fälle · ca. 6 Min', 6], faelle: ['Fälle-Mix', 'Alle 4 Fälle selbst erkennen · ca. 6 Min', 6] };
+    function fItem(t, sub) { var x = FTXT[t] || [topicById(t).n, sub, 5]; return { s: 'd', d: D.d, title: 'Deutsch: ' + x[0], sub: sub || x[1], min: x[2], done: !!L[t], btn: L[t] ? 'Nochmal' : 'Los', topic: t }; }
+    if (near('d', 4)) {
+      var pf = nextProbe(FIT.d.probes, dn), tpf = topicById(pf.id), wkf = fitWeakest('d');
+      items.push({ s: 'd', d: D.d, title: 'Deutsch: ' + tpf.n.replace(' · ', ' – ') + (pf.again ? ' noch einmal' : ''), sub: 'Alle 4 Fälle · ohne Tipps, mit Note · ca. 12 Min', min: 12, done: pf.done, btn: pf.done ? 'Nochmal' : 'Schreiben', topic: pf.id });
+      items.push(fItem(wkf[2], 'Sitzt erst zu ' + fitPct(wkf[0]) + ' % · ca. 5 Min')); items[items.length - 1].title = 'Deutsch: Wackliges festigen – ' + wkf[1];
+      bonus.push(['Fälle-Tabelle', 'ftab'], ['Fälle-Mix', 'faelle'], ['4. Fall – Akkusativ', 'akkus']);
+    } else if (fSoon) {
+      /* Neu ist der 4. Fall: erst Akkusativ, dann Tabelle und Mix – höchstens 2 Aufgaben am Tag */
+      var FPL = { 8: ['akkus'], 7: ['akkus', 'ftab'], 6: ['faelle', 'ftab'], 5: ['faelle', 'weak'] }, fl = (FPL[D.d] || ['faelle']).slice();
+      if (R0('akkus') - (L.akkus ? 1 : 0) < 1 && fl.indexOf('akkus') < 0) fl.unshift('akkus');
+      fl.slice(0, 2).forEach(function (t) {
+        if (t === 'weak') { var w = FIT.d.ch.filter(function (c) { return fl.indexOf(c[2]) < 0; }).sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; var it = fItem(w[2], 'Sitzt erst zu ' + fitPct(w[0]) + ' % · ca. 5 Min'); it.title = 'Deutsch: Wackliges festigen – ' + w[1]; items.push(it); }
+        else items.push(fItem(t));
+      });
+      bonus.push(['Fälle-Tabelle', 'ftab'], ['Fälle-Mix', 'faelle'], ['3. Fall – Dativ', 'dativ'], ['2. Fall – Genitiv', 'genit']);
+      if (R0('faelle') >= 1) bonus.push(['Fälle-Probe mit Note', 'fprobe']);
+    } else bonus.push(['Fälle-Mix', 'faelle']);
     bonus.push(['Regel-Karten', 'rskarten']);
     /* Mathe */
     if (near('m', 3)) {
@@ -9679,12 +10246,14 @@ window.EULE = (function () {
     var all30 = planLog(), LL = all30[dn] = all30[dn] || {};
     if (!all && done > (LL.ndone || 0)) { LL.ndone = done; store(PK, all30); if (done > 0) planToast(pick(['✓ ' + done + ' von ' + items.length + ' geschafft!', '🦉 Stark' + nm + '! Noch ' + open + ' im Plan.', '⭐ Abgehakt! Weiter geht’s, wenn du magst.'])); }
     if (all && !LL.plan) { LL.plan = 1; store(PK, all30); planToast('⭐ Tagesplan geschafft! Super' + nm + '!'); try { confetti(); } catch (e) {} }
+    renderFit(D);
   }
   document.getElementById('homeView').addEventListener('click', function (e) {
     var b = e.target.closest('[data-plan]'), c = e.target.closest('[data-plan-topic]');
     var id = b ? planActs[+b.getAttribute('data-plan')] : c ? c.getAttribute('data-plan-topic') : null;
     if (!id) return;
     e.stopPropagation();
+    if (id === 'nkheft') { openNkHeft(); return; }
     if (id === 'geschichte1') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); return; }
     if (id === '__plan' || id === '__story') { store('eule-wahl', { d: dayNum(), c: id === '__story' ? 'story' : 'plan' }); renderPlan(); if (id === '__story') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); } return; }
     openTopic(id);
@@ -9898,9 +10467,9 @@ window.EULE = (function () {
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
     m: [['Neu: Längen mit Komma', ['lkom', 'lkkarte', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
-    d: [['Grammatik: Die 4 Fälle', ['dativ', 'faelle', 'fprobe', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
+    d: [['Deutsch-Arbeit Do 17.12.: Die 4 Fälle', ['faelle', 'fprobe', 'fprobe2', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
-    mu: [['Für den Musiktest', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
+    mu: [['Musiktest Mi 16.12.: Der Nussknacker', ['nktest', 'nkkarten', 'nkprobe1', 'nkprobe2']], ['Die Kapitel aus dem Heft', ['nkgesch', 'nkpers', 'nkball', 'nktsch', 'nkinst', 'nkstueck']], ['Noten & Pausen (letzter Test)', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
     su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxjunge', 'sxpub', 'sxpflege', 'sxzyklus', 'sxbaby', 'sxbauch']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
     en: [['Fit für Klasse 5', ['k5mix', 'k5probe', 'k5karten']], ['Zahlen', ['k5zahl']], ['Wörter', ['k5tier', 'k5farb', 'k5schul', 'k5fam', 'k5tage']], ['Sätze', ['k5klasse', 'k5ich']], ['Grundschule: Safari Park', ['etest', 'ekarten', 'etiere', 'efarben', 'eschreib', 'elesen']]]
   };
@@ -9916,7 +10485,10 @@ window.EULE = (function () {
     daten: 'Diagramme lesen, Zufall, Kombinieren', mmix: 'Von jedem Thema etwas',
     nomi: 'Wer oder was? Der Werfall – seit 19.11. in der Schule',
     genit: 'Wessen? Der Wesfall – neu in der Schule',
-    faelle: 'Welcher Fall ist es? Selbst entscheiden: Nominativ oder Genitiv',
+    faelle: 'Welcher Fall ist es? Alle 4 Fälle selbst erkennen',
+    akkus: 'Wen oder was? Der Wenfall – und die Falle „dem oder den?“', ftab: 'Ein Nomen durch alle 4 Fälle: der – des – dem – den', fprobe: 'Alle 4 Fälle, ohne Tipps, mit Note', fprobe2: 'Alles wie in der Arbeit, mit Note', dativ: 'Wem? Der Wemfall',
+    nktest: 'Alle Kapitel gemischt – wie im Test', nkkarten: 'Alles aus dem Heft zum Umdrehen', nkprobe1: 'Ohne Tipps, mit Note', nkprobe2: 'Alles wie im Test, mit Note',
+    nkgesch: 'Fragen zum Text und was zuerst passiert', nkpers: 'Klara, Nussknacker, Mäusekönig, Prinz, Zuckerfee', nkball: 'Suite, Ballett, „ballo“ = Tanz', nktsch: 'Lebenslauf und Lückentext wie im Heft', nkinst: 'Trompete im Marsch, Celesta, Harfe', nkstueck: 'Ouvertüre, Tänze, Blumenwalzer, Dreivierteltakt',
     rsheute: 'Jeden Tag eine Regel, mit Wort- und Satz-Diktat', rg1: 'd oder t, g oder k, b oder p am Wortende', rg2: 'Silben schwingen, mm, ll, ck, tz', rg3: 'Bäume – Baum, Hände – Hand', rg4: 'Satzanfang und Nomen groß', rg5: 'Wiese, Straße, Wasser, Zahn', rg6: 'das oder dass und alles gemischt',
     dprobe: 'Wie eine echte Arbeit: ohne Tipps, mit Note', rskarten: 'Alle Regeln zum Umdrehen', mprobe1: 'Ohne Tipps, mit Note', mprobe2: 'Ohne Tipps, mit Note', mprobe3: 'Etwas kniffliger, mit Note', mprobe4: 'Alles wie im Test, mit Note',
     gtest: 'Training für „Geschichte schreiben“', lwtest: 'Die Lernwörter der Woche', dtrain: 'Groß und klein, ABC, Lernwörter wiederholen',
