@@ -14,6 +14,7 @@
 .plan-sum b { color: var(--ink); }
 .plan-why { display: block; margin-top: 2px; font-weight: 700; }
 .plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan-catch { display: block; margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 170, 40, 0.16); border-left: 6px solid #F29B38; line-height: 1.45; }
 .plan-fit { margin-top: 14px; display: grid; gap: 10px; }
 .plan-fit .fit-h { margin: 4px 0 0; font-size: 1.05rem; }
 .fit-card { border-radius: 18px; padding: 12px 14px; background: rgba(128,128,128,0.10); border-left: 8px solid var(--fc, var(--c-d)); }
@@ -10202,13 +10203,38 @@ window.EULE = (function () {
       bonus.push(['km und m wie im Arbeitsblatt', 'lkkm'], ['Längen vergleichen', 'lkvgl'], ['Rechnen mit Längen', 'lkrech']);
     } else items.push({ s: 'm', d: D.m, title: 'Mathe: Gemischt', sub: 'Von jedem Thema etwas · 1 Runde · ca. 10 Min', min: 10, done: !!L['s-m'], btn: L['s-m'] ? 'Nochmal' : 'Los', topic: 'mmix' });
     bonus.push(['Englisch: Fit für Klasse 5', 'k5mix'], ['Englisch: Zahlen-Leiter', 'k5zahl']);
+    /* ---------- Aufhol-Modus (Wunsch 9.12.2026) ----------
+       Bis 5 Tage vor einem Test vergleicht die App, wie sicher die schon dran gewesenen Kapitel sitzen, mit dem Soll
+       (am Tag vorher 85 %, pro Tag früher 10 % weniger). Liegt sie deutlich darunter, kommen Extra-Runden mit den wackligsten Kapiteln dazu – und eine Erklärung. */
+    var catchMsg = [], catchLeft = 3;
+    function sollPct(d) { return Math.max(40, 85 - (d - 1) * 10); }
+    ['mu', 'd'].forEach(function (s) {
+      if (!(D[s] !== null && D[s] >= 1 && D[s] <= 5)) return;
+      var nkDay = {}; NKC.forEach(function (c) { nkDay[c[0]] = c[3]; });
+      var st0 = loadStats(), due = FIT[s].ch.filter(function (c) { return (st0[c[0]] && st0[c[0]].h && st0[c[0]].h.length) || s === 'd' || (nkDay[c[2]] || 0) >= D[s]; });
+      if (!due.length) return;
+      var ist = Math.round(due.reduce(function (a, c) { return a + fitPct(c[0]); }, 0) / due.length), soll = sollPct(D[s]), gap = soll - ist;
+      if (gap < 8) return;
+      var n = Math.min(catchLeft, gap >= 25 ? 2 : 1), have = items.map(function (x) { return x.topic; }), added = 0, mins = 0;
+      due.slice().sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); }).forEach(function (c) {
+        if (added >= n || fitPct(c[0]) >= 80 || have.indexOf(c[2]) >= 0) return;
+        added++; mins += 6; catchLeft--;
+        items.push({ s: s, d: D[s], title: (s === 'mu' ? 'Musik' : 'Deutsch') + ': Aufholen – ' + c[1], sub: '🚀 Extra-Runde · sitzt erst zu ' + fitPct(c[0]) + ' % · ca. 6 Min', min: 6, done: !!L[c[2]], btn: L[c[2]] ? 'Nochmal' : 'Los', topic: c[2], extra: true });
+      });
+      if (added) catchMsg.push('<b>' + (s === 'mu' ? 'Nussknacker' : 'Die 4 Fälle') + '</b> ' + (s === 'd' ? 'sitzen' : 'sitzt') + ' erst zu <b>' + ist + ' %</b> – ' + (D[s] === 1 ? 'morgen' : 'in ' + D[s] + ' Tagen') + ' ist der Test, da sollten es schon ' + soll + ' % sein. Darum heute ' + (added === 1 ? '1 Extra-Runde' : added + ' Extra-Runden') + ' (ca. ' + mins + ' Min mehr).');
+    });
+    /* Im Aufhol-Modus macht Mathe ohne nahe Arbeit Pause (wird Bonus), damit der Tag nicht zu lang wird */
+    if (catchMsg.length && !(D.m !== null && D.m >= 1 && D.m <= 7)) {
+      items = items.filter(function (x) { if (x.s !== 'm') return true; bonus.unshift([x.title.replace(/^[^:]+: /, ''), x.topic]); return false; });
+      catchMsg.push('Mathe macht dafür heute Pause (steht im Bonus).');
+    }
     /* Was als Nächstes geschrieben wird, kommt zuerst */
     items.sort(function (a, b) { var x = a.d !== null && a.d >= 1 ? a.d : 99, y = b.d !== null && b.d >= 1 ? b.d : 99; return x - y; });
     /* Geschichten-Tag: zweimal pro Woche, Emilia wählt selbst. Nicht kurz vor einer Arbeit (2 Tage vorher und am Tag selbst). */
     var G = gsLoad(), gT = storyDoneToday(G), gW = storiesThisWeek(G), wahl = wahlToday(), SN = nextStory(G), chosen = storyPicked(G);
     var testSoon = ['m', 'd', 'mu', 'su'].some(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 2; });
     var daysLeft = 7 - ((new Date().getDay() + 6) % 7), needG = STORY_WEEK - gW;
-    var offer = !gT && needG > 0 && !testSoon, storyItem = { s: 'd', d: null, title: 'Deutsch: Geschichte schreiben', sub: (chosen ? '„' + SN.t + '“' + (SN.rz ? '' : ' · Einleitung lesen, weiterschreiben') : 'Du suchst dir selbst eine Geschichte aus') + ' · auf den Block · ca. 25 Min', min: 25, done: !!gT, btn: gT ? 'Ansehen' : 'Los', topic: 'geschichte1' };
+    var offer = !gT && needG > 0 && !testSoon && !catchMsg.length, storyItem = { s: 'd', d: null, title: 'Deutsch: Geschichte schreiben', sub: (chosen ? '„' + SN.t + '“' + (SN.rz ? '' : ' · Einleitung lesen, weiterschreiben') : 'Du suchst dir selbst eine Geschichte aus') + ' · auf den Block · ca. 25 Min', min: 25, done: !!gT, btn: gT ? 'Ansehen' : 'Los', topic: 'geschichte1' };
     var choiceHtml = '';
     if (gT || (offer && wahl === 'story')) {
       /* Geschichten-Tag: nur die Geschichte, alles andere ist Bonus */
@@ -10234,7 +10260,7 @@ window.EULE = (function () {
     var ring = document.getElementById('planRing'); ring.style.setProperty('--p', items.length ? Math.round(done / items.length * 100) : 0); ring.setAttribute('aria-label', done + ' von ' + items.length + ' Aufgaben erledigt');
     document.getElementById('planBox').classList.toggle('all', !!all);
     var sum = document.getElementById('planSum');
-    sum.innerHTML = all ? '' : (done ? '<b>' + done + ' geschafft!</b> Noch ' : '') + (open === 1 ? '1 Aufgabe' : open + ' Aufgaben') + ' · ca. ' + left + ' Min. Die erste ist am wichtigsten – die Reihenfolge darfst du aber selbst wählen.';
+    sum.innerHTML = all ? '' : (done ? '<b>' + done + ' geschafft!</b> Noch ' : '') + (open === 1 ? '1 Aufgabe' : open + ' Aufgaben') + ' · ca. ' + left + ' Min. Die erste ist am wichtigsten – die Reihenfolge darfst du aber selbst wählen.' + (catchMsg.length ? '<span class="plan-catch">🚀 <b>Aufhol-Modus' + nm + ':</b> ' + catchMsg.join(' ') + ' Du schaffst das – jede Runde bringt dich näher ans Ziel!</span>' : '');
     sum.hidden = !!all;
     planActs = items.map(function (x) { return x.topic; });
     function itemHtml(x) { return '<li class="plan-item ' + x.s + (x.done ? ' done' : '') + '"><span class="plan-check" aria-hidden="true">' + (x.done ? '✓' : '') + '</span><span class="plan-txt"><b>' + x.title + '</b><small>' + x.sub + '</small></span><button type="button" class="plan-go" data-plan="' + x.idx + '">' + x.btn + '</button></li>'; }
