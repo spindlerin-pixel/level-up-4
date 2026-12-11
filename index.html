@@ -1733,6 +1733,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
         <ul class="rlp">
           <li><b>Größen und Messen:</b> Geld, Zeit (Uhrzeit, Zeitspannen, Zeiteinheiten), Längen und Gewichte umwandeln, Kommaschreibweise.</li>
           <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Neu: Radwanderkarte aus dem Mathebuch (S. 65, Aufg. 2) – Wege über mehrere Orte zusammenrechnen, in km und m. Im Tagesplan bis zu den Weihnachtsferien.</li>
+          <li><b>Deutsch-Arbeit Do 17.12.: Wortarten Nomen und Pronomen (neu):</b> Nomen erkennen (Artikelprobe, auch Nomen, die man nicht anfassen kann), Artikel und Geschlecht, Einzahl/Mehrzahl, Nomen mit -ung, -heit, -keit, -nis bilden; Pronomen (Fürwörter) ich, du, er, sie, es, wir, ihr, sie finden, Nomen durch Pronomen ersetzen (auch die Falle „das Mädchen → es“), Pronomen in den Fällen (mir oder mich?), Wortarten unterscheiden (Nomen, Verb, Adjektiv, Pronomen). Die Probearbeiten mit Note mischen jetzt Fälle, Nomen und Pronomen.</li>
           <li><b>Deutsch – Die 4 Fälle (neu, Dez. 2026):</b> 3. Fall Dativ (Wem?): Dativ im Satz finden, die Wem-Frage aufschreiben, Dativ-Form wählen (dem Vater / der Tante / den Schafen), Sätze mit schenken, bringen, helfen, erzählen, Mehrzahl mit -n. Fälle-Mix (Nominativ, Genitiv, Dativ) und eine Fälle-Probe mit Note kurz vor der Deutscharbeit.</li>
           <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Geschlechtsverkehr und Samenerguss, der Junge (Schaft, Eichel, Vorhaut, Samenleiter, Harnröhre), Baby im Bauch (Embryo, Fötus, Fruchtblase, Fruchtwasser, Mutterkuchen, Nabelschnur, Bauchnabel), Hormone (Östrogen, Testosteron), Körperteile, Körperpflege und Lebensphasen. Laut Frau Hedtke NICHT dran: Zwillinge, typisch Jungs/typisch Mädchen, Gefühle. Lernplan: jeden Tag Kapitel (Liegengebliebenes wird nachgeholt), die letzten zwei Tage Probearbeiten mit Note.</li>
           <li><b>Zahlen und Operationen:</b> Rechenregeln (Klammer, Punkt vor Strich), Sachaufgaben mit mehreren Schritten.</li>
@@ -5036,6 +5037,209 @@ window.EULE = (function () {
       hint: 'Mach die Probe: <b>Wer oder was?</b> → Nominativ. <b>Wessen?</b> → Genitiv. <b>Wem?</b> → Dativ. <b>Wen oder was?</b> → Akkusativ.', ex: ex };
   }
   GEN.fall = genFall;
+
+  /* =========== Deutsch-Arbeit Do 17.12.2026: Wortarten – Nomen und Pronomen (kommen zu den 4 Fällen dazu) =========== */
+  /* Sätze mit Wortart je Wort: N Nomen, V Verb, J Adjektiv, P Pronomen (nur persönliche Fürwörter), A Artikel, ohne Zeichen = andere Wortart */
+  var WA_S = [
+    'Der:A Hund:N bellt:V laut.:J', 'Mia:N reitet:V auf dem:A braunen:J Pferd.:N', 'Sie:P spielt:V mit dem:A kleinen:J Bruder.:N',
+    'Wir:P backen:V leckere:J Plätzchen.:N', 'Ben:N gibt:V ihm:P einen:A Ball.:N', 'Die:A Katze:N schläft:V auf dem:A warmen:J Sofa.:N',
+    'Ich:P male:V einen:A bunten:J Regenbogen.:N', 'Der:A Lehrer:N lobt:V uns.:P', 'Ihr:P singt:V ein:A schönes:J Lied.:N',
+    'Oma:N strickt:V mir:P einen:A warmen:J Schal.:N', 'Die:A Kinder:N bauen:V einen:A großen:J Schneemann.:N', 'Er:P findet:V den:A Schlüssel:N nicht.',
+    'Du:P bekommst:V ein:A Geschenk.:N', 'Der:A Nussknacker:N besiegt:V den:A bösen:J Mäusekönig.:N', 'Es:P frisst:V das:A frische:J Heu.:N',
+    'Die:A Freude:N ist:V groß.:J', 'Klara:N hilft:V ihnen:P sofort.', 'Wir:P besuchen:V euch:P morgen.', 'Die:A Sonne:N scheint:V hell.:J',
+    'Lea:N und Paul:N rufen:V dich:P an.', 'Der:A Mut:N des:A Ritters:N ist:V riesig.:J', 'Sie:P trinken:V kalte:J Milch.:N',
+    'Papa:N schenkt:V ihr:P eine:A Kette.:N', 'Die:A Angst:N vor dem:A Gewitter:N ist:V verschwunden.', 'Ich:P sehe:V dich:P im Garten.:N'
+  ];
+  var WA_PL = { N: 'Nomen', V: 'Verben', J: 'Adjektive', P: 'Pronomen', A: 'Artikel' }, WA_NM = { N: 'Nomen', V: 'Verb', J: 'Adjektiv', P: 'Pronomen', A: 'Artikel' }, WA_DE = { N: 'Namenwort', V: 'Tunwort', J: 'Wiewort', P: 'Fürwort', A: 'Begleiter' };
+  var WA_TIP = { N: 'Nomen: Passt der, die oder das davor? Dann ist es ein Nomen – und es wird groß geschrieben.', V: 'Verb: Sagt das Wort, was jemand <b>tut</b>? Probe: <i>ich …, wir …</i>',
+    J: 'Adjektiv: Sagt das Wort, <b>wie</b> etwas ist? Probe: Kann man es steigern? (groß – größer)', P: 'Pronomen: Steht das Wort <b>für</b> ein Nomen? ich, du, er, sie, es, wir, ihr, sie – und mir, mich, ihm, ihn, uns, euch, ihnen.', A: 'Artikel: der, die, das, ein, eine – sie begleiten ein Nomen.' };
+  function waParse(s) { return s.split(' ').map(function (w) { var m = w.match(/^(.*?):([NVJPA])$/); return m ? { w: m[1], c: m[2] } : { w: w, c: '' }; }); }
+  function waPlain(T) { return T.map(function (x) { return x.w; }).join(' '); }
+  function waMark(T, idx) { return T.map(function (x, i) { return i === idx ? '<b class="mark" style="text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px">' + x.w + '</b>' : x.w; }).join(' '); }
+  function waMulti(type, key, T, c, q, hint) {
+    var hits = T.filter(function (x) { return x.c === c; }).map(function (x) { return '<b>' + clean(x.w) + '</b>'; });
+    return { type: type, key: key, inp: 'multi', words: true, p: {}, deu: true, opts: T.map(function (x) { return { t: x.w, ok: x.c === c }; }),
+      q: q + ' <small>Es können mehrere stimmen.</small>', hint: hint,
+      ex: (hits.length === 1 ? 'Das ' + WA_NM[c] + ' ist ' : 'Die ' + WA_PL[c] + ' sind ') + hits.join(', ').replace(/, ([^,]*)$/, ' und $1') + '.' };
+  }
+
+  /* ---------- Wortart Nomen ---------- */
+  /* [Nomen, Artikel, Mehrzahl (null = keine übliche Mehrzahl), anfassbar?] */
+  var WN = [
+    ['Hund', 'der', 'Hunde', 1], ['Katze', 'die', 'Katzen', 1], ['Pferd', 'das', 'Pferde', 1], ['Baum', 'der', 'Bäume', 1], ['Blume', 'die', 'Blumen', 1], ['Buch', 'das', 'Bücher', 1],
+    ['Apfel', 'der', 'Äpfel', 1], ['Schule', 'die', 'Schulen', 1], ['Haus', 'das', 'Häuser', 1], ['Stuhl', 'der', 'Stühle', 1], ['Maus', 'die', 'Mäuse', 1], ['Kind', 'das', 'Kinder', 1],
+    ['Vogel', 'der', 'Vögel', 1], ['Hand', 'die', 'Hände', 1], ['Glas', 'das', 'Gläser', 1], ['Freund', 'der', 'Freunde', 1], ['Stadt', 'die', 'Städte', 1], ['Fenster', 'das', 'Fenster', 1],
+    ['Zahn', 'der', 'Zähne', 1], ['Nuss', 'die', 'Nüsse', 1], ['Ei', 'das', 'Eier', 1], ['Fuß', 'der', 'Füße', 1], ['Kuh', 'die', 'Kühe', 1], ['Huhn', 'das', 'Hühner', 1],
+    ['Lehrer', 'der', 'Lehrer', 1], ['Nacht', 'die', 'Nächte', 0], ['Traum', 'der', 'Träume', 0], ['Idee', 'die', 'Ideen', 0], ['Angst', 'die', 'Ängste', 0],
+    ['Mut', 'der', null, 0], ['Freude', 'die', null, 0], ['Glück', 'das', null, 0], ['Wut', 'die', null, 0], ['Durst', 'der', null, 0], ['Hunger', 'der', null, 0]
+  ];
+  var WN_GE = { der: 'männlich', die: 'weiblich', das: 'sächlich' };
+  /* Wörter, die KEINE Nomen sind (für „Welches Wort ist ein Nomen?“) */
+  var WN_NOT = ['läuft', 'spielt', 'singt', 'lacht', 'schreibt', 'isst', 'schnell', 'bunt', 'leise', 'müde', 'lustig', 'groß', 'wir', 'ihr', 'er', 'dich', 'uns', 'springt', 'hell', 'warm'];
+  /* [Ausgangswort, Nomen, Artikel] – Nomen mit -ung, -heit, -keit, -nis */
+  var WN_END = [
+    ['frei', 'Freiheit', 'die'], ['gesund', 'Gesundheit', 'die'], ['krank', 'Krankheit', 'die'], ['dunkel', 'Dunkelheit', 'die'], ['schön', 'Schönheit', 'die'],
+    ['freundlich', 'Freundlichkeit', 'die'], ['ehrlich', 'Ehrlichkeit', 'die'], ['pünktlich', 'Pünktlichkeit', 'die'], ['traurig', 'Traurigkeit', 'die'], ['fröhlich', 'Fröhlichkeit', 'die'],
+    ['wandern', 'Wanderung', 'die'], ['heizen', 'Heizung', 'die'], ['warnen', 'Warnung', 'die'], ['zeichnen', 'Zeichnung', 'die'], ['ordnen', 'Ordnung', 'die'], ['einladen', 'Einladung', 'die'],
+    ['erleben', 'Erlebnis', 'das'], ['ergeben', 'Ergebnis', 'das']
+  ];
+  var WN_W = [
+    ['Was sind <b>Nomen</b>?', 'Namen für Menschen, Tiere, Pflanzen, Dinge und Gefühle', ['Wörter, die sagen, was jemand tut', 'Wörter, die sagen, wie etwas ist'], 'Nomen sind Namen für <b>Menschen</b> (Lehrer), <b>Tiere</b> (Hund), <b>Pflanzen</b> (Blume), <b>Dinge</b> (Buch) und auch für Dinge, die man nicht anfassen kann (Freude, Mut).'],
+    ['Wie heißen Nomen auf Deutsch?', 'Namenwörter', ['Tunwörter', 'Wiewörter'], 'Nomen heißen auch <b>Namenwörter</b> (oder Hauptwörter). Tunwörter sind Verben, Wiewörter sind Adjektive.'],
+    ['Wie schreibt man Nomen?', 'immer groß', ['immer klein', 'nur am Satzanfang groß'], 'Nomen schreibt man <b>immer groß</b> – egal, wo sie im Satz stehen.'],
+    ['Woran erkennst du ein Nomen?', 'Es passt ein Artikel davor: der, die, das', ['Es endet immer auf -en', 'Es steht immer am Satzanfang'], 'Die <b>Artikelprobe</b>: der Hund, die Freude, das Glück. Passt ein Artikel, ist es ein Nomen.'],
+    ['Welches Nomen kann man <b>nicht anfassen</b>?', 'die Freude', ['der Tisch', 'die Katze'], 'Freude, Mut, Angst, Glück – das sind auch Nomen, obwohl man sie nicht anfassen kann. Die Artikelprobe klappt: <b>die</b> Freude.'],
+    ['Bei welchen Endungen ist das Wort <b>immer</b> ein Nomen?', '-ung, -heit, -keit, -nis', ['-en, -st, -t', '-ig, -lich, -isch'], 'Wörter mit <b>-ung, -heit, -keit, -nis</b> sind immer Nomen und werden groß geschrieben: die Wanderung, die Freiheit, die Freundlichkeit, das Erlebnis.'],
+    ['Welche Wörter sind <b>bestimmte</b> Artikel?', 'der, die, das', ['ein, eine', 'er, sie, es'], 'Bestimmte Artikel: <b>der, die, das</b>. Unbestimmte Artikel: <b>ein, eine</b>. er, sie, es sind Pronomen.'],
+    ['Welche Wörter sind <b>unbestimmte</b> Artikel?', 'ein, eine', ['der, die, das', 'wir, ihr'], 'Unbestimmte Artikel: <b>ein</b> Hund, <b>eine</b> Katze, <b>ein</b> Pferd.'],
+    ['Nomen kann man in die … setzen.', 'Einzahl und Mehrzahl', ['Gegenwart und Vergangenheit', 'Grundform und Steigerung'], 'Einzahl: der Baum – Mehrzahl: die Bäume. In der Mehrzahl heißt der Artikel immer <b>die</b>.'],
+    ['Wie heißt der Artikel in der <b>Mehrzahl</b>?', 'immer die', ['immer der', 'immer das'], 'Mehrzahl: <b>die</b> Hunde, <b>die</b> Katzen, <b>die</b> Pferde – egal, welcher Artikel in der Einzahl steht.'],
+    ['Ein Nomen mit <b>das</b> ist …', 'sächlich', ['männlich', 'weiblich'], 'der = männlich, die = weiblich, <b>das = sächlich</b>.'],
+    ['Ein Nomen mit <b>der</b> ist …', 'männlich', ['weiblich', 'sächlich'], '<b>der = männlich</b>, die = weiblich, das = sächlich.']
+  ];
+  function genWnom() {
+    var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+    var k = pick(['alle', 'alle', 'alle', 'art', 'art', 'mz', 'mz', 'ez', 'ge', 'find', 'find', 'end', 'end', 'wissen', 'wissen', 'wissen']);
+    if (k === 'wissen') { var W = pick(WN_W); return { type: 'wnom', key: 'wn-w' + W[0], inp: 'mc', p: {}, deu: true, q: W[0], opts: opts(W[1], W[2]), hint: 'Nomen = Namenwörter: groß, mit Artikel, Einzahl und Mehrzahl.', ex: W[3] }; }
+    if (k === 'alle') {
+      var T = waParse(pick(WA_S.filter(function (s) { return /:N/.test(s); })));
+      return waMulti('wnom', 'wn-a' + waPlain(T), T, 'N', '<b>Tippe alle Nomen an.</b>', 'Mach bei jedem Wort die Artikelprobe: der, die, das? Auch Namen (Mia, Ben) sind Nomen. Und Nomen wie Mut oder Freude kann man nicht anfassen.');
+    }
+    if (k === 'end') {
+      var E = pick(WN_END);
+      return { type: 'wnom', key: 'wn-e' + E[1], inp: 'text', word: true, unit: '', p: {}, deu: true, center: true,
+        q: 'Mach aus dem Wort ein <b>Nomen</b>. Schreib es mit Artikel.<br><span style="font-size:1.25rem">' + E[0] + ' → <span class="gap">?</span></span>',
+        ans: E[2] + ' ' + E[1], accept: [E[2] + ' ' + E[1], cap(E[2]) + ' ' + E[1], E[1]],
+        hint: 'Häng eine Nomen-Endung an: <b>-ung</b>, <b>-heit</b>, <b>-keit</b> oder <b>-nis</b>. Bei Verben fällt das -en weg (wandern → Wander<b>ung</b>). Nomen schreibt man groß!',
+        ex: E[0] + ' → <b>' + E[2] + ' ' + E[1] + '</b>. Mit -ung, -heit, -keit, -nis wird jedes Wort zum Nomen – also groß.' };
+    }
+    if (k === 'find') {
+      var n = pick(WN), bad = shuffle(WN_NOT).slice(0, 3);
+      return { type: 'wnom', key: 'wn-f' + n[0], inp: 'mc', p: {}, deu: true, center: true, grid2: true,
+        q: 'Welches Wort ist ein <b>Nomen</b>? <small>Alle sind klein geschrieben – mach die Artikelprobe!</small>', opts: opts(n[0].toLowerCase(), bad),
+        hint: 'Setz der, die oder das davor. Nur bei einem Wort klingt das richtig.', ex: '<b>' + n[1] + ' ' + n[0] + '</b> – die Artikelprobe klappt. Darum schreibt man es groß: <b>' + n[0] + '</b>.' };
+    }
+    var N = pick(k === 'mz' || k === 'ez' ? WN.filter(function (x) { return x[2] && x[2] !== x[0]; }) : WN);
+    if (k === 'art') return { type: 'wnom', key: 'wn-r' + N[0], inp: 'mc', p: {}, deu: true, center: true, grid3: true,
+      q: 'Welcher Artikel passt?<br><span style="font-size:1.3rem"><span class="gap">?</span> ' + N[0] + '</span>', opts: fixedOpts(['der', 'die', 'das'], N[1]),
+      hint: 'Sprich es laut: der ' + N[0] + '? die ' + N[0] + '? das ' + N[0] + '? Was klingt richtig?', ex: 'Es heißt <b>' + N[1] + ' ' + N[0] + '</b> – ' + WN_GE[N[1]] + '.' };
+    if (k === 'ge') return { type: 'wnom', key: 'wn-g' + N[0], inp: 'mc', p: {}, deu: true, center: true,
+      q: 'Welches Geschlecht hat das Nomen?<br><span style="font-size:1.3rem">' + N[1] + ' ' + N[0] + '</span>', opts: fixedOpts(['männlich', 'weiblich', 'sächlich'], WN_GE[N[1]]),
+      hint: 'der = männlich · die = weiblich · das = sächlich', ex: '<b>' + N[1] + '</b> ' + N[0] + ' ist <b>' + WN_GE[N[1]] + '</b>. (der = männlich, die = weiblich, das = sächlich)' };
+    if (k === 'ez') {
+      var wr = shuffle(['der', 'die', 'das'].filter(function (a) { return a !== N[1]; }).map(function (a) { return a + ' ' + N[0]; }).concat([N[1] + ' ' + N[2]])).slice(0, 2);
+      return { type: 'wnom', key: 'wn-z' + N[0], inp: 'mc', p: {}, deu: true, center: true,
+        q: 'Wie heißt die <b>Einzahl</b>?<br><span style="font-size:1.3rem">die ' + N[2] + '</span>', opts: opts(N[1] + ' ' + N[0], wr),
+        hint: 'Einzahl = nur <b>ein</b> Ding. Sag: ein …, dann setz den richtigen Artikel davor.', ex: 'die ' + N[2] + ' → <b>' + N[1] + ' ' + N[0] + '</b>.' };
+    }
+    return { type: 'wnom', key: 'wn-m' + N[0], inp: 'text', word: true, unit: '', p: {}, deu: true, center: true,
+      q: 'Schreib die <b>Mehrzahl</b> auf – mit Artikel.<br><span style="font-size:1.3rem">' + N[1] + ' ' + N[0] + ' → <span class="gap">?</span></span>',
+      ans: 'die ' + N[2], accept: ['die ' + N[2], 'Die ' + N[2], N[2]],
+      hint: 'Sag: viele … In der Mehrzahl heißt der Artikel immer <b>die</b>. Achte auf a → ä, o → ö, u → ü!',
+      ex: N[1] + ' ' + N[0] + ' → <b>die ' + N[2] + '</b>.' + (/[äöü]/i.test(N[2]) && !/[äöü]/i.test(N[0]) ? ' Hier wird aus dem Selbstlaut ein Umlaut.' : '') };
+  }
+  GEN.wnom = genWnom;
+
+  /* ---------- Pronomen (Fürwörter) ---------- */
+  /* [Nomen, Rest vom Satz, Pronomen, Erklärung] */
+  var WP_E = [
+    ['Der Hund', 'bellt laut.', 'er', 'der-Wort'], ['Die Katze', 'schnurrt.', 'sie', 'die-Wort'], ['Das Pferd', 'frisst Heu.', 'es', 'das-Wort'], ['Die Kinder', 'spielen im Hof.', 'sie', 'mz'],
+    ['Opa', 'liest die Zeitung.', 'er', 'Mann'], ['Mia', 'reitet gern.', 'sie', 'Frau'], ['Das Baby', 'schläft.', 'es', 'das-Wort'], ['Ben und Tim', 'spielen Fußball.', 'sie', 'mz'],
+    ['Das Mädchen', 'singt ein Lied.', 'es', 'maedchen'], ['Mama und ich', 'backen Kekse.', 'wir', 'wir'], ['Paul und du', 'seid schnell.', 'ihr', 'ihr'], ['Die Lehrerin', 'erklärt die Aufgabe.', 'sie', 'die-Wort'],
+    ['Der Schneemann', 'schmilzt.', 'er', 'der-Wort'], ['Das Buch', 'ist spannend.', 'es', 'das-Wort'], ['Die Blumen', 'blühen.', 'sie', 'mz'], ['Lea und ich', 'gehen nach Hause.', 'wir', 'wir'],
+    ['Der Nussknacker', 'kämpft gegen den Mäusekönig.', 'er', 'der-Wort'], ['Die Sonne', 'scheint.', 'sie', 'die-Wort'], ['Das Auto', 'ist rot.', 'es', 'das-Wort'], ['Du und Mia', 'lacht.', 'ihr', 'ihr']
+  ];
+  var WP_WHY = { 'der-Wort': 'Für der-Wörter steht <b>er</b>.', 'die-Wort': 'Für die-Wörter steht <b>sie</b>.', 'das-Wort': 'Für das-Wörter steht <b>es</b>.', mz: 'Mehrere Menschen oder Dinge (Mehrzahl) → <b>sie</b>.',
+    Mann: 'Für einen Jungen oder Mann steht <b>er</b>.', Frau: 'Für ein Mädchen oder eine Frau mit Namen steht <b>sie</b>.', maedchen: 'Achtung Falle: Es heißt <b>das</b> Mädchen – darum <b>es</b>.',
+    wir: 'Wenn du selbst dabei bist (… und ich), heißt es <b>wir</b>.', ihr: 'Wenn du mehrere ansprichst (du und …), heißt es <b>ihr</b>.' };
+  /* Personalpronomen durch die Fälle: [Anzeige, Nominativ, Dativ, Akkusativ] */
+  var WP_F = [['ich', 'ich', 'mir', 'mich'], ['du', 'du', 'dir', 'dich'], ['er', 'er', 'ihm', 'ihn'], ['sie (Einzahl)', 'sie', 'ihr', 'sie'], ['es', 'es', 'ihm', 'es'], ['wir', 'wir', 'uns', 'uns'], ['ihr', 'ihr', 'euch', 'euch'], ['sie (Mehrzahl)', 'sie', 'ihnen', 'sie']];
+  var WP_B = [
+    ['Lotta hat einen Hund. Lotta geht jeden Tag mit dem Hund spazieren.', 'Lotta hat einen Hund. Sie geht jeden Tag mit ihm spazieren.'],
+    ['Ben bekommt ein Fahrrad. Ben freut sich sehr über das Fahrrad.', 'Ben bekommt ein Fahrrad. Er freut sich sehr darüber.'],
+    ['Die Kinder bauen eine Burg. Die Kinder sind stolz auf die Burg.', 'Die Kinder bauen eine Burg. Sie sind stolz darauf.'],
+    ['Oma backt einen Kuchen. Oma schneidet den Kuchen in Stücke.', 'Oma backt einen Kuchen. Sie schneidet ihn in Stücke.'],
+    ['Das Pony steht im Stall. Das Pony frisst Heu.', 'Das Pony steht im Stall. Es frisst Heu.'],
+    ['Mia trifft Paul. Mia gibt Paul ein Geschenk.', 'Mia trifft Paul. Sie gibt ihm ein Geschenk.']
+  ];
+  var WP_W = [
+    ['Was ist ein <b>Pronomen</b>?', 'Ein Wort, das für ein Nomen steht', ['Ein Wort, das sagt, was jemand tut', 'Ein Wort, das sagt, wie etwas ist'], 'Ein Pronomen <b>steht für ein Nomen</b>: <i>Der Hund bellt.</i> → <i><b>Er</b> bellt.</i>'],
+    ['Wie heißt das Pronomen auf Deutsch?', 'Fürwort', ['Namenwort', 'Tunwort'], 'Pronomen = <b>Fürwort</b>, weil es <b>für</b> ein Nomen steht.'],
+    ['Welche Wörter sind <b>alle</b> Pronomen?', 'ich, du, er, sie, es, wir, ihr, sie', ['der, die, das, ein, eine', 'Hund, Katze, Maus, Pferd'], 'Die persönlichen Fürwörter: <b>ich, du, er, sie, es, wir, ihr, sie</b>. der, die, das sind Artikel.'],
+    ['Warum benutzt man Pronomen?', 'Damit man nicht immer dasselbe Nomen wiederholt', ['Damit der Satz länger wird', 'Weil Nomen falsch sind'], 'Statt <i>Lotta … Lotta … Lotta</i> schreibst du <i>Lotta … <b>sie</b> … <b>sie</b></i>. So klingt der Text besser.'],
+    ['Wie schreibt man Pronomen?', 'klein – außer am Satzanfang', ['immer groß', 'immer klein, auch am Satzanfang'], 'Pronomen schreibt man <b>klein</b>. Am Satzanfang wird jedes Wort groß: <i>Er</i> lacht. (Ausnahme: das höfliche <i>Sie</i> für Erwachsene.)'],
+    ['Welches Pronomen steht für <b>mehrere</b> Menschen oder Dinge?', 'sie', ['es', 'er'], 'Mehrzahl → <b>sie</b>: <i>Die Kinder spielen.</i> → <i><b>Sie</b> spielen.</i>'],
+    ['Welches Pronomen steht für <b>das Mädchen</b>?', 'es', ['sie', 'er'], 'Es heißt <b>das</b> Mädchen – und für das-Wörter steht <b>es</b>.'],
+    ['Wenn du über dich selbst sprichst, sagst du …', 'ich', ['du', 'er'], '<b>ich</b> = ich selbst · <b>du</b> = die Person, mit der ich spreche · <b>er/sie/es</b> = über jemand anderen.'],
+    ['Wie sprichst du <b>mehrere</b> Kinder an?', 'ihr', ['wir', 'sie'], '<i>Kommt <b>ihr</b> mit?</i> – <b>ihr</b> sagst du zu mehreren. <b>wir</b> = ich und andere.'],
+    ['Welches Pronomen steht im <b>Dativ</b> (Wem?)', 'mir', ['mich', 'ich'], 'Wem hilft Mama? – <b>mir</b>. Dativ: mir, dir, ihm, ihr, uns, euch, ihnen.'],
+    ['Welches Pronomen steht im <b>Akkusativ</b> (Wen oder was?)', 'mich', ['mir', 'ich'], 'Wen sieht Mama? – <b>mich</b>. Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie.']
+  ];
+  function genWpro() {
+    var k = pick(['alle', 'alle', 'alle', 'ers', 'ers', 'ers', 'schreib', 'schreib', 'mm', 'mm', 'mm', 'pfall', 'besser', 'wissen', 'wissen', 'wissen']);
+    if (k === 'wissen') { var W = pick(WP_W); return { type: 'wpro', key: 'wp-w' + W[0], inp: 'mc', p: {}, deu: true, q: W[0], opts: opts(W[1], W[2]), hint: 'Pronomen = Fürwörter. Sie stehen für ein Nomen: ich, du, er, sie, es, wir, ihr, sie.', ex: W[3] }; }
+    if (k === 'alle') {
+      var T = waParse(pick(WA_S.filter(function (s) { return /:P/.test(s); })));
+      return waMulti('wpro', 'wp-a' + waPlain(T), T, 'P', '<b>Tippe alle Pronomen an.</b>', 'Pronomen stehen für ein Nomen: ich, du, er, sie, es, wir, ihr, sie – und ihre Formen wie mir, mich, dir, dich, ihm, ihn, uns, euch, ihnen. der, die, das sind Artikel, keine Pronomen!');
+    }
+    if (k === 'besser') {
+      var B = pick(WP_B);
+      return { type: 'wpro', key: 'wp-b' + B[0], inp: 'mc', p: {}, deu: true, q: 'Welcher Text klingt besser?', opts: opts(B[1], [B[0]]),
+        hint: 'Lies beide Texte laut. Wo wird dasselbe Nomen immer wiederholt?', ex: 'Mit Pronomen wiederholst du das Nomen nicht ständig: <b>' + B[1] + '</b>' };
+    }
+    if (k === 'mm') {
+      var Pf = pick(WP_F.filter(function (x) { return x[2] !== x[3]; })), isD = Math.random() < 0.5, V = isD ? pick(DAT_V2) : pick(AKK_V), who = pick(NAMES), right = isD ? Pf[2] : Pf[3];
+      var choices = [Pf[1], Pf[2], Pf[3]].filter(function (x, i, a) { return a.indexOf(x) === i; });
+      return { type: 'wpro', key: 'wp-m' + Pf[0] + V[0], inp: 'mc', p: {}, deu: true, center: true, words: true,
+        q: 'Welches Pronomen passt? <small>Pronomen: <b>' + Pf[0] + '</b> · Verb: <b>' + V[1] + '</b></small><br><span style="font-size:1.25rem">' + who + ' ' + V[0] + ' <span class="gap">?</span>.</span>', opts: fixedOpts(choices, right),
+        hint: 'Frag: <b>Wem</b> ' + V[0] + ' ' + who + '? → Dativ (mir, dir, ihm …). Oder: <b>Wen</b> ' + V[0] + ' ' + who + '? → Akkusativ (mich, dich, ihn …).',
+        ex: (isD ? 'Wem ' : 'Wen ') + V[0] + ' ' + who + '? – <b>' + right + '</b>. ' + (isD ? 'Bei „' + V[1] + '“ fragt man mit Wem → <b>Dativ</b>.' : 'Bei „' + V[1] + '“ fragt man mit Wen → <b>Akkusativ</b>.') + ' Reihe: ' + Pf[1] + ' – ' + Pf[2] + ' – ' + Pf[3] };
+    }
+    if (k === 'pfall') {
+      var FF = [['ich', 0], ['du', 0], ['er', 0], ['wir', 0], ['mir', 1], ['dir', 1], ['ihm', 1], ['ihnen', 1], ['mich', 2], ['dich', 2], ['ihn', 2]], f = pick(FF), nm = ['Nominativ (Wer?)', 'Dativ (Wem?)', 'Akkusativ (Wen?)'];
+      return { type: 'wpro', key: 'wp-f' + f[0], inp: 'mc', p: {}, deu: true, center: true,
+        q: 'In welchem Fall steht das Pronomen <b>' + f[0] + '</b>?', opts: fixedOpts(nm, nm[f[1]]),
+        hint: 'Probesätze: <i>… lache.</i> (Wer?) · <i>Mama hilft …</i> (Wem?) · <i>Mama sieht …</i> (Wen?)',
+        ex: '<b>' + f[0] + '</b> steht im <b>' + nm[f[1]] + '</b>. ich – mir – mich · du – dir – dich · er – ihm – ihn · wir – uns – uns · sie – ihnen – sie' };
+    }
+    var E = pick(WP_E), rest = E[1];
+    if (k === 'schreib') {
+      var sol = E[2].charAt(0).toUpperCase() + E[2].slice(1) + ' ' + rest;
+      return { type: 'wpro', key: 'wp-s' + E[0], inp: 'text', unit: '', p: {}, deu: true, full: sol,
+        q: 'Schreib den Satz neu – mit einem <b>Pronomen</b> statt dem unterstrichenen Nomen.<br><span style="font-size:1.2rem"><b class="mark" style="text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px">' + E[0] + '</b> ' + rest + '</span>',
+        ans: sol, accept: [sol], hint: 'Welches Pronomen passt: er, sie, es, wir oder ihr? Am Satzanfang schreibst du es groß. Den Rest vom Satz schreibst du ab.',
+        ex: '<b>' + sol + '</b> ' + WP_WHY[E[3]] };
+    }
+    return { type: 'wpro', key: 'wp-e' + E[0], inp: 'mc', p: {}, deu: true, center: true, words: true,
+      q: 'Welches Pronomen kann das unterstrichene Nomen ersetzen?<br><span style="font-size:1.2rem"><b class="mark" style="text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px">' + E[0] + '</b> ' + rest + '</span>',
+      opts: fixedOpts(['er', 'sie', 'es', 'wir', 'ihr'], E[2]),
+      hint: 'Schau auf den Artikel: der → er, die → sie, das → es. Mehrere → sie. Bist du dabei → wir. Sprichst du mehrere an → ihr.',
+      ex: '<b>' + E[2].charAt(0).toUpperCase() + E[2].slice(1) + '</b> ' + rest + ' ' + WP_WHY[E[3]] };
+  }
+  GEN.wpro = genWpro;
+
+  /* ---------- Wortarten unterscheiden: Nomen, Verb, Adjektiv, Pronomen ---------- */
+  var WART_W = [
+    ['Wie heißt das <b>Pronomen</b> auf Deutsch?', 'Fürwort', ['Namenwort', 'Wiewort']], ['Wie heißt das <b>Nomen</b> auf Deutsch?', 'Namenwort', ['Fürwort', 'Tunwort']],
+    ['Wie heißt das <b>Verb</b> auf Deutsch?', 'Tunwort', ['Wiewort', 'Fürwort']], ['Wie heißt das <b>Adjektiv</b> auf Deutsch?', 'Wiewort', ['Tunwort', 'Namenwort']],
+    ['Wie heißt der <b>Artikel</b> auf Deutsch?', 'Begleiter', ['Fürwort', 'Wiewort']]
+  ];
+  function genWart() {
+    var k = pick(['welche', 'welche', 'welche', 'welche', 'welche', 'alle', 'alle', 'wissen']);
+    if (k === 'wissen') { var W = pick(WART_W); return { type: 'wart', key: 'wa-w' + W[0], inp: 'mc', p: {}, deu: true, center: true, q: W[0], opts: opts(W[1], W[2]),
+      hint: 'Nomen = Namenwort · Verb = Tunwort · Adjektiv = Wiewort · Pronomen = Fürwort · Artikel = Begleiter', ex: 'Nomen = <b>Namenwort</b> · Verb = <b>Tunwort</b> · Adjektiv = <b>Wiewort</b> · Pronomen = <b>Fürwort</b> · Artikel = <b>Begleiter</b>' }; }
+    var T = waParse(pick(WA_S));
+    if (k === 'alle') {
+      var have = ['N', 'P', 'V', 'J'].filter(function (c) { return T.some(function (x) { return x.c === c; }); }), c = pick(have.concat(have.indexOf('N') >= 0 ? ['N'] : [], have.indexOf('P') >= 0 ? ['P'] : []));
+      return waMulti('wart', 'wa-a' + c + waPlain(T), T, c, '<b>Tippe alle ' + WA_PL[c] + ' an.</b>', WA_TIP[c]);
+    }
+    var idx = pick(T.map(function (x, i) { return /[NVJP]/.test(x.c) ? i : -1; }).filter(function (i) { return i >= 0; })), cc = T[idx].c, L = ['Nomen', 'Verb', 'Adjektiv', 'Pronomen'];
+    return { type: 'wart', key: 'wa-r' + waPlain(T) + idx, inp: 'mc', p: {}, deu: true, grid2: true, center: true,
+      q: 'Welche Wortart ist das <b>unterstrichene</b> Wort?<br><span style="font-size:1.2rem">' + waMark(T, idx) + '</span>', opts: fixedOpts(L, WA_NM[cc]),
+      hint: 'Nomen: der/die/das passt davor. Verb: sagt, was jemand tut. Adjektiv: sagt, wie etwas ist. Pronomen: steht für ein Nomen (er, sie, mir, uns …).',
+      ex: '<b>' + clean(T[idx].w) + '</b> ist ein <b>' + WA_NM[cc] + '</b> (' + WA_DE[cc] + '). ' + WA_TIP[cc] };
+  }
+  GEN.wart = genWart;
 
   GEN.mvn = genMvn; GEN.mzw = genMzw; GEN.mdik = genMdik; GEN.mkr = genMkr;
 
@@ -8345,7 +8549,7 @@ window.EULE = (function () {
 
   /* ---------- Themen ---------- */
   var TYPE_LABEL = {
-    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
+    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
     pk1: 'Rechenpaket', pk2: 'Rechenpaket knifflig', uhr: 'Uhr ablesen', uhrw: 'Uhrzeit in Worten', zsp: 'Zeitspannen', zum: 'Zeit umrechnen',
     len: 'Längen', gew: 'Gewichte', kom: 'Kommazahlen', cmp: 'Größen vergleichen', pvs: 'Punkt vor Strich', kla: 'Klammern', rzu: 'Was zuerst?', kset: 'Klammer setzen', sach: 'Sachaufgabe',
     verl: 'Verlängern', ablt: 'Ableiten', vokal: 'Mitsprechen', slaut: 's, ss oder ß', dass: 'das oder dass', gross: 'Großschreibung',
@@ -8362,7 +8566,7 @@ window.EULE = (function () {
   };
   var GROUPS = [
     { n: 'Musiktest: Der Nussknacker', t: ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'] },
-    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'akk', 'ftab', 'fall'] },
+    { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'akk', 'ftab', 'fall'] }, { n: 'Wortarten: Nomen & Pronomen', t: ['wnom', 'wpro', 'wart'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
     { n: 'Rechenpakete', t: ['pk1', 'pk2'] }, { n: 'Die Uhr', t: ['uhr', 'uhrw', 'zsp', 'zum'] }, { n: 'Längen und Gewichte', t: ['len', 'gew', 'kom', 'cmp'] },
@@ -8422,8 +8626,11 @@ window.EULE = (function () {
       { id: 'akkus', n: 'Neu: 4. Fall – Akkusativ', len: 12, t: ['akk'] },
       { id: 'ftab', n: 'Fälle-Tabelle', len: 10, t: ['ftab'] },
       { id: 'faelle', n: 'Fälle-Mix: alle 4 Fälle', len: 12, t: ['fall', 'fall', 'fall', 'fall', 'nom', 'geni', 'dat', 'dat', 'akk', 'akk', 'akk', 'ftab', 'ftab'] },
-      { id: 'fprobe', n: 'Fälle-Probe mit Note', ka: true, pro: true, probe: true, len: 16, t: ['akk', 'akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab'] },
-      { id: 'fprobe2', n: 'Fälle-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 18, t: ['akk', 'akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'nom', 'fall', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'ftab'] },
+      { id: 'wnomen', n: 'Neu: Wortart Nomen', len: 12, t: ['wnom'] },
+      { id: 'wprono', n: 'Neu: Pronomen', len: 12, t: ['wpro'] },
+      { id: 'wortart', n: 'Wortarten erkennen', len: 10, t: ['wart', 'wart', 'wart', 'wnom', 'wpro'] },
+      { id: 'fprobe', n: 'Deutsch-Probe mit Note', ka: true, pro: true, probe: true, len: 18, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
+      { id: 'fprobe2', n: 'Deutsch-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
       { id: 'rg6', n: 'Regel: das oder dass + Mix', len: 12, t: ['dass', 'dass', 'dass', 'rverl', 'rwabl', 'rsilb', 'rwsilb', 'rgross', 'dik', 'dik'] },
       { id: 'dprobe', n: 'Rechtschreib-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['rverl', 'rverl', 'rwverl', 'rwabl', 'rwabl', 'rwsilb', 'rwsilb', 'rwlang', 'rsilb', 'rgross', 'rgross', 'ablt', 'slaut', 'dass', 'dik', 'dik'] },
       { id: 'rskarten', n: 'Regel-Karten', cards: true, deck: 'rs', t: [] },
@@ -9764,7 +9971,7 @@ window.EULE = (function () {
   var ARBEITEN = [
     { s: 'su', n: 'Sachunterricht', what: 'Sachunterricht-Arbeit: Sexualkunde', topic: 'sxtest' },
     { s: 'm', n: 'Mathe', what: 'Mathe-Arbeit: Längen mit Komma (km, m, cm, mm)', topic: 'lkprobe' },
-    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die 4 Fälle', topic: 'fprobe' },
+    { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die 4 Fälle, Nomen & Pronomen', topic: 'fprobe' },
     { s: 'mu', n: 'Musik', what: 'Musiktest: Der Nussknacker', topic: 'nktest' }
   ];
   var HK = { days: 'eule-tage', dates: 'eule-arbeiten', home: 'eule-ansicht' };
@@ -9885,7 +10092,7 @@ window.EULE = (function () {
   function fitPct(type) { var e = loadStats()[type]; if (!e || !e.h || !e.h.length) return 0; var last = e.h.slice(-10), sc = 0; last.forEach(function (r) { sc += r === 'right' ? 1 : r === 'second' ? 0.5 : 0; }); return Math.round(sc / Math.max(last.length, 8) * 100); }
   var FIT = {
     mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck']], probes: ['nkprobe1', 'nkprobe2'] },
-    d: { n: 'Deutsch-Arbeit: Die 4 Fälle', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle']], probes: ['fprobe', 'fprobe2'] }
+    d: { n: 'Deutsch-Arbeit: Fälle, Nomen & Pronomen', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle'], ['wnom', 'Nomen', 'wnomen'], ['wpro', 'Pronomen', 'wprono'], ['wart', 'Wortarten erkennen', 'wortart']], probes: ['fprobe', 'fprobe2'] }
   };
   function fitWeakest(s) { return FIT[s].ch.slice().sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; }
   function fitTotal(s) { var ch = FIT[s].ch; return Math.round(ch.reduce(function (a, c) { return a + fitPct(c[0]); }, 0) / ch.length); }
@@ -10171,23 +10378,23 @@ window.EULE = (function () {
     var rule = topicById(todayRule()).n.replace('Regel: ', ''), fSoon = D.d !== null && D.d >= 1 && D.d <= 8;
     var ruleItem = { s: 'd', d: null, title: 'Deutsch: Regel des Tages', sub: rule + ' · mit Satz-Diktat · ca. 10 Min', min: 10, done: !!L.rsheute, btn: L.rsheute ? 'Nochmal' : 'Los', topic: 'rsheute' };
     if (fSoon) bonus.push(['Regel des Tages', 'rsheute']); else items.push(ruleItem);
-    var FTXT = { akkus: ['Neu – 4. Fall (Akkusativ)', 'Wen oder was? · dem oder den? · ca. 6 Min', 6], ftab: ['Fälle-Tabelle', 'Ein Nomen durch alle 4 Fälle · ca. 6 Min', 6], faelle: ['Fälle-Mix', 'Alle 4 Fälle selbst erkennen · ca. 6 Min', 6] };
+    var FTXT = { akkus: ['Neu – 4. Fall (Akkusativ)', 'Wen oder was? · dem oder den? · ca. 6 Min', 6], ftab: ['Fälle-Tabelle', 'Ein Nomen durch alle 4 Fälle · ca. 6 Min', 6], faelle: ['Fälle-Mix', 'Alle 4 Fälle selbst erkennen · ca. 6 Min', 6], wnomen: ['Neu – Wortart Nomen', 'Artikel, Mehrzahl, Nomen finden · ca. 6 Min', 6], wprono: ['Neu – Pronomen', 'er, sie, es · mir oder mich? · ca. 6 Min', 6], wortart: ['Wortarten erkennen', 'Nomen, Verb, Adjektiv oder Pronomen? · ca. 5 Min', 5] };
     function fItem(t, sub) { var x = FTXT[t] || [topicById(t).n, sub, 5]; return { s: 'd', d: D.d, title: 'Deutsch: ' + x[0], sub: sub || x[1], min: x[2], done: !!L[t], btn: L[t] ? 'Nochmal' : 'Los', topic: t }; }
     if (near('d', 4)) {
       var pf = nextProbe(FIT.d.probes, dn), tpf = topicById(pf.id), wkf = fitWeakest('d');
-      items.push({ s: 'd', d: D.d, title: 'Deutsch: ' + tpf.n.replace(' · ', ' – ') + (pf.again ? ' noch einmal' : ''), sub: 'Alle 4 Fälle · ohne Tipps, mit Note · ca. 12 Min', min: 12, done: pf.done, btn: pf.done ? 'Nochmal' : 'Schreiben', topic: pf.id });
+      items.push({ s: 'd', d: D.d, title: 'Deutsch: ' + tpf.n.replace(' · ', ' – ') + (pf.again ? ' noch einmal' : ''), sub: 'Fälle, Nomen & Pronomen · ohne Tipps, mit Note · ca. 14 Min', min: 14, done: pf.done, btn: pf.done ? 'Nochmal' : 'Schreiben', topic: pf.id });
       items.push(fItem(wkf[2], 'Sitzt erst zu ' + fitPct(wkf[0]) + ' % · ca. 5 Min')); items[items.length - 1].title = 'Deutsch: Wackliges festigen – ' + wkf[1];
-      bonus.push(['Fälle-Tabelle', 'ftab'], ['Fälle-Mix', 'faelle'], ['4. Fall – Akkusativ', 'akkus']);
+      bonus.push(['Wortarten erkennen', 'wortart'], ['Pronomen', 'wprono'], ['Nomen', 'wnomen'], ['Fälle-Mix', 'faelle'], ['Fälle-Tabelle', 'ftab']);
     } else if (fSoon) {
-      /* Neu ist der 4. Fall: erst Akkusativ, dann Tabelle und Mix – höchstens 2 Aufgaben am Tag */
-      var FPL = { 8: ['akkus'], 7: ['akkus', 'ftab'], 6: ['faelle', 'ftab'], 5: ['faelle', 'weak'] }, fl = (FPL[D.d] || ['faelle']).slice();
-      if (R0('akkus') - (L.akkus ? 1 : 0) < 1 && fl.indexOf('akkus') < 0) fl.unshift('akkus');
-      fl.slice(0, 2).forEach(function (t) {
+      /* Neu (11.12.): In der Arbeit kommen auch die Wortarten Nomen und Pronomen dran. Die neuen Kapitel zuerst, dazu der Fälle-Mix – höchstens 3 Aufgaben am Tag */
+      var FPL = { 8: ['akkus'], 7: ['akkus', 'ftab'], 6: ['wnomen', 'wprono', 'faelle'], 5: ['wprono', 'wortart', 'weak'] }, fl = (FPL[D.d] || ['faelle']).slice(), maxF = D.d <= 6 ? 3 : 2;
+      ['akkus', 'wprono', 'wnomen'].forEach(function (t) { if (D.d <= 6 && t === 'akkus') return; if (R0(t) - (L[t] ? 1 : 0) < 1 && fl.indexOf(t) < 0) fl.unshift(t); });
+      fl.slice(0, maxF).forEach(function (t) {
         if (t === 'weak') { var w = FIT.d.ch.filter(function (c) { return fl.indexOf(c[2]) < 0; }).sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; var it = fItem(w[2], 'Sitzt erst zu ' + fitPct(w[0]) + ' % · ca. 5 Min'); it.title = 'Deutsch: Wackliges festigen – ' + w[1]; items.push(it); }
         else items.push(fItem(t));
       });
-      bonus.push(['Fälle-Tabelle', 'ftab'], ['Fälle-Mix', 'faelle'], ['3. Fall – Dativ', 'dativ'], ['2. Fall – Genitiv', 'genit']);
-      if (R0('faelle') >= 1) bonus.push(['Fälle-Probe mit Note', 'fprobe']);
+      bonus.push(['Wortarten erkennen', 'wortart'], ['Fälle-Tabelle', 'ftab'], ['Fälle-Mix', 'faelle'], ['3. Fall – Dativ', 'dativ'], ['4. Fall – Akkusativ', 'akkus']);
+      if (R0('faelle') >= 1) bonus.push(['Deutsch-Probe mit Note', 'fprobe']);
     } else bonus.push(['Fälle-Mix', 'faelle']);
     bonus.push(['Regel-Karten', 'rskarten']);
     /* Mathe */
@@ -10221,7 +10428,7 @@ window.EULE = (function () {
         added++; mins += 6; catchLeft--;
         items.push({ s: s, d: D[s], title: (s === 'mu' ? 'Musik' : 'Deutsch') + ': Aufholen – ' + c[1], sub: '🚀 Extra-Runde · sitzt erst zu ' + fitPct(c[0]) + ' % · ca. 6 Min', min: 6, done: !!L[c[2]], btn: L[c[2]] ? 'Nochmal' : 'Los', topic: c[2], extra: true });
       });
-      if (added) catchMsg.push('<b>' + (s === 'mu' ? 'Nussknacker' : 'Die 4 Fälle') + '</b> ' + (s === 'd' ? 'sitzen' : 'sitzt') + ' erst zu <b>' + ist + ' %</b> – ' + (D[s] === 1 ? 'morgen' : 'in ' + D[s] + ' Tagen') + ' ist der Test, da sollten es schon ' + soll + ' % sein. Darum heute ' + (added === 1 ? '1 Extra-Runde' : added + ' Extra-Runden') + ' (ca. ' + mins + ' Min mehr).');
+      if (added) catchMsg.push('<b>' + (s === 'mu' ? 'Nussknacker' : 'Fälle, Nomen & Pronomen') + '</b> ' + (s === 'd' ? 'sitzen' : 'sitzt') + ' erst zu <b>' + ist + ' %</b> – ' + (D[s] === 1 ? 'morgen' : 'in ' + D[s] + ' Tagen') + ' ist der Test, da sollten es schon ' + soll + ' % sein. Darum heute ' + (added === 1 ? '1 Extra-Runde' : added + ' Extra-Runden') + ' (ca. ' + mins + ' Min mehr).');
     });
     /* Im Aufhol-Modus macht Mathe ohne nahe Arbeit Pause (wird Bonus), damit der Tag nicht zu lang wird */
     if (catchMsg.length && !(D.m !== null && D.m >= 1 && D.m <= 7)) {
@@ -10493,7 +10700,7 @@ window.EULE = (function () {
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
     m: [['Neu: Längen mit Komma', ['lkom', 'lkkarte', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
-    d: [['Deutsch-Arbeit Do 17.12.: Die 4 Fälle', ['faelle', 'fprobe', 'fprobe2', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
+    d: [['Deutsch-Arbeit Do 17.12.: Fälle, Nomen & Pronomen', ['fprobe', 'fprobe2', 'wnomen', 'wprono', 'wortart', 'faelle', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
     mu: [['Musiktest Mi 16.12.: Der Nussknacker', ['nktest', 'nkkarten', 'nkprobe1', 'nkprobe2']], ['Die Kapitel aus dem Heft', ['nkgesch', 'nkpers', 'nkball', 'nktsch', 'nkinst', 'nkstueck']], ['Noten & Pausen (letzter Test)', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
     su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxjunge', 'sxpub', 'sxpflege', 'sxzyklus', 'sxbaby', 'sxbauch']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
@@ -10512,7 +10719,7 @@ window.EULE = (function () {
     nomi: 'Wer oder was? Der Werfall – seit 19.11. in der Schule',
     genit: 'Wessen? Der Wesfall – neu in der Schule',
     faelle: 'Welcher Fall ist es? Alle 4 Fälle selbst erkennen',
-    akkus: 'Wen oder was? Der Wenfall – und die Falle „dem oder den?“', ftab: 'Ein Nomen durch alle 4 Fälle: der – des – dem – den', fprobe: 'Alle 4 Fälle, ohne Tipps, mit Note', fprobe2: 'Alles wie in der Arbeit, mit Note', dativ: 'Wem? Der Wemfall',
+    akkus: 'Wen oder was? Der Wenfall – und die Falle „dem oder den?“', ftab: 'Ein Nomen durch alle 4 Fälle: der – des – dem – den', fprobe: 'Fälle, Nomen und Pronomen – ohne Tipps, mit Note', wnomen: 'Artikel, Einzahl & Mehrzahl, Geschlecht, -ung/-heit/-keit, Nomen im Satz finden', wprono: 'er, sie, es, wir, ihr – Nomen ersetzen, mir oder mich?, Pronomen finden', wortart: 'Nomen, Verb, Adjektiv oder Pronomen? Namenwort, Fürwort & Co.', fprobe2: 'Alles wie in der Arbeit, mit Note', dativ: 'Wem? Der Wemfall',
     nktest: 'Alle Kapitel gemischt – wie im Test', nkkarten: 'Alles aus dem Heft zum Umdrehen', nkprobe1: 'Ohne Tipps, mit Note', nkprobe2: 'Alles wie im Test, mit Note',
     nkgesch: 'Fragen zum Text und was zuerst passiert', nkpers: 'Klara, Nussknacker, Mäusekönig, Prinz, Zuckerfee', nkball: 'Suite, Ballett, „ballo“ = Tanz', nktsch: 'Lebenslauf und Lückentext wie im Heft', nkinst: 'Trompete im Marsch, Celesta, Harfe', nkstueck: 'Ouvertüre, Tänze, Blumenwalzer, Dreivierteltakt',
     rsheute: 'Jeden Tag eine Regel, mit Wort- und Satz-Diktat', rg1: 'd oder t, g oder k, b oder p am Wortende', rg2: 'Silben schwingen, mm, ll, ck, tz', rg3: 'Bäume – Baum, Hände – Hand', rg4: 'Satzanfang und Nomen groß', rg5: 'Wiese, Straße, Wasser, Zahn', rg6: 'das oder dass und alles gemischt',
