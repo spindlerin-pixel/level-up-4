@@ -1359,6 +1359,11 @@ body.on-home #bildView { display: none !important; }
 .story-pic { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: start; }
 .story-pic .bild-svg { border-width: 1.5px; border-radius: 10px; }
 .story-pic p { margin: 0; font: 600 1.08rem/1.5 'Andika', sans-serif; }
+.nk-play { display: inline-flex; align-items: center; gap: 10px; margin: 10px 0 6px; padding: 12px 18px; border-radius: 999px; border: 0; background: #6D4BD8; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 4px 0 #4B2FA8; }
+.nk-play .nk-ic { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; color: #6D4BD8; align-items: center; justify-content: center; font-size: .8rem; }
+.nk-play.on { background: #3E2A8C; }
+.nk-play.load .nk-lb::after { content: ' …'; }
+.nk-sm { display: block; color: var(--ink-soft); }
 .story-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .bildv .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .bildv .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
@@ -5882,8 +5887,8 @@ window.EULE = (function () {
       var start = it.a.split(' ').slice(0, 3).join(' ');
       return SU({ type: type, inp: 'free', open: true, key: key + 'o', items: sxIds(it), need: it.need || it.kp.length,
         kp: it.kp.map(function (k) { return [k[0], k[1].source]; }), full: it.a, ans: it.a,
-        q: '<b>Antworte in einem ganzen Satz.</b><br>' + it.q + (it.need && it.need < it.kp.length ? ' <small>(Nenne mindestens ' + it.need + '.)</small>' : ''),
-        ph: 'Schreib deine Antwort als ganzen Satz …',
+        q: '<b>Antworte in Stichpunkten oder in einem Satz.</b><br>' + it.q + (it.need && it.need < it.kp.length ? ' <small>(Nenne mindestens ' + it.need + '.)</small>' : ''),
+        ph: 'Deine Antwort – Stichpunkte reichen …',
         hint: 'So kannst du anfangen: „' + start + ' …“', ex: it.a });
     }
     if (it.f === 'g') {
@@ -6183,6 +6188,86 @@ window.EULE = (function () {
     ]
   };
   function MU(o) { o.sach = false; o.mus = true; return o; }
+  /* ---------- Hörproben (Wunsch 12.12.2026): Ein Stück wird vorgespielt – welches ist es? ----------
+     Aufnahmen: Nussknacker-Suite, Philadelphia Orchestra, Leitung Eugene Ormandy, 1945 (Victor Red Seal),
+     frei zugänglich im Internet Archive (archive.org/details/NutcrackerSuite). Abgespielt wird direkt von dort. */
+  var NK_AUDIO_BASE = 'https://archive.org/download/NutcrackerSuite/';
+  var NK_HOER = [
+    { f: '01_ Overture Miniature.mp3', n: 'die Ouvertüre', r: 'h_ouv', kp: /ou?vert|overt|ouvat|eroeffn|miniatur/,
+      m: 'Die Ouvertüre eröffnet die Musik: leise, hüpfende, kurze Töne der Geigen und Flöten – fast ohne tiefe Instrumente, wie eine Spieldose.',
+      h: 'Mit diesem Stück beginnt alles. Es klingt leicht und hüpfend, ganz ohne tiefe, schwere Töne.' },
+    { f: '02_ March.mp3', n: 'der Marsch', r: 'h_marsch', kp: /marsch|marche/,
+      m: 'Der Marsch klingt feierlich, wie im Gleichschritt. Die Trompeten schmettern ein helles Signal.',
+      h: 'Kannst du dazu im Gleichschritt laufen? Welches helle Blechblasinstrument schmettert da?' },
+    { f: '03_ Dance Of The Sugar-Plum Fairy.mp3', n: 'der Tanz der Zuckerfee', r: 'h_fee', kp: /fee/,
+      m: 'Im Tanz der Zuckerfee klingt die Celesta wie kleine Glöckchen oder Wassertropfen – geheimnisvoll und leise.',
+      h: 'Hörst du den Glöckchen-Klang? Welches Instrument ist das, und wer tanzt dazu?' },
+    { f: '04_ Trepak.mp3', n: 'der Russische Tanz (Trepak)', r: 'h_rus', kp: /rus+|trepak/,
+      m: 'Der Russische Tanz (Trepak) ist sehr schnell, wild und kräftig – und am Ende wird er noch schneller.',
+      h: 'Das ist ein ganz schneller, wilder Tanz. Aus welchem Land kommen die Pfefferminzbonbons?' },
+    { f: '05_ Arabian Dance.mp3', n: 'der Arabische Tanz', r: 'h_arab', kp: /arab/,
+      m: 'Der Arabische Tanz ist langsam, geheimnisvoll und ein bisschen traurig. Unten wiederholt sich immer wieder derselbe tiefe Ton.',
+      h: 'Langsam, geheimnisvoll, wie ein Schlangentanz. Hier tanzt der Kaffee – aus welchem Land?' },
+    { f: '06_ Chinese Dance.mp3', n: 'der Chinesische Tanz', r: 'h_chin', kp: /chin/,
+      m: 'Der Chinesische Tanz ist ganz kurz: Hoch oben trillert und hüpft die Flöte, unten tupfen die tiefen Fagotte gleichmäßig.',
+      h: 'Ganz kurz und lustig, eine hohe Flöte hüpft und trillert. Hier tanzt der Tee – aus welchem Land?' },
+    { f: '07_ Dance Of The Flutes.mp3', n: 'der Tanz der Rohrflöten', r: 'h_floet', kp: /rohr|floe?t|flot/,
+      m: 'Im Tanz der Rohrflöten spielen drei Flöten zusammen eine fröhliche, freundliche Melodie.',
+      h: 'Mehrere Flöten spielen zusammen eine fröhliche Melodie. Wie heißt der Tanz?' },
+    { f: '08_ Waltz Of The Flowers.mp3', n: 'der Blumenwalzer', r: 'h_walzer', kp: /blumen|walzer|walz/,
+      m: 'Der Blumenwalzer beginnt mit der Harfe. Dann schwingt die Musik im Dreivierteltakt: eins-zwei-drei, eins-zwei-drei. Er ist das Finale.',
+      h: 'Zähl mit: eins-zwei-drei, eins-zwei-drei. Welcher Tanz ist im Dreivierteltakt – und welches Stück ist das Finale?' }
+  ];
+  NK_HOER.forEach(function (x) { NK_FAKT[x.r] = x.m; });
+  function nkPlayBtn(i, off, label) { return '<button type="button" class="nk-play" data-nkplay="' + i + '" data-off="' + (off || 0) + '"><span class="nk-ic" aria-hidden="true">▶</span><span class="nk-lb">' + (label || 'Hörprobe abspielen') + '</span></button>'; }
+  function genNkh() {
+    var i = pickByRegel(NK_HOER, function (x) { return [x.r]; }), H = NK_HOER[i], off = Math.random() < 0.5 ? 0 : [0.3, 0.45][rnd(0, 1)];
+    var nm = H.n.replace(/^(der|die|das) /, ''), Nm = H.n.charAt(0).toUpperCase() + H.n.slice(1);
+    return MU(SU({ type: 'nkh', inp: 'free', open: true, audio: true, key: 'nkh-' + i + '-' + off, items: [H.r], need: 1, kp: [[nm, H.kp.source]],
+      full: Nm, ans: Nm, off: off,
+      q: '<b>🎧 Hörprobe: Welches Stück aus dem Nussknacker ist das?</b><br>' + nkPlayBtn(i, off) + '<small class="nk-sm">Hör gut zu und schreib den Namen des Stücks. Du darfst so oft hören, wie du willst.</small>',
+      ph: 'Name des Stücks …', hint: H.h, ex: H.m }));
+  }
+  /* Abspielen: ein Ausschnitt von ca. 30 Sekunden, mit sanftem Ausblenden. Ein zweiter Tipp stoppt. */
+  var nkAud = null, nkBtn = null, nkTimer = null, nkFade = null;
+  function nkStop() {
+    clearTimeout(nkTimer); clearInterval(nkFade);
+    if (nkAud) { try { nkAud.pause(); } catch (e) {} }
+    if (nkBtn) { nkBtn.classList.remove('on', 'load'); var ic = nkBtn.querySelector('.nk-ic'); if (ic) ic.textContent = '▶'; }
+    nkBtn = null;
+  }
+  function nkPlay(btn) {
+    if (nkBtn === btn) { nkStop(); return; }
+    nkStop();
+    var i = +btn.getAttribute('data-nkplay'), off = +btn.getAttribute('data-off') || 0, full = btn.hasAttribute('data-full'), H = NK_HOER[i]; if (!H) return;
+    if (!nkAud) { nkAud = new Audio(); nkAud.preload = 'auto'; }
+    var url = NK_AUDIO_BASE + encodeURIComponent(H.f);
+    nkBtn = btn; btn.classList.add('on', 'load'); btn.querySelector('.nk-ic').textContent = '■';
+    var me = btn, started = false;
+    function go() {
+      if (nkBtn !== me || started) return; started = true;
+      try { if (off && nkAud.duration && isFinite(nkAud.duration)) nkAud.currentTime = off * nkAud.duration; } catch (e) {}
+      me.classList.remove('load');
+      if (!full) nkTimer = setTimeout(function () {
+        if (nkBtn !== me) return;
+        nkFade = setInterval(function () { if (!nkAud || nkBtn !== me) { clearInterval(nkFade); return; } var v = nkAud.volume - 0.08; if (v <= 0.05) { nkStop(); nkAud.volume = 1; } else nkAud.volume = v; }, 120);
+      }, 28000);
+    }
+    nkAud.volume = 1;
+    nkAud.onended = function () { if (nkBtn === me) nkStop(); };
+    nkAud.onerror = function () { if (nkBtn !== me) return; nkStop(); try { me.querySelector('.nk-lb').textContent = 'Keine Verbindung – nochmal tippen'; } catch (e) {} };
+    nkAud.onloadedmetadata = function () { go(); };
+    nkAud.onplaying = function () { if (nkBtn === me) me.classList.remove('load'); };
+    if (nkAud.getAttribute('data-src') !== url) { nkAud.src = url; nkAud.setAttribute('data-src', url); }
+    else if (nkAud.readyState >= 1) setTimeout(go, 0);
+    var pr = nkAud.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-nkplay]');
+    if (b) { e.preventDefault(); e.stopPropagation(); nkPlay(b); return; }
+    if (nkBtn && e.target.closest && e.target.closest('#nextBtn, [data-topic], .back, [data-act="back"]')) nkStop();
+  }, true);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') nkStop(); });
   function nkTask(type, it, i) {
     if (it.f === 'nseq') {
       var j = rnd(0, NK_SEQ.length - 2), fw = Math.random() < 0.7, tg = fw ? j + 1 : j, from = fw ? j : j + 1;
@@ -6220,6 +6305,7 @@ window.EULE = (function () {
   }; }
   Object.keys(NK_FAKT).forEach(function (k) { SX_FAKT[k] = NK_FAKT[k]; });
   ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'].forEach(function (k) { GEN[k] = nkGen(k); });
+  GEN.nkh = genNkh;
 
   window.EULE_REGELN = { list: Object.assign({}, REGELN, SX_FAKT), stats: regelStats, level: regelLevel, record: recordRegeln };
 
@@ -6921,6 +7007,10 @@ window.EULE = (function () {
     { v: '<div class="xstack c">' + xrow([chip('sieht aus wie: Klavier', 'b'), chip('klingt wie: Glockenspiel', 'y', 1)]) + chip('innen: Stahlplatten + Filz-Hämmerchen', 'g', 2) + chip('„die Himmlische“ (französisch)', 'r', 3) + '</div>', x: 'Die <b>Celesta</b> sieht aus wie ein Klavier, klingt aber wie ein <b>Glockenspiel</b>. Innen sind <b>Platten aus Stahl</b>, die von <b>filzbezogenen Hämmerchen</b> angeschlagen werden. Der Name ist französisch und heißt <b>„die Himmlische“</b>.' },
     { v: '<div class="xstack c">' + xrow([chip('1,80 m', 'b'), chip('40 kg', 'b', 1), chip('47 Saiten', 'y', 2)]) + xrow([chip('gezupft', 'g', 3), chip('7 Fußpedale', 'g', 3)]) + chip('Ägypter: vor über 5000 Jahren', 'r', 4) + '</div>', x: 'Die <b>Harfe</b>: etwa <b>1,80 m</b> hoch, etwa <b>40 kg</b> schwer, <b>47 Saiten</b>, die <b>gezupft</b> werden, dazu <b>7 Fußpedale</b>. Eines der ältesten Instrumente – schon die <b>alten Ägypter</b> spielten vor über 5000 Jahren Harfe. Im Orchester hört man sie selten, meist ist sie <b>Soloinstrument</b>.' }
   ]; } };
+  EXPL.nkh = { t: 'Die 8 Stücke zum Anhören', m: 'Tippe ▶ und hör dir jedes Stück an. Achte auf das Erkennungszeichen! (Aufnahme: Philadelphia Orchestra, Leitung Eugene Ormandy, 1945 – Internet Archive)', f: function () { return NK_HOER.map(function (H, i) {
+    var Nm = H.n.charAt(0).toUpperCase() + H.n.slice(1);
+    return { v: '<div class="xstack c">' + chip(Nm, ['b', 'y', 'r', 'y', 'y', 'y', 'g', 'g'][i]) + nkPlayBtn(i, 0, 'Anhören') + '</div>', x: '<b>' + (i + 1) + '. ' + Nm + '</b> – ' + H.m };
+  }); } };
   EXPL.nks = { t: 'Die wichtigen Stücke', m: 'Ouvertüre · Marsch · Zuckerfee · Russisch · Arabisch · Chinesisch · Rohrflöten · Blumenwalzer (Finale)', f: function () { return [
     { v: '<div class="xstack c">' + xrow([chip('Ouvertüre', 'b'), chip('Marsch', 'b', 1)]) + xrow([chip('Tanz der Zuckerfee', 'r', 2), chip('Russischer Tanz', 'y', 2)]) + xrow([chip('Arabischer Tanz', 'y', 3), chip('Chinesischer Tanz', 'y', 3)]) + xrow([chip('Tanz der Rohrflöten', 'y', 4), chip('Blumenwalzer', 'g', 5)]) + '</div>',
       x: 'Die <b>Ouvertüre</b> eröffnet die Musik. Das <b>Finale</b> (der Abschluss) ist der <b>Blumenwalzer</b>.' },
@@ -8421,24 +8511,22 @@ window.EULE = (function () {
   function oNorm(x) { return ' ' + String(x).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:„“"'()\/\-–]/g, ' ').replace(/\s+/g, ' ') + ' '; }
   function openCheck(t, ta) {
     var txt = ta.value, tr = txt.trim(); state.input = txt;
-    var words = tr.split(/\s+/).filter(Boolean).length;
-    if (words < 4) { state.feedback = { tone: 'tip', title: 'Bitte als ganzen Satz.', text: 'Schreib nicht nur ein Stichwort, sondern einen ganzen Satz – so wie im Test. ' + t.hint }; renderFeedback(); ta.focus(); return; }
+    if (tr.length < 2) { state.feedback = { tone: 'tip', title: 'Schreib zuerst deine Antwort.', text: t.audio ? 'Tippe auf „Hörprobe abspielen“, hör gut zu und schreib den Namen des Stücks.' : 'Stichpunkte reichen.' }; renderFeedback(); ta.focus(); return; }
     var n = oNorm(tr), hit = t.kp.map(function (k) { try { return new RegExp(k[1]).test(n); } catch (e) { return false; } }), got = hit.filter(Boolean).length;
     var list = '<ul class="story-check">' + t.kp.map(function (k, i) { return '<li class="' + (hit[i] ? 'ok' : '') + '">' + (hit[i] ? '✅ ' : '⬜ ') + k[0] + '</li>'; }).join('') + '</ul>';
-    var form = [];
-    if (!/^[A-ZÄÖÜ]/.test(tr)) form.push('Ein Satz beginnt mit einem großen Buchstaben.');
-    if (!/[.!?]$/.test(tr)) form.push('Am Ende vom Satz steht ein Punkt.');
-    var formTxt = form.length ? '<br><small>✏️ ' + form.join(' ') + '</small>' : '';
+    var formTxt = '';
+    if (got >= t.need && t.audio) { resolve(state.attempts === 0 ? 'right' : 'second', { tone: 'good', title: pick(PRAISE), text: 'Richtig, das ist <b>' + esc(t.full) + '</b>. ' + t.ex }); return; }
     if (got >= t.need) {
-      resolve(state.attempts === 0 ? 'right' : 'second', { tone: 'good', title: pick(PRAISE), text: (got < t.kp.length ? 'Das Wichtigste steht drin! ' : 'Alles Wichtige steht drin! ') + 'So könnte die Antwort im Test aussehen:<br><b>' + esc(t.full) + '</b>' + formTxt, steps: [list] });
+      resolve(state.attempts === 0 ? 'right' : 'second', { tone: 'good', title: pick(PRAISE), text: (got < t.kp.length ? 'Das Wichtigste steht drin! ' : 'Alles Wichtige steht drin! ') + 'Als ganzer Satz könnte es so heißen:<br><b>' + esc(t.full) + '</b>', steps: [list] });
       return;
     }
     state.attempts++;
     if (state.attempts === 1 && !isProbe()) {
       state.hintUsed = true;
-      state.feedback = { tone: 'tip', title: got ? 'Ein Teil stimmt schon!' : 'Da fehlt noch etwas Wichtiges.', text: (got ? 'Diese Punkte hast du schon (✅). Ergänze deinen Satz und tippe nochmal auf „Fini prüft“.' : 'Denk an dein Heft. ' + t.hint) + formTxt, steps: got ? [list] : [] };
+      state.feedback = { tone: 'tip', title: t.audio ? 'Noch nicht.' : got ? 'Ein Teil stimmt schon!' : 'Da fehlt noch etwas Wichtiges.', text: t.audio ? 'Hör nochmal genau hin. Tipp: ' + t.hint : got ? 'Diese Punkte hast du schon (✅). Ergänze deine Antwort und tippe nochmal auf „Fini prüft“.' : 'Denk an dein Heft. ' + t.hint, steps: got && !t.audio ? [list] : [] };
       saveRound(); renderTask(); var ta2 = document.getElementById('freeTxt'); if (ta2) ta2.focus(); return;
     }
+    if (t.audio) { resolve('wrong', { tone: 'bad', title: 'Das war knifflig!', text: 'Das ist <b>' + esc(t.full) + '</b>. ' + t.ex + ' Hör es dir oben gleich noch einmal an – so prägst du es dir ein.' }); return; }
     resolve('wrong', { tone: 'bad', title: 'Das war knifflig!', text: 'So heißt die Antwort. Lies sie einmal laut und schreib sie dir ab:<br><b>' + esc(t.full) + '</b>', steps: [list] });
   }
   function gFreiCheck() {
@@ -8505,7 +8593,7 @@ window.EULE = (function () {
   }
   function freeHtml(t) {
     var dis = state.resolved ? ' disabled' : '';
-    return '<label class="sr-only" for="freeTxt">Dein Text</label><textarea id="freeTxt" class="freetxt" rows="' + (t.open ? 3 : 5) + '" placeholder="' + esc(t.ph) + '" autocapitalize="sentences" spellcheck="false" autocorrect="off"' + dis + '>' + esc(state.input || '') + '</textarea>' +
+    return '<label class="sr-only" for="freeTxt">Dein Text</label><textarea id="freeTxt" class="freetxt" rows="' + (t.audio ? 1 : t.open ? 3 : 5) + '" placeholder="' + esc(t.ph) + '" autocapitalize="sentences" spellcheck="false" autocorrect="off"' + dis + '>' + esc(state.input || '') + '</textarea>' +
       (state.resolved ? '' : '<div class="actions orow"><button type="button" class="btn primary" data-act="fcheck">Fini prüft</button>' + (state.hintUsed ? '' : '<button type="button" class="btn tip small" data-act="ftip">Tipp</button>') + '</div>') +
       (t.open ? '' : '<p class="dik-note">Anführungszeichen auf dem iPad: Taste " lange gedrückt halten, dann „ oder “ wählen. Die geraden " gehen auch.</p>');
   }
@@ -8623,7 +8711,7 @@ window.EULE = (function () {
 
   /* ---------- Themen ---------- */
   var TYPE_LABEL = {
-    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
+    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkh: 'Nussknacker: Hörproben', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
     pk1: 'Rechenpaket', pk2: 'Rechenpaket knifflig', uhr: 'Uhr ablesen', uhrw: 'Uhrzeit in Worten', zsp: 'Zeitspannen', zum: 'Zeit umrechnen',
     len: 'Längen', gew: 'Gewichte', kom: 'Kommazahlen', cmp: 'Größen vergleichen', pvs: 'Punkt vor Strich', kla: 'Klammern', rzu: 'Was zuerst?', kset: 'Klammer setzen', sach: 'Sachaufgabe',
     verl: 'Verlängern', ablt: 'Ableiten', vokal: 'Mitsprechen', slaut: 's, ss oder ß', dass: 'das oder dass', gross: 'Großschreibung',
@@ -8639,7 +8727,7 @@ window.EULE = (function () {
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
-    { n: 'Musiktest: Der Nussknacker', t: ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'] },
+    { n: 'Musiktest: Der Nussknacker', t: ['nkh', 'nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'] },
     { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'akk', 'ftab', 'fall'] }, { n: 'Wortarten: Nomen & Pronomen', t: ['wnom', 'wpro', 'wart'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
     { n: 'Klassenarbeit: Zahlen bis 100 000', t: ['kst', 'kbu', 'kze', 'kwo', 'kvg', 'kor', 'kre', 'kna', 'kra', 'kkr', 'kei', 'kzs'] },
@@ -8723,10 +8811,11 @@ window.EULE = (function () {
       { id: 'dcheck', n: 'Profi-Check', pro: true, t: ['det', 'det', 'dass', 'gross', 'nomad', 'nomen', 'abc', 'grundf', 'dik', 'ablt', 'verl', 'adjs', 'adjf', 'rverl', 'rwsilb'], lesen: 4 }
     ],
     mu: [
-      { id: 'nktest', n: 'Training: Der Nussknacker', ka: true, len: 15, t: ['nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
+      { id: 'nktest', n: 'Training: Der Nussknacker', ka: true, len: 17, t: ['nkh', 'nkh', 'nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
       { id: 'nkkarten', n: 'Nussknacker-Karten', cards: true, deck: 'nk', t: [] },
-      { id: 'nkprobe1', n: 'Nussknacker-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 16, t: ['nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
-      { id: 'nkprobe2', n: 'Nussknacker-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['nkg', 'nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks', 'nks'] },
+      { id: 'nkprobe1', n: 'Nussknacker-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 18, t: ['nkh', 'nkh', 'nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks'] },
+      { id: 'nkprobe2', n: 'Nussknacker-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 22, t: ['nkh', 'nkh', 'nkg', 'nkg', 'nkg', 'nkg', 'nkp', 'nkp', 'nkb', 'nkb', 'nkt', 'nkt', 'nkt', 'nkt', 'nki', 'nki', 'nki', 'nki', 'nks', 'nks', 'nks', 'nks'] },
+      { id: 'nkhoer', n: '🎧 Hörproben: Welches Stück ist das?', len: 8, t: ['nkh'] },
       { id: 'nkgesch', n: 'Die Geschichte von Klara', len: 12, t: ['nkg'] },
       { id: 'nkpers', n: 'Die Hauptpersonen', len: 8, t: ['nkp'] },
       { id: 'nkball', n: 'Ballett & Suite', len: 8, t: ['nkb'] },
@@ -10165,7 +10254,7 @@ window.EULE = (function () {
      Je Kapitel zählen die letzten 10 Antworten (richtig = 1, beim 2. Versuch = ½). Wer noch keine 8 Antworten hat, bekommt den Rest als „noch nicht geübt“ – so steigen die Prozente erst mit genug Übung. */
   function fitPct(type) { var e = loadStats()[type]; if (!e || !e.h || !e.h.length) return 0; var last = e.h.slice(-10), sc = 0; last.forEach(function (r) { sc += r === 'right' ? 1 : r === 'second' ? 0.5 : 0; }); return Math.round(sc / Math.max(last.length, 8) * 100); }
   var FIT = {
-    mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck']], probes: ['nkprobe1', 'nkprobe2'] },
+    mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck'], ['nkh', '🎧 Hörproben', 'nkhoer']], probes: ['nkprobe1', 'nkprobe2'] },
     d: { n: 'Deutsch-Arbeit: Fälle, Nomen & Pronomen', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle'], ['wnom', 'Nomen', 'wnomen'], ['wpro', 'Pronomen', 'wprono'], ['wart', 'Wortarten erkennen', 'wortart']], probes: ['fprobe', 'fprobe2'] }
   };
   function fitWeakest(s) { return FIT[s].ch.slice().sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; }
