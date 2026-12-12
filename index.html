@@ -5877,6 +5877,15 @@ window.EULE = (function () {
   function sxIds(it) { return it.r ? (typeof it.r === 'string' ? [it.r] : it.r) : []; }
   function sxTask(type, it, i) {
     var key = type + '-' + i;
+    /* Offene Frage (Wunsch 12.12.2026): in einem ganzen Satz antworten – Fini prüft, ob die wichtigen Stichwörter drin sind */
+    if (it.f === 'o') {
+      var start = it.a.split(' ').slice(0, 3).join(' ');
+      return SU({ type: type, inp: 'free', open: true, key: key + 'o', items: sxIds(it), need: it.need || it.kp.length,
+        kp: it.kp.map(function (k) { return [k[0], k[1].source]; }), full: it.a, ans: it.a,
+        q: '<b>Antworte in einem ganzen Satz.</b><br>' + it.q + (it.need && it.need < it.kp.length ? ' <small>(Nenne mindestens ' + it.need + '.)</small>' : ''),
+        ph: 'Schreib deine Antwort als ganzen Satz …',
+        hint: 'So kannst du anfangen: „' + start + ' …“', ex: it.a });
+    }
     if (it.f === 'g') {
       var full = it.s.replace('___', it.a[0]);
       return SU({ type: type, inp: 'text', word: true, unit: '', key: key, items: sxIds(it), ans: it.a[0], accept: it.a,
@@ -6052,7 +6061,15 @@ window.EULE = (function () {
       { f: 't', r: 'n_traum', s: 'Am Ende fragt man sich, ob alles nur ein Traum war.', ok: true },
       { f: 't', r: 'n_abend', s: 'Klara und Franz luden die Gäste selbst ein.', ok: false },
       { f: 't', r: 'n_pantoffel', s: 'Mit Klaras Hilfe besiegte der Nussknacker den Mäusekönig.', ok: true },
-      { f: 'nseq' }, { f: 'nseq' }, { f: 'nseq' }
+      { f: 'nseq' }, { f: 'nseq' }, { f: 'nseq' },
+      { f: 'o', r: 'n_onkel', q: 'Wer kam am Weihnachtsabend zur Feier, und was hatte er für Klara dabei?', a: 'Klaras Patenonkel Drosselmeyer kam. Er hatte einen bunt bemalten Nussknacker für sie dabei.', kp: [['Patenonkel Drosselmeyer', /drossel|onkel/], ['Nussknacker', /nus+ ?kn?ack/]] },
+      { f: 'o', r: 'n_nacht', q: 'Was passierte in der Nacht mit dem Nussknacker?', a: 'In der Nacht wurde der Nussknacker lebendig und kämpfte gegen den Mäusekönig und seine Mäuse.', kp: [['wurde lebendig', /lebendig|lebte|lebend|wach/], ['kämpfte gegen den Mäusekönig', /mae?use|mause|kae?mpf|kampf/]] },
+      { f: 'o', r: 'n_pantoffel', q: 'Wie half Klara dem Nussknacker im Kampf gegen den Mäusekönig?', a: 'Klara warf dem Mäusekönig ihren Pantoffel an den Kopf.', kp: [['Pantoffel (Hausschuh)', /pantof|hausschu|schuh|latsch/], ['geworfen', /warf|wirft|gewor|werf/]] },
+      { f: 'o', r: 'n_reich', q: 'Wohin lud der Nussknacker Klara zum Dank ein, und was passierte dort mit ihm?', a: 'Er lud Klara ins Reich der Süßigkeiten ein. Dort verwandelte er sich in einen schönen Prinzen.', kp: [['Reich der Süßigkeiten', /sue?s+ig|sue?s+ich|zucker/], ['verwandelte sich in einen Prinzen', /prinz/]] },
+      { f: 'o', r: 'n_fee', q: 'Wen holte der Prinz herbei, und warum?', a: 'Der Prinz holte die Zuckerfee herbei. Gemeinsam wollten sie Klara zu Ehren ein Fest geben.', kp: [['die Zuckerfee', /fee/], ['ein Fest für Klara', /fest|feier|ehre|party|tanz/]] },
+      { f: 'o', r: 'n_tanz', q: 'Welche Süßigkeiten tanzten im Reich der Süßigkeiten?', need: 3, a: 'Es tanzten die spanische Schokolade, der arabische Kaffee, der chinesische Tee und die russischen Pfefferminzbonbons.', kp: [['spanische Schokolade', /schok/], ['arabischer Kaffee', /kaf/], ['chinesischer Tee', / tee /], ['russische Pfefferminzbonbons', /pfef|minz|bonbon/]] },
+      { f: 'o', r: 'n_traum', q: 'Wie endet die Geschichte?', a: 'Am Morgen erwacht Klara in ihrem Bett. Vielleicht war alles nur ein Traum.', kp: [['Klara wacht in ihrem Bett auf', /bett|wach|erwach/], ['vielleicht nur ein Traum', /traum|getrae?umt/]] },
+      { f: 'o', r: 'n_hoffmann', q: 'Wer hat die Geschichte vom Nussknacker geschrieben, und wer hat die Musik dazu komponiert?', a: 'E. T. A. Hoffmann hat die Geschichte geschrieben. Peter I. Tschaikowsky hat die Musik komponiert.', kp: [['E. T. A. Hoffmann', /hof+man/], ['Tschaikowsky', /ts?ch?a[iy]?k/]] }
     ],
     nkp: [
       { f: 'nwer' }, { f: 'nwer' }, { f: 'nwer' }, { f: 'nwer' },
@@ -6062,7 +6079,12 @@ window.EULE = (function () {
       { f: 'k', r: ['n_pers'], q: 'Wer gehört zu den Hauptpersonen?', o: [['Klara', 1], ['der Nussknacker', 1], ['der Mäusekönig', 1], ['die Zuckerfee', 1], ['Schneewittchen', 0], ['der Weihnachtsmann', 0]] },
       { f: 'g', r: 'n_klara', s: 'Das Mädchen in der Geschichte heißt ___.', a: ['Klara', 'Clara'] },
       { f: 't', r: 'n_zfee', s: 'Die Zuckerfee kämpft gegen den Nussknacker.', ok: false },
-      { f: 't', r: 'n_prinz', s: 'Der Prinz und der Nussknacker sind eigentlich dieselbe Figur.', ok: true }
+      { f: 't', r: 'n_prinz', s: 'Der Prinz und der Nussknacker sind eigentlich dieselbe Figur.', ok: true },
+      { f: 'o', r: 'n_pers', q: 'Nenne die Hauptpersonen der Geschichte.', need: 4, a: 'Die Hauptpersonen sind Klara, der Nussknacker, der Mäusekönig, der Prinz und die Zuckerfee.', kp: [['Klara', /[kc]lara/], ['der Nussknacker', /nus+ ?kn?ack/], ['der Mäusekönig', /mae?use|mause/], ['der Prinz', /prinz/], ['die Zuckerfee', /fee/]] },
+      { f: 'o', r: 'n_klara', q: 'Wer ist Klara?', a: 'Klara ist das Mädchen in der Geschichte. Sie bekommt den Nussknacker geschenkt.', kp: [['ein Mädchen', /mae?dchen|madchen|tochter|kind/], ['bekommt den Nussknacker', /nus+ ?kn?ack|geschenk/]] },
+      { f: 'o', r: 'n_maus', q: 'Beschreibe den Mäusekönig.', need: 2, a: 'Der Mäusekönig ist der Anführer der Mäuse. Er trägt eine Krone und kämpft mit einem Säbel.', kp: [['Anführer der Mäuse', /anfue?hr|chef|boss|koenig der|mae?use/], ['trägt eine Krone', /krone/], ['kämpft mit einem Säbel', /sae?bel|schwert|degen/]] },
+      { f: 'o', r: 'n_prinz', q: 'Was hat der Prinz mit dem Nussknacker zu tun?', a: 'Der Nussknacker verwandelt sich in den Prinzen. Prinz und Nussknacker sind also dieselbe Figur.', kp: [['der Nussknacker verwandelt sich in ihn', /verwandel|dieselb|derselb|die selbe|der selbe|gleiche|wird zum|wird zu/]] },
+      { f: 'o', r: 'n_zfee', q: 'Beschreibe die Zuckerfee. Wo lebt sie?', need: 2, a: 'Die Zuckerfee hat Flügel und ein Tutu. Sie lebt im Reich der Süßigkeiten.', kp: [['hat Flügel', /flue?gel/], ['trägt ein Tutu (Ballettkleid)', /tutu|kleid|rock/], ['lebt im Reich der Süßigkeiten', /sue?s+ig|sue?s+ich|zucker ?reich|reich/]] }
     ],
     nkb: [
       { f: 'm', r: 'n_ballett', q: 'Was ist „Der Nussknacker“?', a: 'eine Ballettmusik', w: ['ein Weihnachtslied', 'ein Theaterstück ohne Musik', 'ein Gedicht'] },
@@ -6075,7 +6097,11 @@ window.EULE = (function () {
       { f: 'g', r: 'n_ballett', s: 'Das Wort „Ballett“ kommt vom italienischen Wort „___“.', a: ['ballo', 'Ballo'] },
       { f: 'g', r: 'n_tanzm', s: 'Beim Ballett wird der Tanz durch ___ begleitet.', a: ['Musik'] },
       { f: 't', r: 'n_ballett', s: '„Ballo“ bedeutet „Tanz“.', ok: true },
-      { f: 't', r: 'n_suite', s: 'Eine Suite ist ein einzelnes, kurzes Lied.', ok: false }
+      { f: 't', r: 'n_suite', s: 'Eine Suite ist ein einzelnes, kurzes Lied.', ok: false },
+      { f: 'o', r: 'n_ballett', q: 'Was für ein Musikstück ist „Der Nussknacker“?', a: '„Der Nussknacker“ ist eine Ballettmusik.', kp: [['Ballettmusik', /bal+et/]] },
+      { f: 'o', r: 'n_suite', q: 'Was versteht man unter einer Suite?', a: 'Unter einer Suite versteht man eine Abfolge von Orchesterstücken.', kp: [['mehrere Stücke hintereinander (Abfolge)', /abfolge|folge|hintereinander|nacheinander|mehrere|reihe|viele/], ['Orchesterstücke', /orchester|stue?ck|musik/]] },
+      { f: 'o', r: 'n_ballett', q: 'Woher kommt das Wort „Ballett“, und was bedeutet es?', a: 'Das Wort „Ballett“ kommt vom italienischen Wort „ballo“. Es bedeutet „Tanz“.', kp: [['italienisch „ballo“', /ital|ballo/], ['bedeutet „Tanz“', /tanz/]] },
+      { f: 'o', r: 'n_tanzm', q: 'Was machen die Tänzerinnen und Tänzer beim Ballett?', a: 'Sie drücken die Musik und die Handlung mit ihren Bewegungen aus.', kp: [['mit Bewegungen (tanzen)', /beweg|tanz/], ['Musik und Handlung ausdrücken', /musik|handlung|geschichte|ausdr/]] }
     ],
     nkt: [
       { f: 'g', r: 'n_geb', s: 'Pjotr Iljitsch Tschaikowsky ist ein berühmter Komponist aus ___.', a: ['Russland', 'einer kleinen Stadt in Russland'] },
@@ -6094,7 +6120,13 @@ window.EULE = (function () {
       { f: 'm', r: 'n_beamt', q: 'Warum hörte er mit der Arbeit im Büro auf?', a: 'Die Arbeit langweilte ihn. Er wollte lieber Musik machen.', w: ['Er wurde krank.', 'Er zog nach Amerika.'] },
       { f: 'm', r: 'n_komp', q: 'Was ist ein <b>Komponist</b>?', a: 'jemand, der Musik erfindet und aufschreibt', w: ['jemand, der im Orchester Geige spielt', 'jemand, der Bühnenbilder malt'] },
       { f: 't', r: 'n_1892', s: 'Die erste Aufführung des Nussknackers war ein voller Erfolg.', ok: true },
-      { f: 't', r: 'n_erfolg', s: 'Tschaikowsky war sofort nach dem Studium weltberühmt.', ok: false }
+      { f: 't', r: 'n_erfolg', s: 'Tschaikowsky war sofort nach dem Studium weltberühmt.', ok: false },
+      { f: 'o', r: 'n_geb', q: 'Wann und wo wurde Tschaikowsky geboren?', a: 'Tschaikowsky wurde 1840 in einer kleinen Stadt in Russland geboren.', kp: [['1840', /1840/], ['in Russland', /rus+/]] },
+      { f: 'o', r: 'n_klav', q: 'Was lernte Tschaikowsky schon als kleines Kind?', a: 'Schon mit vier Jahren lernte Tschaikowsky Klavier spielen.', kp: [['Klavier', /klavier/], ['mit vier Jahren', /vier|(^| )4( |$)/]] },
+      { f: 'o', r: 'n_beamt', q: 'Was arbeitete Tschaikowsky zuerst, und warum hörte er damit auf?', a: 'Er wurde zuerst Beamter im Justizministerium. Die Arbeit im Büro langweilte ihn, er wollte lieber Musik machen.', kp: [['Beamter im Justizministerium', /beamt|justiz|bue?ro/], ['es war ihm langweilig', /langweil|keine lust|lieber musik|musik machen|musik schreiben/]] },
+      { f: 'o', r: 'n_stud', q: 'Was begann Tschaikowsky mit 22 Jahren?', a: 'Mit 22 Jahren begann Tschaikowsky ein Musikstudium.', kp: [['ein Musikstudium', /stud/]] },
+      { f: 'o', r: 'n_komp', q: 'Was ist ein Komponist?', a: 'Ein Komponist ist jemand, der Musik erfindet und aufschreibt.', kp: [['erfindet Musik', /erfind|ausdenk|ausgedacht|denkt sich|komponier|macht musik|schreibt musik|neue musik/], ['schreibt sie auf', /schreib|notier|noten/]] },
+      { f: 'o', r: 'n_1892', q: 'Wann wurde „Der Nussknacker“ zum ersten Mal aufgeführt, und wie kam er an?', a: '1892 wurde „Der Nussknacker“ zum ersten Mal aufgeführt. Es war ein voller Erfolg.', kp: [['1892', /1892/], ['ein voller Erfolg', /erfolg|gut an|beliebt|beruehmt|begeist|gefallen|toll|super/]] }
     ],
     nki: [
       { f: 'm', r: 'n_marsch', q: 'Welches Instrument setzt Tschaikowsky im <b>Marsch</b> ein? (Schlagzeug, Trompete, Klavier oder Gitarre)', a: 'die Trompete', w: ['die Gitarre', 'das Klavier', 'das Schlagzeug'] },
@@ -6117,7 +6149,13 @@ window.EULE = (function () {
       { f: 'k', r: ['n_harfsait', 'n_harfgr'], q: 'Welche Sätze über die <b>Harfe</b> stimmen?', o: [['Sie hat 47 Saiten.', 1], ['Sie wiegt etwa 40 kg.', 1], ['Die Saiten werden gezupft.', 1], ['Sie hat Tasten wie ein Klavier.', 0], ['Sie ist ein ganz neues Instrument.', 0]] },
       { f: 'k', r: ['n_celaus', 'n_celinnen'], q: 'Welche Sätze über die <b>Celesta</b> stimmen?', o: [['Sie sieht aus wie ein kleines Klavier.', 1], ['Sie klingt wie ein Glockenspiel.', 1], ['Innen sind Platten aus Stahl.', 1], ['Sie hat 47 Saiten.', 0], ['Man bläst hinein.', 0]] },
       { f: 't', r: 'n_harfgr', s: 'Die Harfe ist eines der größten und schwersten Orchesterinstrumente.', ok: true },
-      { f: 't', r: 'n_celinnen', s: 'Die Celesta hat Saiten wie ein Klavier.', ok: false }
+      { f: 't', r: 'n_celinnen', s: 'Die Celesta hat Saiten wie ein Klavier.', ok: false },
+      { f: 'o', r: 'n_marsch', q: 'Welches Instrument setzt Tschaikowsky im Marsch ein, und wie klingt es?', a: 'Im Marsch setzt Tschaikowsky die Trompete ein. Sie klingt hell, kräftig und feierlich.', kp: [['die Trompete', /trompet/], ['klingt hell, kräftig, feierlich', /hell|kraeftig|kraftig|feierlich|laut|stark/]] },
+      { f: 'o', r: ['n_celesta', 'n_celaus'], q: 'Welches Instrument hört man im Tanz der Zuckerfee? Wie sieht es aus, und wie klingt es?', a: 'Im Tanz der Zuckerfee hört man die Celesta. Sie sieht fast aus wie ein Klavier, klingt aber wie ein Glockenspiel.', kp: [['die Celesta', /[csz]ele[sz]ta|[csz]elesta|zelest|celest/], ['sieht aus wie ein Klavier', /klavier/], ['klingt wie ein Glockenspiel', /glock/]] },
+      { f: 'o', r: 'n_celinnen', q: 'Was ist im Inneren der Celesta, und wie wird sie zum Klingen gebracht?', a: 'Im Inneren sind Platten aus Stahl. Kleine Hämmerchen mit Filz bringen sie zum Klingen.', kp: [['Platten aus Stahl', /stahl|platte|metall/], ['kleine Hämmerchen mit Filz', /hae?m+er|hammer|filz/]] },
+      { f: 'o', r: 'n_celname', q: 'Was bedeutet der Name „Celesta“, und aus welcher Sprache kommt er?', a: 'Der Name „Celesta“ kommt aus dem Französischen und bedeutet „die Himmlische“.', kp: [['„die Himmlische“', /him+el|him+l/], ['aus dem Französischen', /franz/]] },
+      { f: 'o', r: 'n_harfe', q: 'Welches Instrument hört man besonders am Beginn des Blumenwalzers?', a: 'Am Beginn des Blumenwalzers hört man besonders die Harfe.', kp: [['die Harfe', /harf/]] },
+      { f: 'o', r: ['n_harfsait', 'n_harfgr', 'n_harfalt'], q: 'Was weißt du über die Harfe? Nenne drei Dinge.', need: 3, a: 'Die Harfe hat 47 Saiten, die gezupft werden, und 7 Fußpedale. Sie ist etwa 1,80 Meter hoch und 40 Kilogramm schwer. Sie ist eines der ältesten Instrumente.', kp: [['47 Saiten', /47|saite/], ['die Saiten werden gezupft', /zupf/], ['7 Fußpedale', /pedal|sieben|(^| )7( |$)/], ['etwa 1,80 m hoch', /1 80|1 8 |meter|gros|hoch/], ['etwa 40 kg schwer', /40|schwer|kilo/], ['sehr alt (schon bei den Ägyptern)', /aegypt|agypt|5000|alt/]] }
     ],
     nks: [
       { f: 'k', r: ['n_stueck'], q: 'Welche Stücke gehören zum <b>Nussknacker</b>?', o: [['die Ouvertüre', 1], ['der Marsch', 1], ['der Tanz der Zuckerfee', 1], ['der Blumenwalzer', 1], ['der Hummelflug', 0], ['die kleine Nachtmusik', 0]] },
@@ -6136,7 +6174,12 @@ window.EULE = (function () {
       { f: 'g', r: 'n_walzer', s: 'Ein Walzer ist ein Tanz im ___takt.', a: ['Dreiviertel', 'Dreiviertel-', '3/4'] },
       { f: 'g', r: 'n_bw', s: 'Das letzte Stück, das Finale, ist der ___.', a: ['Blumenwalzer'] },
       { f: 't', r: 'n_bw', s: 'Der Blumenwalzer ist das erste Stück des Nussknackers.', ok: false },
-      { f: 'nland' }, { f: 'nland' }, { f: 'nland' }
+      { f: 'nland' }, { f: 'nland' }, { f: 'nland' },
+      { f: 'o', r: 'n_stueck', q: 'Nenne Stücke aus dem Nussknacker.', need: 4, a: 'Zum Nussknacker gehören die Ouvertüre, der Marsch, der Tanz der Zuckerfee, der Russische, Arabische und Chinesische Tanz, der Tanz der Rohrflöten und der Blumenwalzer.', kp: [['Ouvertüre', /ou?vert|overt/], ['Marsch', /marsch/], ['Tanz der Zuckerfee', /fee/], ['Russischer Tanz', /rus+/], ['Arabischer Tanz', /arab/], ['Chinesischer Tanz', /chin/], ['Tanz der Rohrflöten', /rohr|floe?t/], ['Blumenwalzer', /blumen|walzer/]] },
+      { f: 'o', r: 'n_ouv', q: 'Was ist die Ouvertüre?', a: 'Die Ouvertüre ist das Eröffnungsstück. Mit ihr beginnt die Musik.', kp: [['das Eröffnungsstück (der Anfang)', /anfang|eroeffn|beginn|erste|start|zuerst/]] },
+      { f: 'o', r: 'n_bw', q: 'Welches Stück ist das Finale der Nussknacker-Suite, und wer tanzt darin?', a: 'Das Finale ist der Blumenwalzer. Klara, der Prinz, die Zuckerfee und alle Süßigkeiten tanzen einen Walzer.', kp: [['der Blumenwalzer', /blumen ?walzer|blumenwalz/], ['alle tanzen zusammen', /klara|clara|prinz|fee|alle|sue?s+ig/]] },
+      { f: 'o', r: 'n_walzer', q: 'Was ist ein Walzer?', a: 'Ein Walzer ist ein Tanz im Dreivierteltakt.', kp: [['ein Tanz', /tanz/], ['im Dreivierteltakt', /dreiviertel|drei viertel|3 4|3 viertel/]] },
+      { f: 'o', r: 'n_zreich', q: 'Wie sieht es im Reich der Zuckerfee aus?', a: 'Im Reich der Zuckerfee besteht fast alles aus Süßigkeiten. Es gibt dort auch schöne Blumen.', kp: [['fast alles aus Süßigkeiten', /sue?s+|zucker|bonbon|schok/]] }
     ]
   };
   function MU(o) { o.sach = false; o.mus = true; return o; }
@@ -6167,7 +6210,14 @@ window.EULE = (function () {
     var t = sxTask(type, it, i); return MU(t);
   }
   function nkIds(x) { return x.f === 'nseq' ? ['n_nacht', 'n_pantoffel', 'n_reich', 'n_fee', 'n_traum'] : x.f === 'nwer' ? ['n_klara', 'n_maus', 'n_prinz', 'n_zfee'] : x.f === 'nland' ? ['n_tanz'] : sxIds(x); }
-  function nkGen(type) { return function () { var L = NK[type], i = pickByRegel(L, nkIds); return nkTask(type, L[i], i); }; }
+  /* Wunsch 12.12.2026: etwa jede zweite Aufgabe als offene Frage (in Sätzen antworten) – das übt das Abrufen wie im Test */
+  var NK_OPEN = 0.5;
+  function nkGen(type) { return function () {
+    var L = NK[type], op = [], i;
+    L.forEach(function (x, n) { if (x.f === 'o') op.push(n); });
+    if (op.length && Math.random() < NK_OPEN) { i = op[pickByRegel(op.map(function (n) { return L[n]; }), nkIds)]; return nkTask(type, L[i], i); }
+    i = pickByRegel(L, nkIds); return nkTask(type, L[i], i);
+  }; }
   Object.keys(NK_FAKT).forEach(function (k) { SX_FAKT[k] = NK_FAKT[k]; });
   ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'].forEach(function (k) { GEN[k] = nkGen(k); });
 
@@ -8368,9 +8418,33 @@ window.EULE = (function () {
     if (ss.length > t.max) probs.push(t.part === 'S' ? 'Der Schluss soll <b>kurz</b> sein. Höchstens ' + t.max + ' Sätze.' : 'Das sind schon ' + ss.length + ' Sätze. Höchstens ' + t.max + ' reichen hier.');
     return { probs: probs, n: ss.length };
   }
+  function oNorm(x) { return ' ' + String(x).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:„“"'()\/\-–]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+  function openCheck(t, ta) {
+    var txt = ta.value, tr = txt.trim(); state.input = txt;
+    var words = tr.split(/\s+/).filter(Boolean).length;
+    if (words < 4) { state.feedback = { tone: 'tip', title: 'Bitte als ganzen Satz.', text: 'Schreib nicht nur ein Stichwort, sondern einen ganzen Satz – so wie im Test. ' + t.hint }; renderFeedback(); ta.focus(); return; }
+    var n = oNorm(tr), hit = t.kp.map(function (k) { try { return new RegExp(k[1]).test(n); } catch (e) { return false; } }), got = hit.filter(Boolean).length;
+    var list = '<ul class="story-check">' + t.kp.map(function (k, i) { return '<li class="' + (hit[i] ? 'ok' : '') + '">' + (hit[i] ? '✅ ' : '⬜ ') + k[0] + '</li>'; }).join('') + '</ul>';
+    var form = [];
+    if (!/^[A-ZÄÖÜ]/.test(tr)) form.push('Ein Satz beginnt mit einem großen Buchstaben.');
+    if (!/[.!?]$/.test(tr)) form.push('Am Ende vom Satz steht ein Punkt.');
+    var formTxt = form.length ? '<br><small>✏️ ' + form.join(' ') + '</small>' : '';
+    if (got >= t.need) {
+      resolve(state.attempts === 0 ? 'right' : 'second', { tone: 'good', title: pick(PRAISE), text: (got < t.kp.length ? 'Das Wichtigste steht drin! ' : 'Alles Wichtige steht drin! ') + 'So könnte die Antwort im Test aussehen:<br><b>' + esc(t.full) + '</b>' + formTxt, steps: [list] });
+      return;
+    }
+    state.attempts++;
+    if (state.attempts === 1 && !isProbe()) {
+      state.hintUsed = true;
+      state.feedback = { tone: 'tip', title: got ? 'Ein Teil stimmt schon!' : 'Da fehlt noch etwas Wichtiges.', text: (got ? 'Diese Punkte hast du schon (✅). Ergänze deinen Satz und tippe nochmal auf „Fini prüft“.' : 'Denk an dein Heft. ' + t.hint) + formTxt, steps: got ? [list] : [] };
+      saveRound(); renderTask(); var ta2 = document.getElementById('freeTxt'); if (ta2) ta2.focus(); return;
+    }
+    resolve('wrong', { tone: 'bad', title: 'Das war knifflig!', text: 'So heißt die Antwort. Lies sie einmal laut und schreib sie dir ab:<br><b>' + esc(t.full) + '</b>', steps: [list] });
+  }
   function gFreiCheck() {
     var t = state.tasks[state.i], ta = document.getElementById('freeTxt');
     if (state.resolved || !ta) return;
+    if (t.open) { openCheck(t, ta); return; }
     var txt = ta.value; state.input = txt;
     if (txt.trim().length < 8) { state.feedback = { tone: 'tip', title: 'Schreib zuerst deine Sätze.', text: '' }; renderFeedback(); ta.focus(); return; }
     var r = gPruefe(t, txt), mine = '<i>' + esc(txt.trim()) + '</i>';
@@ -8431,9 +8505,9 @@ window.EULE = (function () {
   }
   function freeHtml(t) {
     var dis = state.resolved ? ' disabled' : '';
-    return '<label class="sr-only" for="freeTxt">Dein Text</label><textarea id="freeTxt" class="freetxt" rows="5" placeholder="' + esc(t.ph) + '" autocapitalize="sentences" spellcheck="false" autocorrect="off"' + dis + '>' + esc(state.input || '') + '</textarea>' +
+    return '<label class="sr-only" for="freeTxt">Dein Text</label><textarea id="freeTxt" class="freetxt" rows="' + (t.open ? 3 : 5) + '" placeholder="' + esc(t.ph) + '" autocapitalize="sentences" spellcheck="false" autocorrect="off"' + dis + '>' + esc(state.input || '') + '</textarea>' +
       (state.resolved ? '' : '<div class="actions orow"><button type="button" class="btn primary" data-act="fcheck">Fini prüft</button>' + (state.hintUsed ? '' : '<button type="button" class="btn tip small" data-act="ftip">Tipp</button>') + '</div>') +
-      '<p class="dik-note">Anführungszeichen auf dem iPad: Taste " lange gedrückt halten, dann „ oder “ wählen. Die geraden " gehen auch.</p>';
+      (t.open ? '' : '<p class="dik-note">Anführungszeichen auf dem iPad: Taste " lange gedrückt halten, dann „ oder “ wählen. Die geraden " gehen auch.</p>');
   }
 
   GEN.gteil = genGteil; GEN.gw = genGw; GEN.gschl = genGschl; GEN.gsb = genGsb; GEN.gnb = genGnb; GEN.gv2 = genGv2; GEN.gmund = genGmund; GEN.gansatz = genGansatz;
@@ -8755,7 +8829,7 @@ window.EULE = (function () {
   function noteTask(t, result) {
     try {
       if (t.items && window.EULE_REGELN) EULE_REGELN.record(t.items, result);
-      if (!t.key || NO_RETRY[t.type] || t.inp === 'free' || !GEN[t.type]) return;
+      if (!t.key || NO_RETRY[t.type] || (t.inp === 'free' && !t.open) || !GEN[t.type]) return;
       var L = fehlerList(), dn = dayNum(), i = -1;
       for (var j = 0; j < L.length; j++) if (L[j].k === t.key) { i = j; break; }
       if (result === 'right') {
