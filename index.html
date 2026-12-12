@@ -10584,9 +10584,10 @@ window.EULE = (function () {
        Bis 5 Tage vor einem Test vergleicht die App, wie sicher die schon dran gewesenen Kapitel sitzen, mit dem Soll
        (am Tag vorher 85 %, pro Tag früher 10 % weniger). Liegt sie deutlich darunter, kommen Extra-Runden mit den wackligsten Kapiteln dazu – und eine Erklärung. */
     var catchMsg = [], catchLeft = 3;
-    function sollPct(d) { return Math.max(40, 85 - (d - 1) * 10); }
+    /* Wunsch 12.12.2026: Ab der Ankündigung (bis 14 Tage vorher) jeden Tag prüfen, ob Emilia im Plan liegt – Soll steigt gleichmäßig auf 85 % am Tag vorher */
+    function sollPct(d) { return Math.max(30, 85 - (d - 1) * 4); }
     ['mu', 'd'].forEach(function (s) {
-      if (!(D[s] !== null && D[s] >= 1 && D[s] <= 5)) return;
+      if (!(D[s] !== null && D[s] >= 1 && D[s] <= 14)) return;
       var nkDay = {}; NKC.forEach(function (c) { nkDay[c[0]] = c[3]; });
       var st0 = loadStats(), due = FIT[s].ch.filter(function (c) { return (st0[c[0]] && st0[c[0]].h && st0[c[0]].h.length) || s === 'd' || (nkDay[c[2]] || 0) >= D[s]; });
       if (!due.length) return;
