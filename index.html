@@ -1740,6 +1740,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
           <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Neu: Radwanderkarte aus dem Mathebuch (S. 65, Aufg. 2) – Wege über mehrere Orte zusammenrechnen, in km und m. Im Tagesplan bis zu den Weihnachtsferien.</li>
           <li><b>Deutsch-Arbeit Do 17.12.: Wortarten Nomen und Pronomen (neu):</b> Nomen erkennen (Artikelprobe, auch Nomen, die man nicht anfassen kann), Artikel und Geschlecht, Einzahl/Mehrzahl, Nomen mit -ung, -heit, -keit, -nis bilden; Pronomen (Fürwörter) ich, du, er, sie, es, wir, ihr, sie finden, Nomen durch Pronomen ersetzen (auch die Falle „das Mädchen → es“), Pronomen in den Fällen (mir oder mich?), Wortarten unterscheiden (Nomen, Verb, Adjektiv, Pronomen). Die Probearbeiten mit Note mischen jetzt Fälle, Nomen und Pronomen.</li>
           <li><b>Deutsch – Die 4 Fälle (neu, Dez. 2026):</b> 3. Fall Dativ (Wem?): Dativ im Satz finden, die Wem-Frage aufschreiben, Dativ-Form wählen (dem Vater / der Tante / den Schafen), Sätze mit schenken, bringen, helfen, erzählen, Mehrzahl mit -n. Fälle-Mix (Nominativ, Genitiv, Dativ) und eine Fälle-Probe mit Note kurz vor der Deutscharbeit.</li>
+          <li><b>Fälle-Stolperfallen (neu, 15.12.2026):</b> Die Fehler vom Arbeitsblatt „Den richtigen Fall bestimmen“ – „kauft sich ein Brot“ / „haben Hunger“ (Akkusativ), „war lecker“ (Nominativ), „Maries Freundin“ / „die Tasche des Lehrers“ (Genitiv). Meist den Fall selbst aufschreiben, bis zur Arbeit täglich im Plan und auch in den Proben.</li>
           <li><b>Sachunterricht: Sexualkunde (Arbeit Mi 09.12.2026, nach den Arbeitsblättern):</b> Körperteile und Geschlechtsorgane (Gebärmutter, Eileiter, Eierstock, Scheide, Kitzler, Harnblase/Harnröhre, Penis, Hodensack, Hoden), Pubertät (Mädchen/Jungen/beide, außen/innen, 10–16 Jahre), Menstruationszyklus (Eisprung ca. alle 28 Tage, Wanderung ca. 4 Tage, Periode ca. 3–6 Tage, schwanger ab dem ersten Eisprung, Hygieneartikel), Befruchtung (Wettrennen, Zellteilung, Einnisten), Geschlechtsverkehr und Samenerguss, der Junge (Schaft, Eichel, Vorhaut, Samenleiter, Harnröhre), Baby im Bauch (Embryo, Fötus, Fruchtblase, Fruchtwasser, Mutterkuchen, Nabelschnur, Bauchnabel), Hormone (Östrogen, Testosteron), Körperteile, Körperpflege und Lebensphasen. Laut Frau Hedtke NICHT dran: Zwillinge, typisch Jungs/typisch Mädchen, Gefühle. Lernplan: jeden Tag Kapitel (Liegengebliebenes wird nachgeholt), die letzten zwei Tage Probearbeiten mit Note.</li>
           <li><b>Zahlen und Operationen:</b> Rechenregeln (Klammer, Punkt vor Strich), Sachaufgaben mit mehreren Schritten.</li>
           <li><b>Klassenarbeit Zahlen bis 100 000 (Schwerpunkt, nach dem Schnellheft):</b> Stellentafel und Punkte, Bündeln, Zerlegen und Zusammensetzen mit Platzhalter-Null, Zahlwörter, Vergleichen und Ordnen, Fortsetzen, Vorgänger/Nachfolger und Nachbarzahlen, Zahlenrätsel (Hälfte, Doppeltes, um … größer), große glatte Zahlen im Kopf, Zahlenstrahl. „Profi-Probearbeit“ nimmt die schwereren Varianten.</li>
@@ -5043,6 +5044,57 @@ window.EULE = (function () {
   }
   GEN.fall = genFall;
 
+  /* =========== Stolperfallen aus dem Arbeitsblatt „Den richtigen Fall bestimmen“ (15.12.2026) ===========
+     Emilias Fehler: „Oma kauft sich ein Brot“ / „haben Hunger“ als Nominativ (richtig: Akkusativ),
+     „Das Mittagessen war lecker“ als Akkusativ (richtig: Nominativ, bei sein/werden kein Akkusativ),
+     „des Lehrers“ als Dativ und „Maries Freundin“ als Akkusativ (richtig: beides Genitiv).
+     Typ: s = sich/haben → Akk, w = sein/werden → Nom, g = Genitiv mit Name-s oder des/der, d = Dativ, n = normales Subjekt */
+  var STOL_S = [
+    ['Oma kauft sich {A:ein Brot}.', 's'], ['Max und Moritz haben {A:Hunger}.', 's'], ['Lisa wäscht sich {A:die Hände}.', 's'],
+    ['Wir haben {A:großen Durst}.', 's'], ['Papa kocht sich {A:einen Tee}.', 's'], ['Die Kinder haben {A:keine Angst}.', 's'],
+    ['Tom holt sich {A:ein Eis}.', 's'], ['Mia hat {A:einen Hund}.', 's'], ['Ich putze mir {A:die Zähne}.', 's'], ['Opa hat {A:Geburtstag}.', 's'],
+    ['{N:Das Mittagessen} war sehr lecker.', 'w'], ['{N:Der Lehrer} ist heute krank.', 'w'], ['{N:Die Suppe} war viel zu heiß.', 'w'],
+    ['{N:Mein Bruder} wird bald zehn.', 'w'], ['{N:Der Film} war spannend.', 'w'], ['{N:Die Aufgabe} ist ganz leicht.', 'w'],
+    ['Mein Onkel ist {N:ein guter Koch}.', 'w'], ['{N:Das Wetter} wird morgen schön.', 'w'],
+    ['Die Tasche {G:des Lehrers} ist verschwunden.', 'g'], ['{G:Maries} beste Freundin zieht ins Ausland.', 'g'], ['Emma findet {G:Susis} Buch nicht mehr.', 'g'],
+    ['Das Auto {G:des Nachbarn} ist rot.', 'g'], ['{G:Pauls} Fahrrad steht im Hof.', 'g'], ['Der Schwanz {G:der Katze} ist lang.', 'g'],
+    ['{G:Omas} Kuchen schmeckt super.', 'g'], ['Die Farbe {G:des Balls} ist blau.', 'g'], ['{G:Leons} Mutter holt uns ab.', 'g'], ['Das Fell {G:des Pferdes} glänzt.', 'g'],
+    ['Der Stift gehört {D:Albert}.', 'd'], ['Bert erklärt {D:Micha} die Aufgabe.', 'd'], ['Ich vertraue {D:meinem Freund}.', 'd'], ['Nils gibt {D:seinem Hasen} Löwenzahn.', 'd'],
+    ['Tante Moni ruft jeden Tag {A:Mama} an.', 'a'], ['Der Gärtner gießt {A:die Blumen}.', 'a'], ['Papa holt {A:einen Nagel}.', 'a'],
+    ['Auf dem Tisch liegt {N:ein Buch}.', 'n'], ['Im Meer leben {N:viele Fische}.', 'n'], ['{N:Pit} geht am Freitag ins Kino.', 'n']
+  ];
+  var STOL_ACC = {
+    N: ['Nominativ', '1. Fall', 'Nominativ 1. Fall', 'Nominativ = 1. Fall', '1', 'erster Fall', 'Werfall'],
+    G: ['Genitiv', '2. Fall', 'Genitiv 2. Fall', 'Genitiv = 2. Fall', '2', 'zweiter Fall', 'Wesfall'],
+    D: ['Dativ', '3. Fall', 'Dativ 3. Fall', 'Dativ = 3. Fall', '3', 'dritter Fall', 'Wemfall'],
+    A: ['Akkusativ', '4. Fall', 'Akkusativ 4. Fall', 'Akkusativ = 4. Fall', '4', 'vierter Fall', 'Wenfall']
+  };
+  var STOL_TIP = {
+    s: '<b>Stolperfalle:</b> Bei „kauft <b>sich</b>“, „wäscht <b>sich</b>“ oder „<b>haben</b>“ frag trotzdem: <b>Wen oder was</b> kauft sie? / <b>Wen oder was</b> haben sie? → <b>Akkusativ</b>.',
+    w: '<b>Stolperfalle:</b> Bei <b>ist, war, wird</b> gibt es keinen Akkusativ. Frag: <b>Wer oder was</b> war lecker? → <b>Nominativ</b>.',
+    g: '<b>Stolperfalle:</b> Name mit <b>-s</b> vor einem Nomen (Maries Freundin) oder <b>des …s</b> hinter einem Nomen (die Tasche des Lehrers) → frag <b>Wessen?</b> → <b>Genitiv</b>.',
+    d: 'Frag: <b>Wem</b>? Wem gehört der Stift? Wem erklärt Bert die Aufgabe? → <b>Dativ</b>.',
+    a: 'Frag: <b>Wen oder was</b>? Wen ruft Tante Moni an? Wen oder was holt Papa? → <b>Akkusativ</b>.',
+    n: 'Frag: <b>Wer oder was</b> tut hier etwas? Wer oder was liegt auf dem Tisch? → <b>Nominativ</b>.'
+  };
+  function genStol() {
+    /* die Fehler vom Arbeitsblatt (s, w, g) kommen viel öfter dran als die, die schon geklappt haben */
+    var want = pick(['s', 's', 's', 'w', 'w', 'w', 'g', 'g', 'g', 'd', 'a', 'n']);
+    var pool = STOL_S.filter(function (x) { return x[1] === want; }), S = pick(pool), P = geniParse(S[0]), c = P.g[0].c, w = P.g[0].w;
+    var Q = { N: 'Wer oder was?', G: 'Wessen?', D: 'Wem?', A: 'Wen oder was?' }, nm = { N: FALL_NM[0], G: FALL_NM[1], D: FALL_NM[2], A: FALL_NM[3] };
+    var ex = 'Frag: <b>' + Q[c] + '</b> – <b>' + w + '</b>. Das ist der <b>' + nm[c] + '</b>.' + (/[swg]/.test(S[1]) ? '<br>' + STOL_TIP[S[1]] : '');
+    /* nach dem ersten Kennenlernen aus dem Gedächtnis schreiben – wie auf dem Arbeitsblatt */
+    if (Math.random() < 0.6 || (typeof R0 === 'function' && R0('fstol') >= 1) && Math.random() < 0.8) {
+      return { type: 'fstol', key: 'fstol-t' + S[0], inp: 'text', word: true, unit: '', p: {}, deu: true,
+        q: 'In welchem Fall steht die <b>unterstrichene</b> Wortgruppe? Schreib den Fall auf – wie auf deinem Arbeitsblatt.<br><span style="font-size:1.2rem">' + geniMark(S[0], 0) + '</span>',
+        ans: nm[c].split(' – ')[1], accept: STOL_ACC[c], hint: STOL_TIP[S[1]], ex: ex };
+    }
+    return { type: 'fstol', key: 'fstol-c' + S[0], inp: 'mc', p: {}, deu: true, grid2: true,
+      q: 'In welchem Fall steht die <b>unterstrichene</b> Wortgruppe?<br><span style="font-size:1.2rem">' + geniMark(S[0], 0) + '</span>',
+      opts: fixedOpts([nm.N, nm.G, nm.D, nm.A], nm[c]), hint: STOL_TIP[S[1]], ex: ex };
+  }
+  GEN.fstol = genStol;
+
   /* =========== Deutsch-Arbeit Do 17.12.2026: Wortarten – Nomen und Pronomen (kommen zu den 4 Fällen dazu) =========== */
   /* Sätze mit Wortart je Wort: N Nomen, V Verb, J Adjektiv, P Pronomen (nur persönliche Fürwörter), A Artikel, ohne Zeichen = andere Wortart */
   var WA_S = [
@@ -6983,6 +7035,14 @@ window.EULE = (function () {
     { v: '<div class="xstack c">' + chip('… ist da.', 'b') + chip('Das ist die Mütze …', 'r', 1) + chip('Ich helfe …', 'y', 2) + chip('Ich sehe …', 'g', 3) + '</div>',
       x: 'Mit diesen <b>Probesätzen</b> findest du jede Form: <i>Der Hund ist da</i> (1.) · <i>Das ist die Mütze des Hundes</i> (2.) · <i>Ich helfe dem Hund</i> (3.) · <i>Ich sehe den Hund</i> (4.).' }
   ]; } };
+  EXPL.fstol = { t: 'Fälle-Stolperfallen', m: 'sich/haben → Wen oder was? → Akkusativ · ist/war/wird → Nominativ · Maries …/des Lehrers → Wessen? → Genitiv', f: function () { return [
+    { v: '<div class="xstack c">' + chip('Oma kauft sich ein Brot.', 'ek wrap') + arrow('Wen oder was kauft Oma?', 1) + chip('ein Brot = Akkusativ', 'g', 2) + '</div>',
+      x: '<b>Oma kauft sich ein Brot.</b> Lass dich vom <b>sich</b> nicht ablenken. Frag: <b>Wen oder was</b> kauft Oma? – ein Brot. → <b>Akkusativ</b>. Genauso: <i>Max und Moritz haben Hunger</i> – Wen oder was haben sie? → Akkusativ.' },
+    { v: '<div class="xstack c">' + chip('Das Mittagessen war sehr lecker.', 'ek wrap') + arrow('Wer oder was war lecker?', 1) + chip('das Mittagessen = Nominativ', 'b', 2) + '</div>',
+      x: '<b>Das Mittagessen war sehr lecker.</b> Bei <b>ist, war, wird</b> gibt es keinen Akkusativ. Frag: <b>Wer oder was</b> war lecker? – das Mittagessen → <b>Nominativ</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('Maries Freundin', 'r', 1), chip('die Tasche des Lehrers', 'r', 1)]) + arrow('Wessen?', 1) + chip('Genitiv', 'r', 2) + '</div>',
+      x: '<b>Maries beste Freundin</b> und <b>die Tasche des Lehrers</b>: Frag <b>Wessen</b> Freundin? – Maries. <b>Wessen</b> Tasche? – des Lehrers. → <b>Genitiv</b>. Name mit -s davor oder des …s dahinter: fast immer Genitiv.' }
+  ]; } };
   EXPL.fall = Object.assign({}, EXPL.geni, { t: 'Welcher Fall?', m: 'Wer oder was? → Nominativ. Wessen? → Genitiv. Wem? → Dativ. Wen oder was? → Akkusativ.', f: function () { return EXPL.nom.f().slice(0, 1).concat(EXPL.geni.f().slice(0, 1), EXPL.dat.f().slice(0, 1), EXPL.akk.f().slice(0, 1), EXPL.akk.f().slice(2, 3)); } });
   EXPL.nkg = { t: 'Die Geschichte vom Nussknacker', m: 'Gäste → Geschenk → Kampf → Pantoffel → Reich der Süßigkeiten → Prinz → Zuckerfee → Tänze → Morgen im Bett', f: function () { return [
     { v: '<div class="xstack c">' + chip('🎄 Weihnachtsabend', 'y') + arrow('', 1) + chip('Onkel Drosselmeyer schenkt einen Nussknacker', 'b wrap', 1) + '</div>', x: 'Am <b>Weihnachtsabend</b> laden die Eltern von Klara und Franz Gäste ein. Patenonkel <b>Drosselmeyer</b> schenkt Klara einen <b>bunt bemalten Nussknacker</b>.' },
@@ -8711,7 +8771,7 @@ window.EULE = (function () {
 
   /* ---------- Themen ---------- */
   var TYPE_LABEL = {
-    akk: '4. Fall – Akkusativ', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkh: 'Nussknacker: Hörproben', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
+    akk: '4. Fall – Akkusativ', fstol: 'Fälle-Stolperfallen', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkh: 'Nussknacker: Hörproben', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
     pk1: 'Rechenpaket', pk2: 'Rechenpaket knifflig', uhr: 'Uhr ablesen', uhrw: 'Uhrzeit in Worten', zsp: 'Zeitspannen', zum: 'Zeit umrechnen',
     len: 'Längen', gew: 'Gewichte', kom: 'Kommazahlen', cmp: 'Größen vergleichen', pvs: 'Punkt vor Strich', kla: 'Klammern', rzu: 'Was zuerst?', kset: 'Klammer setzen', sach: 'Sachaufgabe',
     verl: 'Verlängern', ablt: 'Ableiten', vokal: 'Mitsprechen', slaut: 's, ss oder ß', dass: 'das oder dass', gross: 'Großschreibung',
@@ -8787,12 +8847,13 @@ window.EULE = (function () {
       { id: 'dativ', n: '3. Fall – Dativ', len: 10, t: ['dat'] },
       { id: 'akkus', n: 'Neu: 4. Fall – Akkusativ', len: 12, t: ['akk'] },
       { id: 'ftab', n: 'Fälle-Tabelle', len: 10, t: ['ftab'] },
+      { id: 'fstol', n: 'Neu: Fälle-Stolperfallen', len: 12, t: ['fstol'] },
       { id: 'faelle', n: 'Fälle-Mix: alle 4 Fälle', len: 12, t: ['fall', 'fall', 'fall', 'fall', 'nom', 'geni', 'dat', 'dat', 'akk', 'akk', 'akk', 'ftab', 'ftab'] },
       { id: 'wnomen', n: 'Neu: Wortart Nomen', len: 12, t: ['wnom'] },
       { id: 'wprono', n: 'Neu: Pronomen', len: 12, t: ['wpro'] },
       { id: 'wortart', n: 'Wortarten erkennen', len: 10, t: ['wart', 'wart', 'wart', 'wnom', 'wpro'] },
-      { id: 'fprobe', n: 'Deutsch-Probe mit Note', ka: true, pro: true, probe: true, len: 18, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
-      { id: 'fprobe2', n: 'Deutsch-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'fall', 'fall', 'fall', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
+      { id: 'fprobe', n: 'Deutsch-Probe mit Note', ka: true, pro: true, probe: true, len: 18, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'nom', 'fall', 'fall', 'fstol', 'fstol', 'fstol', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
+      { id: 'fprobe2', n: 'Deutsch-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 20, t: ['akk', 'akk', 'akk', 'dat', 'dat', 'dat', 'geni', 'geni', 'nom', 'fall', 'fall', 'fstol', 'fstol', 'fstol', 'ftab', 'ftab', 'wnom', 'wnom', 'wnom', 'wpro', 'wpro', 'wpro', 'wpro', 'wart', 'wart'] },
       { id: 'rg6', n: 'Regel: das oder dass + Mix', len: 12, t: ['dass', 'dass', 'dass', 'rverl', 'rwabl', 'rsilb', 'rwsilb', 'rgross', 'dik', 'dik'] },
       { id: 'dprobe', n: 'Rechtschreib-Probe mit Note', ka: true, pro: true, probe: true, len: 15, t: ['rverl', 'rverl', 'rwverl', 'rwabl', 'rwabl', 'rwsilb', 'rwsilb', 'rwlang', 'rsilb', 'rgross', 'rgross', 'ablt', 'slaut', 'dass', 'dik', 'dik'] },
       { id: 'rskarten', n: 'Regel-Karten', cards: true, deck: 'rs', t: [] },
@@ -10255,7 +10316,7 @@ window.EULE = (function () {
   function fitPct(type) { var e = loadStats()[type]; if (!e || !e.h || !e.h.length) return 0; var last = e.h.slice(-10), sc = 0; last.forEach(function (r) { sc += r === 'right' ? 1 : r === 'second' ? 0.5 : 0; }); return Math.round(sc / Math.max(last.length, 8) * 100); }
   var FIT = {
     mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck'], ['nkh', '🎧 Hörproben', 'nkhoer']], probes: ['nkprobe1', 'nkprobe2'] },
-    d: { n: 'Deutsch-Arbeit: Fälle, Nomen & Pronomen', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle'], ['wnom', 'Nomen', 'wnomen'], ['wpro', 'Pronomen', 'wprono'], ['wart', 'Wortarten erkennen', 'wortart']], probes: ['fprobe', 'fprobe2'] }
+    d: { n: 'Deutsch-Arbeit: Fälle, Nomen & Pronomen', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle'], ['fstol', 'Fälle-Stolperfallen', 'fstol'], ['wnom', 'Nomen', 'wnomen'], ['wpro', 'Pronomen', 'wprono'], ['wart', 'Wortarten erkennen', 'wortart']], probes: ['fprobe', 'fprobe2'] }
   };
   function fitWeakest(s) { return FIT[s].ch.slice().sort(function (a, b) { return fitPct(a[0]) - fitPct(b[0]); })[0]; }
   function fitTotal(s) { var ch = FIT[s].ch; return Math.round(ch.reduce(function (a, c) { return a + fitPct(c[0]); }, 0) / ch.length); }
@@ -10541,12 +10602,14 @@ window.EULE = (function () {
     var rule = topicById(todayRule()).n.replace('Regel: ', ''), fSoon = D.d !== null && D.d >= 1 && D.d <= 8;
     var ruleItem = { s: 'd', d: null, title: 'Deutsch: Regel des Tages', sub: rule + ' · mit Satz-Diktat · ca. 10 Min', min: 10, done: !!L.rsheute, btn: L.rsheute ? 'Nochmal' : 'Los', topic: 'rsheute' };
     if (fSoon) bonus.push(['Regel des Tages', 'rsheute']); else items.push(ruleItem);
-    var FTXT = { akkus: ['Neu – 4. Fall (Akkusativ)', 'Wen oder was? · dem oder den? · ca. 6 Min', 6], ftab: ['Fälle-Tabelle', 'Ein Nomen durch alle 4 Fälle · ca. 6 Min', 6], faelle: ['Fälle-Mix', 'Alle 4 Fälle selbst erkennen · ca. 6 Min', 6], wnomen: ['Neu – Wortart Nomen', 'Artikel, Mehrzahl, Nomen finden · ca. 6 Min', 6], wprono: ['Neu – Pronomen', 'er, sie, es · mir oder mich? · ca. 6 Min', 6], wortart: ['Wortarten erkennen', 'Nomen, Verb, Adjektiv oder Pronomen? · ca. 5 Min', 5] };
+    var FTXT = { fstol: ['Fälle-Stolperfallen', 'Die Fehler vom Arbeitsblatt üben · ca. 6 Min', 6], akkus: ['Neu – 4. Fall (Akkusativ)', 'Wen oder was? · dem oder den? · ca. 6 Min', 6], ftab: ['Fälle-Tabelle', 'Ein Nomen durch alle 4 Fälle · ca. 6 Min', 6], faelle: ['Fälle-Mix', 'Alle 4 Fälle selbst erkennen · ca. 6 Min', 6], wnomen: ['Neu – Wortart Nomen', 'Artikel, Mehrzahl, Nomen finden · ca. 6 Min', 6], wprono: ['Neu – Pronomen', 'er, sie, es · mir oder mich? · ca. 6 Min', 6], wortart: ['Wortarten erkennen', 'Nomen, Verb, Adjektiv oder Pronomen? · ca. 5 Min', 5] };
     function fItem(t, sub) { var x = FTXT[t] || [topicById(t).n, sub, 5]; return { s: 'd', d: D.d, title: 'Deutsch: ' + x[0], sub: sub || x[1], min: x[2], done: !!L[t], btn: L[t] ? 'Nochmal' : 'Los', topic: t }; }
     if (near('d', 4)) {
       var pf = nextProbe(FIT.d.probes, dn), tpf = topicById(pf.id), wkf = fitWeakest('d');
       items.push({ s: 'd', d: D.d, title: 'Deutsch: ' + tpf.n.replace(' · ', ' – ') + (pf.again ? ' noch einmal' : ''), sub: 'Fälle, Nomen & Pronomen · ohne Tipps, mit Note · ca. 14 Min', min: 14, done: pf.done, btn: pf.done ? 'Nochmal' : 'Schreiben', topic: pf.id });
-      items.push(fItem(wkf[2], 'Sitzt erst zu ' + fitPct(wkf[0]) + ' % · ca. 5 Min')); items[items.length - 1].title = 'Deutsch: Wackliges festigen – ' + wkf[1];
+      /* 15.12.: Stolperfallen vom Arbeitsblatt jeden Tag bis zur Arbeit fest im Plan */
+      items.push(fItem('fstol'));
+      if (wkf[2] !== 'fstol') { items.push(fItem(wkf[2], 'Sitzt erst zu ' + fitPct(wkf[0]) + ' % · ca. 5 Min')); items[items.length - 1].title = 'Deutsch: Wackliges festigen – ' + wkf[1]; }
       bonus.push(['Wortarten erkennen', 'wortart'], ['Pronomen', 'wprono'], ['Nomen', 'wnomen'], ['Fälle-Mix', 'faelle'], ['Fälle-Tabelle', 'ftab']);
     } else if (fSoon) {
       /* Neu (11.12.): In der Arbeit kommen auch die Wortarten Nomen und Pronomen dran. Die neuen Kapitel zuerst, dazu der Fälle-Mix – höchstens 3 Aufgaben am Tag */
@@ -10872,7 +10935,7 @@ window.EULE = (function () {
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
     m: [['Neu: Längen mit Komma', ['lkom', 'lkkarte', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
-    d: [['Deutsch-Arbeit Do 17.12.: Fälle, Nomen & Pronomen', ['fprobe', 'fprobe2', 'wnomen', 'wprono', 'wortart', 'faelle', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
+    d: [['Deutsch-Arbeit Do 17.12.: Fälle, Nomen & Pronomen', ['fprobe', 'fprobe2', 'fstol', 'wnomen', 'wprono', 'wortart', 'faelle', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
     mu: [['Musiktest Mi 16.12.: Der Nussknacker', ['nktest', 'nkkarten', 'nkprobe1', 'nkprobe2']], ['Die Kapitel aus dem Heft', ['nkgesch', 'nkpers', 'nkball', 'nktsch', 'nkinst', 'nkstueck']], ['Noten & Pausen (letzter Test)', ['mtest', 'mprobe1', 'mprobe2', 'mprobe3', 'mprobe4', 'mkarten']], ['Themen', ['mupause', 'muteil', 'muwert', 'musilb', 'muzahl', 'muhoer']], ['Alles durcheinander', ['mumix']]],
     su: [['Für die Arbeit am Mi 9.12.: Sexualkunde', ['sxtest', 'sxkarten', 'sxprobe1', 'sxprobe2']], ['Die Kapitel', ['sxkoerper', 'sxjunge', 'sxpub', 'sxpflege', 'sxzyklus', 'sxbaby', 'sxbauch']], ['Baderegeln (Test vorbei)', ['sutest', 'sukarten', 'suprobe1', 'suprobe2', 'suank', 'suluecke', 'subade']]],
@@ -10891,7 +10954,7 @@ window.EULE = (function () {
     nomi: 'Wer oder was? Der Werfall – seit 19.11. in der Schule',
     genit: 'Wessen? Der Wesfall – neu in der Schule',
     faelle: 'Welcher Fall ist es? Alle 4 Fälle selbst erkennen',
-    akkus: 'Wen oder was? Der Wenfall – und die Falle „dem oder den?“', ftab: 'Ein Nomen durch alle 4 Fälle: der – des – dem – den', fprobe: 'Fälle, Nomen und Pronomen – ohne Tipps, mit Note', wnomen: 'Artikel, Einzahl & Mehrzahl, Geschlecht, -ung/-heit/-keit, Nomen im Satz finden', wprono: 'er, sie, es, wir, ihr – Nomen ersetzen, mir oder mich?, Pronomen finden', wortart: 'Nomen, Verb, Adjektiv oder Pronomen? Namenwort, Fürwort & Co.', fprobe2: 'Alles wie in der Arbeit, mit Note', dativ: 'Wem? Der Wemfall',
+    akkus: 'Wen oder was? Der Wenfall – und die Falle „dem oder den?“', ftab: 'Ein Nomen durch alle 4 Fälle: der – des – dem – den', fprobe: 'Fälle, Nomen und Pronomen – ohne Tipps, mit Note', wnomen: 'Artikel, Einzahl & Mehrzahl, Geschlecht, -ung/-heit/-keit, Nomen im Satz finden', wprono: 'er, sie, es, wir, ihr – Nomen ersetzen, mir oder mich?, Pronomen finden', wortart: 'Nomen, Verb, Adjektiv oder Pronomen? Namenwort, Fürwort & Co.', fprobe2: 'Alles wie in der Arbeit, mit Note', fstol: 'Die Fehler vom Arbeitsblatt: sich/haben, war/ist, Maries & des Lehrers', dativ: 'Wem? Der Wemfall',
     nktest: 'Alle Kapitel gemischt – wie im Test', nkkarten: 'Alles aus dem Heft zum Umdrehen', nkprobe1: 'Ohne Tipps, mit Note', nkprobe2: 'Alles wie im Test, mit Note',
     nkgesch: 'Fragen zum Text und was zuerst passiert', nkpers: 'Klara, Nussknacker, Mäusekönig, Prinz, Zuckerfee', nkball: 'Suite, Ballett, „ballo“ = Tanz', nktsch: 'Lebenslauf und Lückentext wie im Heft', nkinst: 'Trompete im Marsch, Celesta, Harfe', nkstueck: 'Ouvertüre, Tänze, Blumenwalzer, Dreivierteltakt',
     rsheute: 'Jeden Tag eine Regel, mit Wort- und Satz-Diktat', rg1: 'd oder t, g oder k, b oder p am Wortende', rg2: 'Silben schwingen, mm, ll, ck, tz', rg3: 'Bäume – Baum, Hände – Hand', rg4: 'Satzanfang und Nomen groß', rg5: 'Wiese, Straße, Wasser, Zahn', rg6: 'das oder dass und alles gemischt',
