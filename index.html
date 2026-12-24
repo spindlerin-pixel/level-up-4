@@ -1065,7 +1065,7 @@ body:not(.on-home) #homeView, body:not(.on-home) .hello-row { display: none !imp
   --c-d: #D6455E;  --c-d-dark: #A8304A;  --c-d-fill: #FDE4E9;
   --c-mu: #7652DB; --c-mu-dark: #5A3BB5; --c-mu-fill: #ECE6FD;
   --c-en: #2F7BE0; --c-en-dark: #1F5DB3; --c-en-fill: #E0EDFD;
-  --c-su: #D9731A; --c-su-dark: #A9560F; --c-su-fill: #FDEBD8;
+  --c-re: #B0379A; --c-re-dark: #86277A; --c-re-fill: #FBE4F6; --c-su: #D9731A; --c-su-dark: #A9560F; --c-su-fill: #FDEBD8;
   --deu: #C23A53; --deu-fill: #FDE4E9;
   --mus: #6A45CF; --mus-fill: #ECE6FD;
   --eng: #2468C4; --eng-fill: #E0EDFD;
@@ -1084,7 +1084,7 @@ body:not(.on-home) #homeView, body:not(.on-home) .hello-row { display: none !imp
     --c-d: #FF8FA3;  --c-d-dark: #C9566C;  --c-d-fill: #47202C;
     --c-mu: #A98BFF; --c-mu-dark: #7A5CD6; --c-mu-fill: #2C2450;
     --c-en: #7DB4FF; --c-en-dark: #4A82D4; --c-en-fill: #1B2F50;
-    --c-su: #FFB36B; --c-su-dark: #C9803F; --c-su-fill: #4A2E17;
+    --c-re: #F29BE0; --c-re-dark: #B862A6; --c-re-fill: #46203F; --c-su: #FFB36B; --c-su-dark: #C9803F; --c-su-fill: #4A2E17;
     --deu: #FF9AAE; --deu-fill: #47202C; --mus: #C2A8FF; --mus-fill: #2C2450; --eng: #8CBDFF; --eng-fill: #1B2F50;
     --good: #6FDCA3; --good-fill: #163A29; --bad-fill: #48291D; --tip-fill: #3F3719; --muted-fill: #283049;
     color-scheme: dark;
@@ -1099,7 +1099,7 @@ body:not(.on-home) #homeView, body:not(.on-home) .hello-row { display: none !imp
   --c-d: #FF8FA3;  --c-d-dark: #C9566C;  --c-d-fill: #47202C;
   --c-mu: #A98BFF; --c-mu-dark: #7A5CD6; --c-mu-fill: #2C2450;
   --c-en: #7DB4FF; --c-en-dark: #4A82D4; --c-en-fill: #1B2F50;
-  --c-su: #FFB36B; --c-su-dark: #C9803F; --c-su-fill: #4A2E17;
+  --c-re: #F29BE0; --c-re-dark: #B862A6; --c-re-fill: #46203F; --c-su: #FFB36B; --c-su-dark: #C9803F; --c-su-fill: #4A2E17;
   --deu: #FF9AAE; --deu-fill: #47202C; --mus: #C2A8FF; --mus-fill: #2C2450; --eng: #8CBDFF; --eng-fill: #1B2F50;
   --good: #6FDCA3; --good-fill: #163A29; --bad-fill: #48291D; --tip-fill: #3F3719; --muted-fill: #283049;
   color-scheme: dark;
@@ -1112,6 +1112,32 @@ body.deu { --primary: var(--c-d); --primary-dark: var(--c-d-dark); --primary-fil
 body.mus { --primary: var(--c-mu); --primary-dark: var(--c-mu-dark); --primary-fill: var(--c-mu-fill); --focus: var(--c-mu); }
 body.eng { --primary: var(--c-en); --primary-dark: var(--c-en-dark); --primary-fill: var(--c-en-fill); --focus: var(--c-en); }
 body.sach { --primary: var(--c-su); --primary-dark: var(--c-su-dark); --primary-fill: var(--c-su-fill); --focus: var(--c-su); }
+body.reli { --primary: var(--c-re); --primary-dark: var(--c-re-dark); --primary-fill: var(--c-re-fill); --focus: var(--c-re); }
+.ka.re { --kc: rgba(242,155,224,0.85); --kt: #F8C9EE; }
+.hsub.re { --sc: var(--c-re); --sd: var(--c-re-dark); --sf: var(--c-re-fill); }
+.wd-dots i.re { background: var(--c-re); }
+.plan-item.re { --pc: var(--c-re); }
+.fit-card.re { --fc: var(--c-re); }
+.subj[data-s="re"][aria-pressed="true"] { background: var(--c-re); color: #FFFFFF; box-shadow: 0 4px 0 var(--c-re-dark); }
+.subj[aria-pressed="true"] .ic-re { fill: rgba(255, 255, 255, 0.95); }
+.ic-re { fill: var(--c-re); }
+.fach-head.re { --sf: var(--c-re-fill); }
+.tag.re { background: var(--c-re-fill); }
+.mo-weg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mo-weg button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border: 2.5px solid var(--hair); border-radius: 18px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.2; cursor: pointer; }
+.mo-weg b { font-size: .95rem; } .mo-weg small { color: var(--ink-soft); font-size: .8rem; }
+.mo-weg .mw-i { font-size: 2rem; filter: grayscale(1); opacity: .55; }
+.mo-weg .on .mw-i, .mo-weg .now .mw-i { filter: none; opacity: 1; }
+.mo-weg .on button { border-color: var(--c-re); background: var(--c-re-fill); } .mo-weg .now button { border: 2.5px dashed var(--c-re); }
+.mo-ov { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--paper, #F4F5FA); color: var(--ink); padding: 18px 16px 40px; -webkit-overflow-scrolling: touch; }
+.mo-in { max-width: 640px; margin: 0 auto; line-height: 1.5; } .mo-in h2 { margin: 0 0 10px; font-size: 1.5rem; }
+.mo-eb { margin: 14px 0 2px; font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+.mo-box { background: var(--surface); border-radius: 18px; padding: 14px 16px; margin: 0 0 12px; border: 2px solid var(--c-re-fill); } .mo-box ul { margin: 6px 0 0; padding-left: 20px; } .mo-box li { margin: 4px 0; }
+.mo-set { display: block; width: 100%; margin: 0 0 10px; padding: 14px; text-align: left; }
+.mo-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; } .mo-pairs > div { display: flex; flex-direction: column; gap: 10px; }
+.mo-card { flex: 1 0 auto; min-height: 64px; padding: 8px 10px; border: 2.5px solid var(--edge); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.25; cursor: pointer; }
+.mo-card.sel { border-color: var(--c-re); background: var(--c-re-fill); } .mo-card.ok { border-color: var(--good); background: var(--good-fill); } .mo-card.err { border-color: var(--bad); background: var(--bad-fill); }
+.mo-big { font-size: 1.9rem; }
 .ka.su { --kc: rgba(255,179,107,0.85); --kt: #FFD1A3; }
 .hsub.su { --sc: var(--c-su); --sd: var(--c-su-dark); --sf: var(--c-su-fill); }
 .wd-dots i.su { background: var(--c-su); }
@@ -1606,7 +1632,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
     <section class="week" aria-label="Deine Lern-Woche">
       <h2 id="weekTitle">Deine Lern-Woche</h2>
       <div class="week-row" id="weekRow"></div>
-      <p class="week-legend">Jeder Punkt ist ein Fach, in dem du an dem Tag geübt hast: Mathe, Deutsch, Musik, Englisch.</p>
+      <p class="week-legend">Jeder Punkt ist ein Fach, in dem du an dem Tag geübt hast: Mathe, Deutsch, Religion, Musik, Englisch.</p>
     </section>
   </section>
 
@@ -1631,6 +1657,8 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-en" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><text x="12" y="13.6" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">EN</text></svg>Englisch</button>
     <button type="button" class="subj" data-s="su" id="subjSu" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ic-su" cx="12" cy="12" r="10"></circle><path d="M5 14c2 -2 3.5 -2 5 0s3.5 2 5 0 3 -2 4 -1M5 9.5c2 -2 3.5 -2 5 0s3.5 2 5 0 3 -2 4 -1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>Sachunterricht</button>
+    <button type="button" class="subj" data-s="re" id="subjRe" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ic-re" cx="12" cy="12" r="10"></circle><path d="M12 6v12M8 10h8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg>Religion</button>
   </div>
   <section class="pick" aria-labelledby="pickTitle">
     <h2 class="pick-title" id="pickTitle">Was möchtest du üben?</h2>
@@ -1693,7 +1721,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
   <section class="routv" id="routView" hidden aria-label="Geschichten schreiben"></section>
 
   <details class="levels" id="xpBookBox">
-    <summary><span class="lv-title">Fini erklärt</span><span class="lv-sum">Bilder zu Mathe, Deutsch, Sachunterricht, Musik und Englisch</span></summary>
+    <summary><span class="lv-title">Fini erklärt</span><span class="lv-sum">Bilder zu Mathe, Deutsch, Religion, Sachunterricht, Musik und Englisch</span></summary>
     <div class="lv-body" id="xpBook"></div>
   </details>
 
@@ -1736,6 +1764,7 @@ body.on-home #routView, body.on-fach #routView { display: none !important; }
       <div>
         <p class="lv-legend" style="margin-bottom:6px">Was geübt wird, passend zum Teilrahmenplan Grundschule Rheinland-Pfalz:</p>
         <ul class="rlp">
+          <li><b>Religion: Mose (Test am ersten Schultag, Mo 11.01.2027, nach den Arbeitsblättern):</b> Ägypten zur Zeit Mose, Sklavenarbeit, Kind im Weidenkorb, Prinz oder Israelit, Flucht nach Midian, brennender Dornbusch, Auftrag und Zweifel, Plagen, Passahfest. Jedes Kapitel hat drei Stufen: ankreuzen, Lücken und kurze Antworten, selbst schreiben.</li>
           <li><b>Größen und Messen:</b> Geld, Zeit (Uhrzeit, Zeitspannen, Zeiteinheiten), Längen und Gewichte umwandeln, Kommaschreibweise.</li>
           <li><b>Längen mit Kommaschreibweise (neu, Dez. 2026):</b> km/m (3 Stellen), m/cm (2 Stellen), cm/mm (1 Stelle) umwandeln, gemischte Schreibweise (3 m 5 cm = 3,05 m) mit Platzhalter-Null, Längen vergleichen, Sachaufgaben (Weitsprung, Wanderweg, Band). Dazu wie im Arbeitsblatt: ½ km und ¼ km, Aschenbahn (Runden ↔ m), zu vollen km ergänzen, gleiche Längen finden, große m-Zahlen (156 345 m = 156,345 km). Neu: Radwanderkarte aus dem Mathebuch (S. 65, Aufg. 2) – Wege über mehrere Orte zusammenrechnen, in km und m. Im Tagesplan bis zu den Weihnachtsferien.</li>
           <li><b>Deutsch-Arbeit Do 17.12.: Wortarten Nomen und Pronomen (neu):</b> Nomen erkennen (Artikelprobe, auch Nomen, die man nicht anfassen kann), Artikel und Geschlecht, Einzahl/Mehrzahl, Nomen mit -ung, -heit, -keit, -nis bilden; Pronomen (Fürwörter) ich, du, er, sie, es, wir, ihr, sie finden, Nomen durch Pronomen ersetzen (auch die Falle „das Mädchen → es“), Pronomen in den Fällen (mir oder mich?), Wortarten unterscheiden (Nomen, Verb, Adjektiv, Pronomen). Die Probearbeiten mit Note mischen jetzt Fälle, Nomen und Pronomen.</li>
@@ -6359,6 +6388,238 @@ window.EULE = (function () {
   ['nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'].forEach(function (k) { GEN[k] = nkGen(k); });
   GEN.nkh = genNkh;
 
+
+  /* =========== Evangelische Religion: Mose (Test am 1. Schultag nach den Weihnachtsferien, Mo 11.1.2027) – nach den Arbeitsblättern =========== */
+  var MO_FAKT = {
+    a_pharao: 'Der Pharao war der König in Ägypten. Das ägyptische Volk verehrte ihn als lebenden Gott.',
+    a_pyr: 'Pyramiden haben eine quadratische Grundfläche. Sie waren Grabstätten für verstorbene Pharaonen und ihre Frauen.',
+    a_schatz: 'In den Grabkammern der Pyramiden lagen häufig Schmuckstücke und Schätze.',
+    a_aufs: 'Viele Ägypter hatten Angst vor dem mächtigen Pharao. Einige arbeiteten als Aufseher auf den Baustellen und kontrollierten die Arbeit der Sklaven – oft mit viel Gewalt.',
+    a_skl: 'Viele Israeliten lebten in Ägypten und mussten als Sklaven arbeiten. Sie bauten zum Beispiel Pyramiden oder neue Paläste.',
+    a_gef: 'Die versklavten Israeliten fühlten sich schwach, durstig, überhitzt, ängstlich und traurig. Sie dachten: Wie kommen wir hier raus?',
+    k_korb: 'Moses Mutter setzte ihr Baby in einem Körbchen auf dem Nil aus.',
+    k_angst: 'Moses Mutter hatte Angst: Ihr Kind könnte ertrinken, der Korb könnte umkippen oder jemand könnte ihm etwas tun. Sie hoffte, dass es gerettet wird.',
+    k_palast: 'Mose wuchs im Königspalast des Pharao auf und wurde wie ein Prinz erzogen.',
+    k_lernt: 'Mose lernte im Palast Ägyptisch, Bogenschießen, Reiten und vieles mehr.',
+    k_zwei: 'Mose verstand auch die Sprache der Israeliten und besuchte sie auf den Baustellen. Er war zwischen zwei Welten hin- und hergerissen: Prinz oder Israelit?',
+    k_lprinz: 'Leben als Prinz: Diener, Wettspiele, schöne Gewänder, reichlich zu essen, Bogenschießen, freier Mann.',
+    k_lisr: 'Leben als Israelit: harte Arbeit, wenig zu essen, Angst, einfache Kleidung, Sklave.',
+    f_tat: 'Mose erschlug einen Aufseher, weil er den Israeliten helfen wollte.',
+    f_flucht: 'Mose musste aus Ägypten fliehen. Sein Weg führte ihn nach Midian.',
+    f_sorge: 'Moses Sorgen auf der Flucht: Finden sie mich? Werde ich getötet? Wo bekomme ich Essen und Trinken? War das richtig, was ich getan habe?',
+    d_busch: 'Gott erschien Mose in einem brennenden Dornbusch und sprach mit ihm.',
+    d_auftrag: 'Gottes Auftrag: Mose soll nach Ägypten zurückgehen, vom Pharao die Freilassung fordern und die Israeliten aus Ägypten herausführen.',
+    d_zweifel: 'Mose zweifelte und brachte Einwände vor: Wer bin ich? Was soll ich sagen? Sie werden mir nicht glauben. Ich kann nicht gut reden. Schick einen anderen!',
+    d_mit: 'Mose fragte: Wer bin ich, dass ich die Israeliten herausführen könnte? Gott antwortete: Ich bin mit dir, ich habe dich gesandt.',
+    d_name: 'Mose fragte: Was soll ich sagen, wer mich gesandt hat? Gott antwortete: Ich bin der „Ich-bin-da“.',
+    d_reden: 'Mose sagte: Ich bin keiner, der gut reden kann. Gott antwortete: Ich bin mit dir und sage dir, was du reden sollst.',
+    d_aaron: 'Mose bat: Schicke doch einen anderen! Gott antwortete: Aaron, dein Bruder, wird dir helfen und zum Volk reden.',
+    d_bild: 'So beschreiben Kinder Gott: wie ein Licht im Dunkeln, wie ein guter Vater, wie ein Freund, der immer zu uns steht, einer, der immer da ist und immer verzeiht.',
+    p_warum: 'Gott sandte die Plagen, damit der Pharao die Israeliten endlich freilässt.',
+    p_nein: 'Gott sandte neun Plagen. Trotzdem ließ der Pharao die Israeliten nicht ziehen. Sie mussten weiter hart arbeiten.',
+    p_neun: 'Die neun Plagen: Nilwasser zu Blut, Frösche, Stechmücken, Ungeziefer, Viehseuche, Eitergeschwüre, Hagel, Heuschrecken, Finsternis.',
+    p_zehn: 'Die letzte, zehnte Plage war der Tod der Erstgeborenen.',
+    s_fest: 'Das Passahfest erinnert an die Nacht, in der die Israeliten Ägypten verlassen durften. Im Judentum wird es noch heute gefeiert.',
+    s_essen: 'Das Passahfest beginnt mit einem gemeinsamen Essen. Alle Lebensmittel haben eine Bedeutung.',
+    s_mazze: 'Mazze ist ein dünnes Brot. Beim Auszug aus Ägypten war wenig Zeit, deshalb konnte kein Brot mit Sauerteig gebacken werden.',
+    s_peter: 'Petersilie ist grün und steht für die Hoffnung auf Freiheit.',
+    s_salz: 'Salzwasser erinnert an die Tränen, die das Volk Israel in Ägypten vergossen hat.',
+    s_kraut: 'Bittere Kräuter erinnern an das anstrengende Leben als Sklaven in Ägypten.',
+    s_brei: 'Brauner Brei erinnert an die Lehmziegel, die die Israeliten herstellen mussten.',
+    w_weg: 'Moses Weg: Sklaverei in Ägypten → Korb im Nil → Prinz im Palast → Aufseher erschlagen → Flucht nach Midian → brennender Dornbusch → Plagen → Auszug aus Ägypten.'
+  };
+  Object.keys(MO_FAKT).forEach(function (k) { SX_FAKT[k] = MO_FAKT[k]; });
+  var MO_ESSEN = [['Mazze', 'Es war nur wenig Zeit – kein Brot mit Sauerteig', 's_mazze', '🫓'], ['Petersilie', 'Hoffnung auf Freiheit', 's_peter', '🌿'], ['Salzwasser', 'die Tränen des Volkes Israel', 's_salz', '💧'], ['Bittere Kräuter', 'das anstrengende Leben als Sklaven', 's_kraut', '🥬'], ['Brauner Brei', 'die Lehmziegel', 's_brei', '🥣']];
+  var MO_EIN = [['Wer bin ich, dass ich die Israeliten aus Ägypten herausführen könnte?', 'Ich bin mit dir, ich habe dich gesandt.', 'd_mit'], ['Was soll ich sagen, wer mich gesandt hat?', 'Ich bin der „Ich-bin-da“.', 'd_name'], ['Ich bin keiner, der gut reden kann.', 'Ich bin mit dir und sage dir, was du reden sollst.', 'd_reden'], ['Schicke doch einen anderen, Herr!', 'Aaron, dein Bruder, wird dir helfen und zum Volk reden.', 'd_aaron']];
+  var MO_LEBEN = [['Diener haben', 1], ['Wettspiele', 1], ['schöne Gewänder', 1], ['reichlich zu essen', 1], ['Bogenschießen', 1], ['ein freier Mann sein', 1], ['harte Arbeit', 0], ['wenig zu essen', 0], ['Angst', 0], ['einfache Kleidung', 0], ['Sklave sein', 0]];
+  var MO_PLAGE = [['Nilwasser zu Blut', '🌊🩸', ['Nilwasser zu Blut', 'Wasser zu Blut', 'Blut']], ['Frösche', '🐸🐸', ['Frösche']], ['Stechmücken', '🦟🦟', ['Stechmücken', 'Mücken']], ['Ungeziefer', '🪰🪳', ['Ungeziefer']], ['Viehseuche', '🐄🤒', ['Viehseuche', 'Viehseuchen']], ['Eitergeschwüre', '✋🔴', ['Eitergeschwüre', 'Geschwüre']], ['Hagel', '🌨️🧊', ['Hagel']], ['Heuschrecken', '🦗🌾', ['Heuschrecken', 'Heuschrecke']], ['Finsternis', '🌑🏠', ['Finsternis', 'Dunkelheit']]];
+  var MO_WEG = [['⛓️ Sklaverei', 'Die Israeliten sind Sklaven in Ägypten'], ['🧺 Korb im Nil', 'Moses Mutter legt ihr Baby in ein Körbchen'], ['👑 Prinz im Palast', 'Mose wächst beim Pharao auf'], ['⚔️ Aufseher erschlagen', 'Mose will den Israeliten helfen'], ['🏃 Flucht nach Midian', 'Mose muss fliehen'], ['🔥 Dornbusch', 'Gott spricht mit Mose'], ['🐸 Plagen', 'Der Pharao will das Volk nicht ziehen lassen'], ['🌅 Auszug', 'Die Israeliten verlassen Ägypten']];
+  /* f: m/k/t/g/o wie in den anderen Kapiteln. L (statt o) = längerer Text in ganzen Sätzen. */
+  var MO_LANG = /( \S+){15}/, MO_ICH = / (ich|mich|mir|mein\w*) /, MO_FUEHL = /angst|ae?ngst|furcht|fue?rcht|traur|schlecht|schuld|sorg|allein|einsam|verzweif|wue?tend|wut|unsicher|bereu|erleich|nervoe?s|panik|mue?d|erschoe?pf|hoff/;
+  var MO = {
+    moa: [
+      { f: 'm', r: 'a_pharao', q: 'Wer war der Pharao?', a: 'der König in Ägypten', w: ['der Anführer der Israeliten', 'ein Aufseher auf der Baustelle', 'der Bruder von Mose'] },
+      { f: 'm', r: 'a_pharao', q: 'Wie verehrte das ägyptische Volk den Pharao?', a: 'als lebenden Gott', w: ['als besten Freund', 'als berühmten Baumeister', 'als weisen Lehrer'] },
+      { f: 'm', r: 'a_pyr', q: 'Wozu wurden die Pyramiden gebaut?', a: 'als Grabstätten für verstorbene Pharaonen und ihre Frauen', w: ['als Wohnhäuser für die Israeliten', 'als Schulen für die Prinzen', 'als Lagerhäuser für das Getreide'] },
+      { f: 'm', r: 'a_pyr', q: 'Welche Form hat die Grundfläche einer Pyramide?', a: 'ein Quadrat', w: ['ein Kreis', 'ein Dreieck', 'ein Sechseck'] },
+      { f: 'm', r: 'a_schatz', q: 'Was lag häufig in den Grabkammern?', a: 'Schmuckstücke und Schätze', w: ['Werkzeuge der Sklaven', 'Essen für die Aufseher', 'Körbe aus Weiden'] },
+      { f: 'm', r: 'a_aufs', q: 'Was war die Aufgabe der Aufseher?', a: 'die Arbeit der Sklaven kontrollieren', w: ['die Israeliten befreien', 'dem Pharao Essen kochen', 'die Schätze verkaufen'] },
+      { f: 'm', r: 'a_skl', q: 'Als was mussten die Israeliten in Ägypten arbeiten?', a: 'als Sklaven', w: ['als Aufseher', 'als Priester', 'als Diener im Tempel'] },
+      { f: 'k', r: ['a_skl'], q: 'Was stimmt über die Israeliten in Ägypten?', o: [['Sie mussten hart arbeiten.', 1], ['Sie bauten Pyramiden oder neue Paläste.', 1], ['Sie waren Sklaven.', 1], ['Sie durften jederzeit nach Hause gehen.', 0]] },
+      { f: 'k', r: ['a_gef'], q: 'Wie fühlten sich die versklavten Israeliten?', o: [['schwach', 1], ['ängstlich', 1], ['durstig und überhitzt', 1], ['traurig', 1], ['fröhlich und ausgeruht', 0]] },
+      { f: 'k', r: ['a_pyr', 'a_schatz'], q: 'Was stimmt über die Pyramiden?', o: [['Ihre Grundfläche ist quadratisch.', 1], ['Dort wurden Pharaonen begraben.', 1], ['In den Grabkammern lagen oft Schätze.', 1], ['Dort wohnten die Israeliten.', 0]] },
+      { f: 't', r: 'a_aufs', s: 'Viele Ägypter hatten Angst vor dem mächtigen Pharao.', ok: 1 },
+      { f: 't', r: 'a_aufs', s: 'Auf den Baustellen gab es keine Gewalt.', ok: 0 },
+      { f: 't', r: 'a_pharao', s: 'Der Pharao war ein Sklave.', ok: 0 },
+      { f: 'g', r: 'a_pharao', s: 'Der König in Ägypten hieß ___.', a: ['Pharao'], tip: 'Das Wort beginnt mit Ph …' },
+      { f: 'g', r: 'a_skl', s: 'Die Israeliten mussten in Ägypten als ___ arbeiten.', a: ['Sklaven', 'Sklave'], tip: 'Sie waren nicht frei. Das Wort beginnt mit Skl …' },
+      { f: 'g', r: 'a_aufs', s: 'Die ___ kontrollierten die Arbeit auf den Baustellen.', a: ['Aufseher'], tip: 'Sie passten auf: Auf…' },
+      { f: 'g', r: 'a_pyr', s: 'Verstorbene Pharaonen wurden in ___ begraben.', a: ['Pyramiden', 'Pyramide'], tip: 'Ein riesiges, spitzes Bauwerk.' },
+      { f: 'o', r: 'a_pharao', q: 'Wer war der Pharao?', a: 'Der Pharao war der König in Ägypten. Das Volk verehrte ihn als lebenden Gott.', kp: [['König (von Ägypten)', /koe?nig|herrsch/], ['wurde als Gott verehrt', / got+/]] },
+      { f: 'o', r: 'a_pyr', q: 'Was weißt du über die Pyramiden?', need: 2, a: 'Pyramiden haben eine quadratische Grundfläche. Sie waren Grabstätten für Pharaonen und ihre Frauen. In den Grabkammern lagen Schmuck und Schätze.', kp: [['quadratische Grundfläche', /quadrat|vierec/], ['Gräber für Pharaonen und ihre Frauen', /grab|grae?b|begrab|tot|verstorb|gestorb/], ['Schmuck und Schätze', /schmuck|schae?tz|schatz|gold/]] },
+      { f: 'o', r: 'a_aufs', q: 'Was machten die Aufseher auf den Baustellen?', a: 'Die Aufseher kontrollierten die Arbeit der Sklaven. Dabei gab es viel Gewalt.', kp: [['kontrollierten die Arbeit der Sklaven', /kontrol|aufpass|aufgepass|pass\w* .*auf|bewach|ue?berwach|antreib|trieb/], ['mit Gewalt', /gewalt|schlag|schlae?g|schlug|peitsch|schlim/]] },
+      { f: 'o', r: 'a_gef', q: 'Wie fühlten sich die versklavten Israeliten?', need: 3, a: 'Sie fühlten sich schwach, durstig, überhitzt, ängstlich und traurig.', kp: [['schwach, müde', /schwach|mue?d|erschoe?pf|kraft|kaput/], ['durstig, hungrig', /durst|hung/], ['überhitzt', /hitz|heis/], ['ängstlich', /angst|aengst|engst|furcht/], ['traurig, verzweifelt', /traur|verzweif|hoffnungslos|unglue?c|wue?tend|wut/]] },
+      { f: 'o', r: 'a_skl', q: 'Was mussten die Israeliten in Ägypten tun?', a: 'Die Israeliten mussten als Sklaven hart arbeiten. Sie bauten Pyramiden und Paläste.', kp: [['als Sklaven hart arbeiten', /sklav|arbeit/], ['Pyramiden oder Paläste bauen', /pi?y?ramid|palast|palae?st|bau/]] }
+    ],
+    mob: [
+      { f: 'm', r: 'k_korb', q: 'Wohin legte Moses Mutter ihr Baby?', a: 'in ein Körbchen auf dem Nil', w: ['in eine Höhle in der Wüste', 'in eine Pyramide', 'in ein Boot auf dem Meer'] },
+      { f: 'm', r: 'k_korb', q: 'Wie heißt der Fluss, auf dem das Körbchen schwamm?', a: 'der Nil', w: ['der Jordan', 'der Rhein', 'der Euphrat'] },
+      { f: 'm', r: 'k_palast', q: 'Wo wuchs Mose auf?', a: 'im Königspalast des Pharao', w: ['auf einer Baustelle', 'in Midian bei den Hirten', 'bei seinem Bruder Aaron'] },
+      { f: 'm', r: 'k_palast', q: 'Wie wurde Mose erzogen?', a: 'wie ein Prinz', w: ['wie ein Sklave', 'wie ein Aufseher', 'wie ein Priester'] },
+      { f: 'm', r: 'k_zwei', q: 'Warum war Mose hin- und hergerissen?', a: 'Er lebte wie ein Prinz, gehörte aber zu den Israeliten.', w: ['Er wollte lieber Aufseher werden.', 'Er konnte sich nicht entscheiden, was er anzieht.', 'Er verstand die Sprache der Ägypter nicht.'] },
+      { f: 'k', r: ['k_lernt'], q: 'Was lernte Mose im Palast?', o: [['Ägyptisch', 1], ['Bogenschießen', 1], ['Reiten', 1], ['Lehmziegel herstellen', 0]] },
+      { f: 'k', r: ['k_angst'], q: 'Welche Gedanken könnte Moses Mutter gehabt haben?', o: [['Hoffentlich ertrinkt mein Kind nicht.', 1], ['Hoffentlich kommt kein Unwetter.', 1], ['Hoffentlich findet ihn jemand, der gut zu ihm ist.', 1], ['Mir ist egal, was passiert.', 0]] },
+      { f: 'k', r: ['k_lprinz'], q: 'Was gehört zum <b>Leben als Prinz</b>?', o: [['Diener haben', 1], ['schöne Gewänder', 1], ['reichlich zu essen', 1], ['harte Arbeit', 0], ['Angst', 0]] },
+      { f: 'leben' }, { f: 'leben' }, { f: 'leben' },
+      { f: 't', r: 'k_zwei', s: 'Mose besuchte die Israeliten immer wieder auf den Baustellen.', ok: 1 },
+      { f: 't', r: 'k_zwei', s: 'Mose konnte die Sprache der Israeliten nicht verstehen.', ok: 0 },
+      { f: 'g', r: 'k_korb', s: 'Moses Mutter setzte ihr Baby in einem Körbchen auf dem ___ aus.', a: ['Nil'], tip: 'So heißt der große Fluss in Ägypten. Er hat nur drei Buchstaben.' },
+      { f: 'g', r: 'k_palast', s: 'Mose wurde im Palast erzogen wie ein ___.', a: ['Prinz', 'Prinzen'], tip: 'So nennt man den Sohn eines Königs.' },
+      { f: 'g', r: 'k_lernt', s: 'Mose lernte Ägyptisch, Reiten und ___.', a: ['Bogenschießen', 'Bogenschiessen'], tip: 'Dazu braucht man Pfeil und Bogen.' },
+      { f: 'o', r: 'k_korb', q: 'Was machte Moses Mutter mit ihrem Baby?', a: 'Moses Mutter legte ihr Baby in ein Körbchen und setzte es auf dem Nil aus.', kp: [['in ein Körbchen gelegt', /korb|koe?rb/], ['auf dem Nil ausgesetzt', / nil|flus|wasser/]] },
+      { f: 'o', r: 'k_angst', q: 'Was dachte und fühlte Moses Mutter?', need: 2, a: 'Sie hatte große Angst und war traurig. Ihr Kind könnte ertrinken oder jemand könnte ihm etwas tun. Sie hoffte, dass es gerettet wird.', kp: [['Angst, Traurigkeit', /angst|aengst|engst|traur|sorg|wein/], ['Das Kind könnte ertrinken, der Korb umkippen', /ertrink|untergeh|umkip|umkib|kipp|welle|unwet|sturm|fae?ll|fall/], ['Jemand könnte ihm etwas tun', /mis+handel|boe?se|toe?t|weh|wehtun|umbring/], ['Hoffnung, dass es gerettet wird', /hof+|ret+|find|gut geht|ue?berleb/]] },
+      { f: 'o', r: 'k_lernt', q: 'Was lernte Mose im Palast?', need: 2, a: 'Mose lernte Ägyptisch, Bogenschießen und Reiten.', kp: [['Ägyptisch', /ae?gypt|egypt|ae?gipt|egipt/], ['Bogenschießen', /bogen|schies/], ['Reiten', /reit|pferd/]] },
+      { f: 'o', r: 'k_zwei', q: 'Mose – Prinz oder Israelit? Warum war das für ihn schwierig?', a: 'Mose lebte wie ein Prinz im Palast, aber er gehörte zu den Israeliten. Er sah, wie schlecht es ihnen ging.', kp: [['lebte als Prinz im Palast', /prinz|palast|pharao|reich/], ['gehörte zu den Israeliten', /isra|sklav|volk|famil/]] },
+      { f: 'o', r: 'k_lprinz', q: 'Wie lebte Mose als Prinz?', need: 3, a: 'Als Prinz hatte er Diener, schöne Gewänder und reichlich zu essen. Er war ein freier Mann und machte Wettspiele und Bogenschießen.', kp: [['Diener', /diener/], ['schöne Gewänder', /gewand|gewae?nd|kleid|anzieh/], ['reichlich zu essen', /es+en|satt/], ['freier Mann', /frei/], ['Wettspiele, Bogenschießen', /wet+|spiel|bogen|schies/]] },
+      { f: 'o', r: 'k_lisr', q: 'Wie lebten die Israeliten in Ägypten?', need: 3, a: 'Die Israeliten waren Sklaven. Sie hatten harte Arbeit, wenig zu essen, einfache Kleidung und Angst.', kp: [['als Sklaven', /sklav/], ['harte Arbeit', /arbeit/], ['wenig zu essen', /es+en|hung/], ['einfache Kleidung', /kleid|anzieh/], ['Angst', /angst|aengst|engst/]] }
+    ],
+    moc: [
+      { f: 'm', r: 'f_tat', q: 'Was tat Mose, um den Israeliten zu helfen?', a: 'Er erschlug einen Aufseher.', w: ['Er baute ihnen ein Boot.', 'Er schenkte ihnen Schätze.', 'Er versteckte sie im Palast.'] },
+      { f: 'm', r: 'f_tat', q: 'Warum erschlug Mose den Aufseher?', a: 'weil er den Israeliten helfen wollte', w: ['weil der Pharao es befohlen hatte', 'weil er selbst Aufseher werden wollte', 'weil Aaron ihn darum gebeten hatte'] },
+      { f: 'm', r: 'f_flucht', q: 'Was musste Mose danach tun?', a: 'Er musste aus Ägypten fliehen.', w: ['Er musste Sklave werden.', 'Er musste eine Pyramide bauen.', 'Er wurde der neue Pharao.'] },
+      { f: 'm', r: 'f_flucht', q: 'Wohin floh Mose?', a: 'nach Midian', w: ['nach Rom', 'in den Palast', 'nach Bethlehem'] },
+      { f: 'k', r: ['f_sorge'], q: 'Welche Sorgen hatte Mose auf der Flucht?', o: [['Sie könnten mich finden und töten.', 1], ['Wo soll ich Essen und Trinken finden?', 1], ['War das richtig, was ich getan habe?', 1], ['Wann beginnt mein Reitunterricht?', 0]] },
+      { f: 'k', r: ['f_tat', 'f_flucht'], q: 'Was stimmt?', o: [['Mose wollte den Israeliten helfen.', 1], ['Mose musste nach Midian fliehen.', 1], ['Der Pharao freute sich über Moses Tat.', 0]] },
+      { f: 't', r: 'f_flucht', s: 'Mose floh nach Midian.', ok: 1 }, { f: 't', r: 'f_tat', s: 'Mose erschlug den Pharao.', ok: 0 }, { f: 't', r: 'f_sorge', s: 'Auf der Flucht hatte Mose Angst.', ok: 1 },
+      { f: 'g', r: 'f_flucht', s: 'Mose musste aus Ägypten nach ___ fliehen.', a: ['Midian'], tip: 'Das Land beginnt mit Mi …' },
+      { f: 'g', r: 'f_tat', s: 'Mose erschlug einen ___, um den Israeliten zu helfen.', a: ['Aufseher'], tip: 'Er kontrollierte die Sklaven auf der Baustelle.' },
+      { f: 'o', r: 'f_tat', q: 'Warum musste Mose aus Ägypten fliehen?', a: 'Mose hatte einen Aufseher erschlagen, weil er den Israeliten helfen wollte.', kp: [['hatte einen Aufseher erschlagen', /erschl|toe?t|umgebracht|umbr|aufseh/], ['wollte den Israeliten helfen', /helf|half|hilf|beschue?tz|isra|sklav/]] },
+      { f: 'o', r: 'f_sorge', q: 'Welche Sorgen und Ängste hatte Mose auf der Flucht?', need: 2, a: 'Mose hatte Angst, dass sie ihn finden und töten. Er fragte sich, wo er Essen und Trinken findet und ob seine Tat richtig war.', kp: [['gefunden, geschlagen oder getötet werden', /find|gefund|erwisch|fang|toe?t|schlag|umbring|straf/], ['Essen und Trinken finden', /es+en|trink|wasser|hung|durst|schlaf|wohn/], ['War die Tat richtig?', /richtig|falsch|gute idee|tolle idee|schuld|bereu|gewissen/]] },
+      { f: 'o', r: 'f_flucht', q: 'Wohin floh Mose, und woher kam er?', a: 'Mose floh aus Ägypten nach Midian.', kp: [['nach Midian', /mid+i?an/], ['aus Ägypten', /ae?gypt|egypt|ae?gipt|egipt|palast/]] }
+    ],
+    mod: [
+      { f: 'm', r: 'd_busch', q: 'Wo erschien Gott Mose?', a: 'in einem brennenden Dornbusch', w: ['in einer Pyramide', 'in einem Traum im Palast', 'auf einem Schiff'] },
+      { f: 'm', r: 'd_auftrag', q: 'Welchen Auftrag bekam Mose von Gott?', a: 'Er soll die Israeliten aus Ägypten herausführen.', w: ['Er soll eine neue Pyramide bauen.', 'Er soll der neue Pharao werden.', 'Er soll in Midian bleiben.'] },
+      { f: 'm', r: 'd_name', q: 'Wie nennt sich Gott, als Mose nach seinem Namen fragt?', a: 'Ich bin der „Ich-bin-da“.', w: ['Ich bin der Pharao.', 'Ich bin der „Ich-war-da“.', 'Ich bin der König von Midian.'] },
+      { f: 'm', r: 'd_aaron', q: 'Wer soll Mose beim Reden helfen?', a: 'sein Bruder Aaron', w: ['seine Mutter', 'der Pharao', 'ein Aufseher'] },
+      { f: 'ein' }, { f: 'ein' }, { f: 'ein' }, { f: 'wers' }, { f: 'wers' },
+      { f: 'k', r: ['d_zweifel'], q: 'Welche Einwände brachte Mose vor?', o: [['Sie werden mir nicht glauben und nicht auf mich hören.', 1], ['Ich bin keiner, der gut reden kann.', 1], ['Schicke doch einen anderen, Herr!', 1], ['Ich bin mit dir, ich habe dich gesandt.', 0]] },
+      { f: 'k', r: ['d_bild'], q: 'Wie beschreiben die Kinder auf dem Arbeitsblatt Gott?', o: [['wie ein Licht im Dunkeln', 1], ['wie ein Freund, der immer zu uns steht', 1], ['einer, der immer verzeiht', 1], ['einer, der nie Zeit hat', 0]] },
+      { f: 't', r: 'd_zweifel', s: 'Mose war sofort sicher, dass er den Auftrag schafft.', ok: 0 }, { f: 't', r: 'd_aaron', s: 'Aaron ist der Bruder von Mose.', ok: 1 },
+      { f: 'g', r: 'd_busch', s: 'Gott sprach zu Mose aus einem brennenden ___.', a: ['Dornbusch', 'Busch', 'Dornenbusch'], tip: 'Eine Pflanze mit Dornen.' },
+      { f: 'g', r: 'd_aaron', s: 'Moses Bruder hieß ___.', a: ['Aaron', 'Aron'], tip: 'Der Name beginnt mit zwei A.' },
+      { f: 'g', r: 'd_name', s: 'Gott sagte: „Ich bin der Ich-bin-___.“', a: ['da'], tip: 'Gott ist immer … Nur zwei Buchstaben!' },
+      { f: 'o', r: 'd_auftrag', q: 'Welchen Auftrag gab Gott Mose am Dornbusch?', a: 'Mose soll nach Ägypten zurückgehen, die Freilassung seines Volkes fordern und die Israeliten aus Ägypten herausführen.', need: 1, kp: [['die Israeliten befreien und herausführen', /befrei|frei|heraus|rausf|hol|fue?hr|ret+/], ['zurück nach Ägypten zum Pharao', /zurue?c?k|pharao|farao/]] },
+      { f: 'o', r: 'd_zweifel', q: 'Warum zweifelte Mose? Welche Einwände hatte er?', need: 2, a: 'Mose sagte: Wer bin ich, dass ich das kann? Sie werden mir nicht glauben. Ich kann nicht gut reden. Schicke doch einen anderen!', kp: [['„Wer bin ich?“', /wer bin ich|wer ich bin|nicht schaf|schaf+t? .*nicht|traut/], ['„Was soll ich sagen, wer mich gesandt hat?“', /gesandt|geschickt|was soll ich sag|wer mich/], ['„Sie werden mir nicht glauben.“', /glaub|hoe?ren/], ['„Ich kann nicht gut reden.“', /red|sprech|sprich/], ['„Schick einen anderen!“', /ander/]] },
+      { f: 'o', r: 'd_reden', q: 'Mose sagt: „Ich bin keiner, der gut reden kann.“ Wie macht Gott ihm Mut?', need: 1, a: 'Gott sagt: Ich bin mit dir und sage dir, was du reden sollst. Dein Bruder Aaron hilft dir.', kp: [['„Ich bin mit dir und sage dir, was du reden sollst.“', /mit dir|bei (dir|ihm)|mit ihm|sag\w* (dir|ihm)|hilf/], ['Aaron, sein Bruder, hilft', /a+ron|bruder/]] },
+      { f: 'o', r: 'd_name', q: 'Gott nennt sich „Ich-bin-da“. Was bedeutet das für Mose?', a: 'Gott ist immer da. Er lässt Mose nicht allein und hilft ihm.', need: 1, kp: [['Gott ist immer da, Mose ist nicht allein', /immer|da ist|ist da|bei (ihm|mir|uns)|allein|begleit/], ['Gott hilft und beschützt', /hilf|helf|beschue?tz|unterstue?tz|mut/]] },
+      { f: 'o', r: 'd_bild', q: 'Wie kann man Gott beschreiben? „Gott ist wie …“ Nenne Vergleiche vom Arbeitsblatt.', need: 2, a: 'Gott ist wie ein Licht im Dunkeln, wie ein guter Vater und wie ein Freund, der immer zu uns steht.', kp: [['wie ein Licht im Dunkeln', /licht|dunkel/], ['wie ein guter Vater, der uns beschützt', /vater|beschue?tz|papa/], ['wie ein Freund', /freund/], ['wie ein Retter', /ret+er/], ['wie ein Gewissen', /gewis/], ['einer, der immer da ist', /immer da/], ['einer, der verzeiht', /verzei|vergib/], ['ein Wesen, das die Welt in den Händen hält', /welt|hae?nd/]] }
+    ],
+    moe: [
+      { f: 'm', r: 'p_warum', q: 'Warum sandte Gott die Plagen?', a: 'damit der Pharao die Israeliten freilässt', w: ['damit die Israeliten noch mehr arbeiten', 'damit die Pyramiden schneller fertig werden', 'damit Mose im Palast bleibt'] },
+      { f: 'm', r: 'p_nein', q: 'Was machte der Pharao nach den neun Plagen?', a: 'Er ließ die Israeliten trotzdem nicht ziehen.', w: ['Er schenkte ihnen eine Pyramide.', 'Er ging mit Mose nach Midian.', 'Er half ihnen bei der Arbeit.'] },
+      { f: 'm', r: 'p_zehn', q: 'Welche letzte Plage kündigte Gott an?', a: 'den Tod der Erstgeborenen', w: ['ein großes Erdbeben', 'einen langen Winter', 'eine Überschwemmung'] },
+      { f: 'm', r: 'p_neun', q: 'Was passierte mit dem Wasser im Nil?', a: 'Es wurde zu Blut.', w: ['Es wurde zu Eis.', 'Es verschwand.', 'Es wurde zu Salzwasser.'] },
+      { f: 'plb' }, { f: 'plb' }, { f: 'plb' }, { f: 'plb' },
+      { f: 'k', r: ['p_neun'], q: 'Welche Tiere kamen bei den Plagen vor?', o: [['Frösche', 1], ['Stechmücken', 1], ['Heuschrecken', 1], ['Krokodile', 0], ['Schlangen', 0]] },
+      { f: 'k', r: ['p_neun'], q: 'Was gehörte zu den Plagen?', o: [['Hagel', 1], ['Finsternis', 1], ['Viehseuche', 1], ['Eitergeschwüre', 1], ['Schnee', 0], ['Regenbogen', 0]] },
+      { f: 't', r: 'p_nein', s: 'Nach den neun Plagen ließ der Pharao die Israeliten sofort frei.', ok: 0 }, { f: 't', r: 'p_warum', s: 'Gott wollte, dass die Israeliten frei werden.', ok: 1 },
+      { f: 'plg' }, { f: 'plg' }, { f: 'plg' }, { f: 'plg' },
+      { f: 'g', r: 'p_zehn', s: 'Die letzte Plage war der Tod der ___.', a: ['Erstgeborenen', 'Erstgeborene'], tip: 'Das ist das Lösungswort aus dem Rätsel: die Kinder, die zuerst geboren wurden.' },
+      { f: 'o', r: 'p_warum', q: 'Warum sandte Gott die Plagen?', a: 'Gott sandte die Plagen, damit der Pharao die Israeliten freilässt.', kp: [['damit der Pharao …', /pharao|farao|koe?nig|ae?gypt|egypt|ae?gipt/], ['… die Israeliten freilässt', /frei|ziehen|gehen|gehn|befrei|loslas|weg/]] },
+      { f: 'o', r: 'p_neun', q: 'Welche Plagen kennst du?', need: 5, a: 'Nilwasser zu Blut, Frösche, Stechmücken, Ungeziefer, Viehseuche, Eitergeschwüre, Hagel, Heuschrecken, Finsternis.', kp: [['Nilwasser zu Blut', /blut/], ['Frösche', /froe?sch/], ['Stechmücken', /mue?c?k/], ['Ungeziefer', /ungez|zief|flieg/], ['Viehseuche', /seuch|vieh|soiche/], ['Eitergeschwüre', /eiter|geschwue?r/], ['Hagel', /hagel/], ['Heuschrecken', /schreck/], ['Finsternis', /finster|dunkel/]] },
+      { f: 'o', r: 'p_nein', q: 'Wie reagierte der Pharao auf die neun Plagen?', need: 1, a: 'Der Pharao ließ die Israeliten trotzdem nicht ziehen. Sie mussten weiter hart arbeiten.', kp: [['ließ sie nicht ziehen', /nicht (zie|ge|frei|los|raus|weg)|lies+ .*nicht|las+en .*nicht|nein|verbot|weiger/], ['sie mussten weiter hart arbeiten', /weiter .*arbeit|arbeit/]] },
+      { f: 'o', r: 'p_zehn', q: 'Welche letzte Plage kündigte Gott an?', a: 'Die letzte Plage war der Tod der Erstgeborenen.', kp: [['Tod der Erstgeborenen', /erstgeb|erst ge|zuerst geb|ae?ltest/]] }
+    ],
+    mof: [
+      { f: 'm', r: 's_fest', q: 'Woran erinnert das Passahfest?', a: 'an die Nacht, in der die Israeliten Ägypten verlassen durften', w: ['an die Geburt von Mose', 'an den Bau der ersten Pyramide', 'an Moses Flucht nach Midian'] },
+      { f: 'm', r: 's_fest', q: 'In welcher Religion wird das Passahfest gefeiert?', a: 'im Judentum', w: ['im Islam', 'im Buddhismus', 'im Hinduismus'] },
+      { f: 'm', r: 's_essen', q: 'Womit beginnt das Passahfest?', a: 'mit einem gemeinsamen Essen', w: ['mit einem Wettspiel', 'mit einem Umzug', 'mit einem Feuerwerk'] },
+      { f: 'm', r: 's_mazze', q: 'Warum gibt es am Passahfest Brot ohne Sauerteig?', a: 'Beim Auszug aus Ägypten war nur wenig Zeit.', w: ['Sauerteig war zu teuer.', 'Der Pharao mochte keinen Sauerteig.', 'Es gab kein Wasser.'] },
+      { f: 'ess' }, { f: 'ess' }, { f: 'ess' }, { f: 'ess' }, { f: 'ess' },
+      { f: 'k', r: ['s_essen'], q: 'Welche Lebensmittel gehören auf den Passah-Tisch?', o: [['Mazze', 1], ['Petersilie', 1], ['Salzwasser', 1], ['bittere Kräuter', 1], ['Pizza', 0], ['Schokolade', 0]] },
+      { f: 't', r: 's_fest', s: 'Das Passahfest wird noch heute gefeiert.', ok: 1 }, { f: 't', r: 's_peter', s: 'Petersilie steht für die Hoffnung auf Freiheit.', ok: 1 }, { f: 't', r: 's_salz', s: 'Salzwasser erinnert an den Nil.', ok: 0 },
+      { f: 'g', r: 's_mazze', s: '___ ist ein dünnes Brot ohne Sauerteig.', a: ['Mazze', 'Matze', 'Mazza', 'Mazzen'], tip: 'Das Wort beginnt mit Ma und hat zwei z.' },
+      { f: 'g', r: 's_peter', s: '___ ist grün und steht für die Hoffnung auf Freiheit.', a: ['Petersilie'], tip: 'Ein grünes Küchenkraut: Peter…' },
+      { f: 'g', r: 's_salz', s: '___ erinnert an die Tränen des Volkes Israel.', a: ['Salzwasser'], tip: 'Wie schmecken Tränen?' },
+      { f: 'g', r: 's_brei', s: 'Der braune ___ erinnert an die Lehmziegel.', a: ['Brei'], tip: 'Man isst ihn mit dem Löffel.' },
+      { f: 'g', r: 's_kraut', s: 'Bittere ___ erinnern an das anstrengende Leben als Sklaven.', a: ['Kräuter'], tip: 'Kraut → Mehrzahl mit äu!' },
+      { f: 'o', r: 's_fest', q: 'Woran erinnert das Passahfest?', a: 'Das Passahfest erinnert an die Nacht, in der die Israeliten Ägypten verlassen durften.', kp: [['die Israeliten', /isra|volk|sklav|juden/], ['durften Ägypten verlassen', /verlas|auszug|ausgezog|frei|raus|weg|floh|flieh|flucht/]] },
+      { f: 'o', r: 's_mazze', q: 'Was ist Mazze, und warum isst man sie am Passahfest?', a: 'Mazze ist ein dünnes Brot. Beim Auszug aus Ägypten war wenig Zeit, deshalb konnte kein Brot mit Sauerteig gebacken werden.', kp: [['dünnes Brot (ohne Sauerteig)', /brot|sauer|teig/], ['Es war nur wenig Zeit.', /zeit|schnel|eil|flucht/]] },
+      { f: 'o', r: 's_essen', q: 'Nenne die Lebensmittel auf dem Passah-Tisch.', need: 4, a: 'Mazze, Petersilie, Salzwasser, bittere Kräuter und brauner Brei.', kp: [['Mazze', /mat?z/], ['Petersilie', /peters/], ['Salzwasser', /salz/], ['bittere Kräuter', /krae?u|kreu|bitter/], ['brauner Brei', /brei|braun/]] },
+      { f: 'esso' }, { f: 'esso' }, { f: 'esso' }
+    ],
+    mot: [
+      { f: 'L', r: 'k_angst', q: 'Moses Mutter steht am Nil und schaut dem Körbchen nach. <b>Was denkt und fühlt sie? Schreib in der Ich-Form.</b>', need: 3, start: 'Ich fühle mich … / Ich habe Angst, dass … / Ich hoffe, dass …', a: 'Ich bin sehr traurig und habe große Angst um mein Baby. Hoffentlich kippt das Körbchen nicht um. Ich wünsche mir, dass jemand Liebes mein Kind findet und rettet.',
+        kp: [['Ich-Form', MO_ICH], ['ein Gefühl (traurig, ängstlich …)', MO_FUEHL], ['eine Sorge oder Hoffnung für das Kind', /ertrink|kip|umkib|welle|unwet|find|ret+|toe?t|passier|gut geht|wue?nsch/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'a_gef', q: 'Du bist ein Israelit auf der Baustelle in Ägypten. <b>Was denkst und fühlst du? Schreib in der Ich-Form.</b>', need: 3, start: 'Ich fühle mich … / Ich muss den ganzen Tag … / Ich wünsche mir …', a: 'Ich fühle mich schwach und habe schrecklichen Durst. Den ganzen Tag muss ich schwere Steine schleppen, und der Aufseher schreit uns an. Ich habe Angst und wünsche mir, dass wir endlich frei sind.',
+        kp: [['Ich-Form', MO_ICH], ['wie du dich fühlst (schwach, durstig, ängstlich …)', /schwach|durst|hung|angst|aengst|engst|traur|mue?d|heis|hitz|wue?tend/], ['Arbeit, Aufseher oder Wunsch nach Freiheit', /arbeit|aufseh|stein|zieg|pyramid|piramid|frei|raus|weg|hier|sklav/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'f_sorge', q: 'Mose ist auf dem Weg nach Midian. <b>Was denkt und fühlt er? Schreib in der Ich-Form.</b>', need: 3, start: 'Ich habe Angst, dass … / Wo soll ich … / War es richtig, dass …', a: 'Ich habe Angst, dass sie mich finden und töten. Wo soll ich etwas zu essen und zu trinken finden? Ich wollte den Israeliten doch nur helfen. War das wirklich richtig?',
+        kp: [['Ich-Form', MO_ICH], ['ein Gefühl (Angst, Sorge …)', MO_FUEHL], ['seine Sorgen: gefunden werden, Essen, war es richtig?', /find|toe?t|fang|es+en|trink|richtig|falsch|erschl|straf/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'k_zwei', q: '<b>Vergleiche das Leben eines Prinzen mit dem Leben eines Israeliten.</b>', need: 4, start: 'Ein Prinz hat … / Ein Israelit muss dagegen …', a: 'Ein Prinz hat Diener, schöne Gewänder und reichlich zu essen. Er ist ein freier Mann. Ein Israelit ist dagegen ein Sklave. Er muss hart arbeiten, hat wenig zu essen und oft Angst.',
+        kp: [['Prinz: Diener oder schöne Gewänder', /diener|gewand|gewae?nd|schoe?ne/], ['Prinz: reichlich zu essen, frei, Wettspiele', /reichlich|viel|frei|spiel|bogen/], ['Israelit: Sklave, harte Arbeit', /sklav|arbeit/], ['Israelit: wenig zu essen, Angst, einfache Kleidung', /wenig|angst|aengst|einfach|hung/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'd_auftrag', q: '<b>Erzähle, was am brennenden Dornbusch passiert.</b> Wer spricht? Was soll Mose tun? Was antwortet Mose?', need: 3, start: 'Mose sieht … / Gott gibt ihm … / Aber Mose …', a: 'Gott spricht aus einem brennenden Dornbusch zu Mose. Er soll nach Ägypten zurückgehen und die Israeliten befreien. Mose zweifelt, weil er nicht gut reden kann. Gott verspricht ihm: Ich bin mit dir.',
+        kp: [['Gott spricht aus dem Dornbusch', / got+|busch/], ['Auftrag: die Israeliten befreien', /befrei|frei|fue?hr|ret+|auftrag|hol/], ['Mose zweifelt', /zweif|nicht|angst|ander|traut|wer bin/], ['Gott macht ihm Mut', /mit dir|mit ihm|hilf|helf|a+ron|bei (ihm|dir)|da ist/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'p_warum', q: '<b>Erkläre die Plagen:</b> Warum sandte Gott sie, welche gab es (nenne drei), und was machte der Pharao?', need: 4, start: 'Gott sandte die Plagen, damit … / Es gab … / Der Pharao …', a: 'Gott sandte die Plagen, damit der Pharao die Israeliten freilässt. Es gab zum Beispiel Frösche, Hagel und Heuschrecken. Der Pharao ließ das Volk trotzdem nicht ziehen.',
+        kp: [['damit der Pharao die Israeliten freilässt', /frei|ziehen|gehen|gehn|befrei/], ['drei Plagen als Beispiel', /(blut|froe?sch|mue?c?k|ungez|seuch|eiter|geschw|hagel|schreck|finster).*(blut|froe?sch|mue?c?k|ungez|seuch|eiter|geschw|hagel|schreck|finster).*(blut|froe?sch|mue?c?k|ungez|seuch|eiter|geschw|hagel|schreck|finster)/], ['Der Pharao ließ sie trotzdem nicht ziehen', /trotz|nicht|weiter|nein/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 's_essen', q: '<b>Erkläre das Passahfest:</b> Woran erinnert es? Nenne zwei Lebensmittel und ihre Bedeutung.', need: 3, start: 'Das Passahfest erinnert an … / Auf dem Tisch steht … Das bedeutet …', a: 'Das Passahfest erinnert an die Nacht, in der die Israeliten Ägypten verlassen durften. Das Salzwasser erinnert an die Tränen des Volkes. Die Petersilie steht für die Hoffnung auf Freiheit.',
+        kp: [['erinnert an den Auszug aus Ägypten', /auszug|verlas|raus|nacht|flucht|befrei/], ['zwei Lebensmittel', /(mat?z|peters|salz|krae?u|kreu|brei).*(mat?z|peters|salz|krae?u|kreu|brei)/], ['was sie bedeuten', /trae?ne|hof+n|zieg|lehm|anstreng|sklav|zeit|bitter\w* leb|schnel/], ['mindestens 3 Sätze', MO_LANG]] },
+      { f: 'L', r: 'w_weg', q: '<b>Erzähle Moses Geschichte vom Körbchen bis zum Dornbusch.</b>', need: 4, start: 'Als Baby … / Im Palast … / Dann … / In Midian …', a: 'Als Baby lag Mose in einem Körbchen auf dem Nil. Er wuchs im Palast des Pharao wie ein Prinz auf. Später erschlug er einen Aufseher und musste nach Midian fliehen. Dort sprach Gott aus einem brennenden Dornbusch zu ihm.',
+        kp: [['Körbchen auf dem Nil', /korb|koe?rb| nil/], ['Prinz im Palast', /prinz|palast|pharao/], ['Aufseher erschlagen', /aufseh|erschl|toe?t/], ['Flucht nach Midian', /mid+i?an|flucht|floh|flieh|flue?cht/], ['Gott im Dornbusch', /busch/]] }
+    ]
+  };
+  function RE(o) { o.sach = false; o.rel = true; return o; }
+  var MO_TOP = { moa: 'moaeg', mob: 'mokorb', moc: 'moflucht', mod: 'modorn', moe: 'moplag', mof: 'mopass', mot: 'motext', mow: 'moflucht' }, MO_CUR = null;
+  /* Drei Stufen je Kapitel: 1 Erkennen (Auswahl) → 2 Lücken und kurze Antworten → 3 selbst schreiben.
+     Jeder Übungstag bringt das Kapitel eine Stufe höher; in den Proben gilt mindestens Stufe 2 bzw. 3. */
+  function moStufe(type) { return Math.min(3, 1 + R0(MO_TOP[type])); }
+  var MO_MIX = { 1: [0.9, 1], 2: [0.45, 0.65], 3: [0.2, 0.4] };
+  function moIds(x) { return x.r ? sxIds(x) : { leben: ['k_lprinz', 'k_lisr'], ein: ['d_mit', 'd_name', 'd_reden', 'd_aaron'], wers: ['d_zweifel'], plb: ['p_neun'], plg: ['p_neun'], ess: ['s_mazze', 's_peter', 's_salz', 's_kraut', 's_brei'], esso: ['s_mazze', 's_peter', 's_salz', 's_kraut', 's_brei'] }[x.f]; }
+  function moKind(x) { return x.f === 'o' || x.f === 'L' || x.f === 'esso' ? 2 : x.f === 'g' || x.f === 'plg' ? 1 : 0; }
+  function moOpen(type, key, it, q, ph, hint) { return SU({ type: type, inp: 'free', open: true, key: key, items: sxIds(it), need: it.need || it.kp.length, kp: it.kp.map(function (k) { return [k[0], k[1].source]; }), full: it.a, ans: it.a, q: q, ph: ph, hint: hint, ex: it.a }); }
+  function moTask(type, it, i) {
+    if (it.f === 'L') return RE(moOpen(type, type + '-' + i, it, '<small>✍️ Schreib mindestens 3 ganze Sätze.</small><br>' + it.q, 'Schreib hier deinen Text …', 'Diese Satzanfänge helfen dir: ' + it.start));
+    if (it.f === 'leben') {
+      var L = MO_LEBEN[rnd(0, MO_LEBEN.length - 1)], nm = ['👑 Leben als Prinz', '⛓️ Leben als Israelit'];
+      return RE(SU({ type: type, key: 'mol-' + L[0], items: [L[1] ? 'k_lprinz' : 'k_lisr'], q: '<b>Prinz oder Israelit?</b><br>' + L[0], opts: fixedOpts(nm, nm[L[1] ? 0 : 1]), grid2: true, center: true, hint: 'Stell dir den Palast vor und dann die Baustelle. Wo passt es hin?' + (L[0] === 'Diener haben' ? ' Ein Diener arbeitet für jemanden – wer hat welche?' : ''), ex: SX_FAKT[L[1] ? 'k_lprinz' : 'k_lisr'] }));
+    }
+    if (it.f === 'ein') {
+      var E = MO_EIN[pickByRegel(MO_EIN, function (x) { return [x[2]]; })];
+      return RE(SU({ type: type, key: 'moe-' + E[2], items: [E[2]], q: '<b>Mose sagt:</b> „' + E[0] + '“<br>Was antwortet Gott?', opts: opts(E[1], shuffle(MO_EIN.filter(function (x) { return x !== E; })).slice(0, 2).map(function (x) { return x[1]; })), hint: 'Welche Antwort passt genau zu Moses Sorge?', ex: SX_FAKT[E[2]] }));
+    }
+    if (it.f === 'wers') {
+      var S = shuffle(MO_EIN.map(function (x) { return [x[0], 0]; }).concat(MO_EIN.map(function (x) { return [x[1], 1]; }), [['Sie werden mir nicht glauben und nicht auf mich hören.', 0]]))[0], wn = ['Mose', 'Gott'];
+      return RE(SU({ type: type, key: 'mow-' + S[0], items: ['d_zweifel'], q: '<b>Wer sagt das?</b><br>„' + S[0] + '“', opts: fixedOpts(wn, wn[S[1]]), grid2: true, center: true, hint: 'Mose zweifelt. Gott macht ihm Mut.', ex: '<b>' + wn[S[1]] + '</b> sagt das. ' + SX_FAKT.d_zweifel }));
+    }
+    if (it.f === 'plb' || it.f === 'plg') {
+      var P = pick(MO_PLAGE), vis = '<div style="font-size:3.4rem;line-height:1.2;text-align:center;letter-spacing:.1em" aria-hidden="true">' + P[1] + '</div>';
+      if (it.f === 'plb') return RE(SU({ type: type, key: 'mop-' + P[0], items: ['p_neun'], q: '<b>Welche Plage zeigt das Bild?</b>', vis: vis, opts: opts(P[0], shuffle(MO_PLAGE.filter(function (x) { return x !== P; })).slice(0, 3).map(function (x) { return x[0]; })), grid2: true, center: true, hint: 'Schau dir beide Bilder zusammen an.', ex: 'Das ist die Plage <b>' + P[0] + '</b>. ' + SX_FAKT.p_neun }));
+      return RE(SU({ type: type, inp: 'text', word: true, unit: '', key: 'mopg-' + P[0], items: ['p_neun'], ans: P[0], accept: P[2], q: '<b>Welche Plage zeigt das Bild? Schreib das Wort.</b>', vis: vis, hint: 'Es beginnt mit „' + P[0].slice(0, 2) + '…“ und hat ' + P[0].replace(/ /g, '').length + ' Buchstaben.', ex: '<b>' + P[0] + '</b>', full: P[0] }));
+    }
+    if (it.f === 'ess' || it.f === 'esso') {
+      var F = MO_ESSEN[pickByRegel(MO_ESSEN, function (x) { return [x[2]]; })], oth = shuffle(MO_ESSEN.filter(function (x) { return x !== F; })).slice(0, 2), fv = '<div style="font-size:3.2rem;text-align:center" aria-hidden="true">' + F[3] + '</div>';
+      if (it.f === 'esso') { var kp = { s_mazze: /zeit|schnel|eil/, s_peter: /hof+n|frei/, s_salz: /trae?n|wein|treh?n/, s_kraut: /anstreng|sklav|schwer|hart|bitter\w* (leb|zeit)|schlim/, s_brei: /zieg|lehm|stein/ }[F[2]];
+        return RE(moOpen(type, 'mofo-' + F[2], { r: F[2], a: MO_FAKT[F[2]], kp: [[F[1], kp]] }, '<b>Passah-Tisch: Was bedeutet das?</b><br>' + F[0], 'Deine Antwort – Stichpunkte reichen …', 'Wie sieht es aus oder wie schmeckt es? Woran erinnert dich das?')); }
+      if (Math.random() < 0.5) return RE(SU({ type: type, key: 'mof-' + F[2], items: [F[2]], q: '<b>Passah-Tisch: ' + F[0] + '</b><br>Woran erinnert das?', vis: fv, opts: opts(F[1], oth.map(function (x) { return x[1]; })), hint: 'Denk an Farbe und Geschmack: Tränen sind salzig, Ziegel sind braun, Grün ist die Hoffnung.', ex: SX_FAKT[F[2]] }));
+      return RE(SU({ type: type, key: 'mof2-' + F[2], items: [F[2]], q: '<b>Welches Lebensmittel steht dafür?</b><br>„' + F[1] + '“', opts: opts(F[0], oth.map(function (x) { return x[0]; })), hint: 'Denk an Farbe und Geschmack: Tränen sind salzig, Ziegel sind braun, Grün ist die Hoffnung.', ex: SX_FAKT[F[2]] }));
+    }
+    return RE(sxTask(type, it, i));
+  }
+  function moGen(type) { return function () {
+    var L = MO[type], st = MO_CUR && MO_CUR.probe ? (MO_CUR.hard ? 3 : 2) : moStufe(type), mix = MO_MIX[st], r = Math.random(), kind = r < mix[0] ? 0 : r < mix[1] ? 1 : 2;
+    var ix = []; L.forEach(function (x, n) { if (moKind(x) === kind) ix.push(n); });
+    if (!ix.length) L.forEach(function (x, n) { ix.push(n); });
+    var i = ix[pickByRegel(ix.map(function (n) { return L[n]; }), moIds)]; return moTask(type, L[i], i);
+  }; }
+  Object.keys(MO).forEach(function (k) { GEN[k] = moGen(k); });
+  /* Moses Weg: fünf Stationen in die richtige Reihenfolge tippen */
+  GEN.mow = function () {
+    var n = MO_CUR && MO_CUR.probe ? 6 : 5, idx = shuffle(MO_WEG.map(function (x, i) { return i; })).slice(0, n).sort(function (a, b) { return a - b; });
+    var T = idx.map(function (i) { return MO_WEG[i][0]; });
+    return RE(SU({ type: 'mow', inp: 'order', noprev: true, key: 'mow-' + idx.join(''), items: ['w_weg'], tiles: T, shuf: gShuf(T.length), okList: [T.join('|')],
+      q: '<b>Moses Weg:</b> Was passiert zuerst, was danach? Tippe die Stationen in der richtigen Reihenfolge an.', hint: 'Geh die Geschichte im Kopf durch: Erst ist Mose ein Baby, dann ein Prinz, dann muss er fliehen …', ex: '<b>' + T.join(' → ') + '</b>' }));
+  };
+
   window.EULE_REGELN = { list: Object.assign({}, REGELN, SX_FAKT), stats: regelStats, level: regelLevel, record: recordRegeln };
 
   GEN.mteil = genMteil; GEN.mname = genMname; GEN.mmerk = genMmerk; GEN.mschl = genMschl; GEN.msilb = genMsilb; GEN.mzahl = genMzahl; GEN.mtakt = genMtakt; GEN.mhoer = genMhoer;
@@ -7075,6 +7336,38 @@ window.EULE = (function () {
     { v: '<div class="xstack c">' + xrow([chip('Ouvertüre', 'b'), chip('Marsch', 'b', 1)]) + xrow([chip('Tanz der Zuckerfee', 'r', 2), chip('Russischer Tanz', 'y', 2)]) + xrow([chip('Arabischer Tanz', 'y', 3), chip('Chinesischer Tanz', 'y', 3)]) + xrow([chip('Tanz der Rohrflöten', 'y', 4), chip('Blumenwalzer', 'g', 5)]) + '</div>',
       x: 'Die <b>Ouvertüre</b> eröffnet die Musik. Das <b>Finale</b> (der Abschluss) ist der <b>Blumenwalzer</b>.' },
     { v: '<div class="xstack c">' + chip('Walzer', 'g') + arrow('', 1) + chip('Dreivierteltakt: 1 – 2 – 3', 'y', 1) + '</div>', x: 'Ein <b>Walzer</b> ist ein Tanz im <b>Dreivierteltakt</b> (1-2-3, 1-2-3). Noch heute tanzt man ihn gern, z. B. auf <b>Hochzeiten</b>.' }
+  ]; } };
+  EXPL.moa = { t: 'Ägypten zur Zeit Mose', m: 'Pharao = König · Aufseher kontrollieren · Israeliten = Sklaven · Pyramiden = Gräber', f: function () { return [
+    { v: '<div class="xstack c">' + chip('👑 Pharao', 'y') + arrow('befiehlt', 1) + chip('🧍 Aufseher', 'r', 1) + arrow('kontrollieren', 2) + chip('⛓️ Israeliten = Sklaven', 'b', 2) + '</div>', x: 'Ganz oben steht der <b>Pharao</b>, der König. Das Volk verehrt ihn wie einen <b>lebenden Gott</b>. Die <b>Aufseher</b> kontrollieren die Arbeit, oft mit Gewalt. Ganz unten sind die <b>Israeliten</b>: Sie sind <b>Sklaven</b>.' },
+    { v: '<div class="xstack c">' + chip('🔺 Pyramide', 'y') + xrow([chip('unten: Quadrat', 'b', 1), chip('innen: Grab', 'r', 2), chip('💎 Schätze', 'g', 3)]) + '</div>', x: 'Eine <b>Pyramide</b> hat eine <b>quadratische</b> Grundfläche. Sie ist ein <b>Grab</b> für Pharaonen und ihre Frauen. In den Grabkammern liegen oft <b>Schmuck und Schätze</b>.' },
+    { v: '<div class="xstack c">' + xrow([chip('schwach', 'b'), chip('durstig', 'b', 1), chip('überhitzt', 'r', 2)]) + xrow([chip('ängstlich', 'y', 3), chip('traurig', 'y', 4)]) + '</div>', x: 'So fühlen sich die versklavten Israeliten. Sie denken: <b>Wie kommen wir hier raus? Wieso macht er das?</b>' }
+  ]; } };
+  EXPL.mob = { t: 'Mose im Korb und im Palast', m: 'Korb im Nil → Prinz im Palast → zwischen zwei Welten', f: function () { return [
+    { v: '<div class="xstack c">' + chip('🧺 Körbchen auf dem Nil', 'b') + arrow('', 1) + chip('👑 aufgewachsen im Palast', 'y', 1) + '</div>', x: 'Moses Mutter setzt ihr Baby in einem <b>Körbchen auf dem Nil</b> aus. Sie hat Angst um ihr Kind. Mose wächst im <b>Palast des Pharao</b> auf – wie ein <b>Prinz</b>. Er lernt Ägyptisch, Bogenschießen und Reiten.' },
+    { v: cardsHtml(['<b>👑 Prinz</b><span>Diener<br>schöne Gewänder<br>reichlich zu essen<br>Wettspiele<br>Bogenschießen<br>freier Mann</span>', '<b>⛓️ Israelit</b><span>Sklave<br>harte Arbeit<br>wenig zu essen<br>einfache Kleidung<br>Angst</span>']), x: 'Achtung Falle: <b>Diener</b> gehört zum <b>Prinzen</b> – er <b>hat</b> Diener, die für ihn arbeiten. Die Israeliten sind <b>Sklaven</b>.' }
+  ]; } };
+  EXPL.moc = { t: 'Mose muss fliehen', m: 'Aufseher erschlagen → Angst → Flucht nach Midian', f: function () { return [
+    { v: '<div class="xstack c">' + chip('⚔️ Mose erschlägt einen Aufseher', 'r wrap') + arrow('um zu helfen', 1) + chip('🏃 Flucht aus Ägypten', 'y', 1) + arrow('', 2) + chip('🏜️ Midian', 'g', 2) + '</div>', x: 'Mose will den Israeliten <b>helfen</b> und erschlägt einen <b>Aufseher</b>. Danach muss er fliehen – nach <b>Midian</b>.' },
+    { v: '<div class="xstack c">' + chip('Finden sie mich?', 'r') + chip('Wo gibt es Essen und Trinken?', 'b wrap', 1) + chip('War das richtig?', 'y', 2) + '</div>', x: 'Das sind Moses <b>Sorgen</b> auf der Flucht. Wenn du sie aufschreibst, nimm die <b>Ich-Form</b>: „Ich habe Angst, dass …“' }
+  ]; } };
+  EXPL.mow = { t: 'Moses Weg', m: MO_WEG.map(function (x) { return x[0]; }).join(' → '), f: function () { return [
+    { v: '<div class="xstack c">' + MO_WEG.map(function (x, i) { return chip(x[0], 'bygr'[i % 4], i); }).join('') + '</div>', x: 'Stell dir den Weg wie eine Landkarte vor. Du läufst mit Mose von Station zu Station: vom <b>Körbchen</b> in den <b>Palast</b>, dann <b>Flucht</b>, <b>Dornbusch</b>, <b>Plagen</b> und am Ende der <b>Auszug</b> in die Freiheit.' }
+  ]; } };
+  EXPL.mod = { t: 'Der brennende Dornbusch', m: 'Auftrag: Führe die Israeliten aus Ägypten! · Gott = „Ich-bin-da“ · Aaron hilft', f: function () { return [
+    { v: '<div class="xstack c">' + chip('🔥 Gott im Dornbusch', 'r') + arrow('Auftrag', 1) + chip('Zurück zum Pharao: Lass mein Volk frei!', 'y wrap', 1) + '</div>', x: 'Gott erscheint Mose im <b>brennenden Dornbusch</b>. Mose soll nach Ägypten zurückgehen, die <b>Freilassung</b> fordern und die Israeliten <b>herausführen</b>.' }
+  ].concat(MO_EIN.map(function (E) { return { v: '<div class="xstack c">' + chip('🙁 Mose: „' + E[0] + '“', 'b wrap') + arrow('Gott antwortet', 1) + chip('💛 „' + E[1] + '“', 'g wrap', 1) + '</div>', x: 'Zu jeder Sorge von Mose gibt es eine <b>Antwort</b>, die Mut macht.' }; })); } };
+  EXPL.moe = { t: 'Die Plagen', m: 'Grund: Der Pharao soll die Israeliten freilassen', f: function () { return [
+    { v: '<div class="xstack c">' + chip('Pharao sagt: Nein!', 'r') + arrow('darum', 1) + chip('Gott schickt Plagen', 'y', 1) + arrow('Ziel', 2) + chip('Die Israeliten sollen frei sein', 'g wrap', 2) + '</div>', x: 'Achtung Falle: Gott will <b>nicht</b>, dass die Israeliten weiter arbeiten. Er schickt die Plagen, <b>damit der Pharao sie freilässt</b>.' },
+    { v: '<div class="xstack c">' + [0, 3, 6].map(function (s) { return xrow(MO_PLAGE.slice(s, s + 3).map(function (P, j) { return chip(P[1] + '<br>' + P[0], 'bygr'[(s + j) % 4] + ' wrap', (s + j) / 2); })); }).join('') + '</div>', x: 'Das sind die <b>neun Plagen</b>. Drei Reihen mit je drei Bildern: Merk dir immer eine Reihe.' },
+    { v: '<div class="xstack c">' + chip('Lösungswort', 'y') + arrow('', 1) + chip('Tod der Erstgeborenen', 'r wrap', 1) + '</div>', x: 'Die <b>zehnte</b>, letzte Plage steckt im Rätsel: der <b>Tod der Erstgeborenen</b>.' }
+  ]; } };
+  EXPL.mof = { t: 'Das Passahfest', m: 'Erinnert an die Nacht des Auszugs aus Ägypten', f: function () { return [
+    { v: '<div class="xstack c">' + chip('🌙 Die Nacht, in der die Israeliten Ägypten verlassen durften', 'b wrap') + arrow('noch heute', 1) + chip('🕎 Passahfest im Judentum', 'y wrap', 1) + '</div>', x: 'Das <b>Passahfest</b> erinnert an die Nacht des <b>Auszugs</b>. Es beginnt mit einem <b>gemeinsamen Essen</b>.' },
+    { v: '<div class="xstack c">' + MO_ESSEN.map(function (F, i) { return xrow([chip(F[3] + ' ' + F[0], 'bygrb'[i], i), arrow('', i), chip(F[1], 'wrap', i)]); }).join('') + '</div>', x: 'Eselsbrücken: <b>Salzwasser</b> schmeckt wie Tränen. <b>Brei</b> ist braun wie Lehmziegel. <b>Petersilie</b> ist grün wie die Hoffnung. <b>Bittere Kräuter</b> = bitteres Leben. <b>Mazze</b> = schnelles Brot, es war keine Zeit.' }
+  ]; } };
+  EXPL.mot = { t: 'So schreibst du Gedanken und Gefühle', m: 'Ich-Form · Gefühl · Sorge oder Hoffnung · 3 Sätze', f: function () { return [
+    { v: '<div class="xstack c">' + chip('1. Ich fühle mich …', 'b') + chip('2. Ich habe Angst, dass …', 'r', 1) + chip('3. Ich hoffe, dass …', 'g', 2) + '</div>', x: 'Drei Satzanfänge – schon hast du drei Sätze! Nach „Angst, dass“ und „hoffe, dass“ schreibt man <b>dass</b> mit ss.' },
+    { v: '<div class="xstack c">' + chip('Sie ist traurig.', 'plain') + arrow('besser', 1) + chip('Ich bin traurig, weil ich mein Baby hergeben muss.', 'g wrap', 1) + '</div>', x: 'Steht in der Aufgabe <b>„in der Ich-Form“</b>, schlüpfst du in die Person hinein. Mit <b>weil</b> erklärst du dein Gefühl.' }
   ]; } };
   EXPL.nomad = { t: 'Groß oder klein?', m: 'Signalwort davor und danach kein Nomen mehr? Dann groß. Kommt noch ein Nomen? Dann klein.', f: function () { return [
     { v: '<div class="xstack c">' + xrow([chip('das', 'y'), chip('Spannende', 'g', 1)]) + xrow([chip('das', 'y', 2), chip('spannende', 'b', 2), chip('Buch', 'r', 3)]) + '</div>',
@@ -8614,9 +8907,9 @@ window.EULE = (function () {
     var placed = state.order || [], dis = state.resolved ? ' disabled' : '', err = state.oerr;
     var h = '<div class="oline" aria-label="Dein Satz">';
     h += placed.length ? placed.map(function (ti, pos) { return '<button type="button" class="otile in' + (err != null && pos >= err ? ' bad' : '') + (state.resolved && state.ores === 'right' ? ' good' : '') + '" data-act="unt" data-pos="' + pos + '"' + dis + '>' + t.tiles[ti] + '</button>'; }).join('')
-      : '<span class="ohint">Tippe die Bausteine unten an.</span>';
+      : '<span class="ohint">' + (t.noprev ? 'Tippe unten die erste Station an.' : 'Tippe die Bausteine unten an.') + '</span>';
     h += '</div>';
-    if (placed.length) h += '<p class="oprev">' + gJoin(placed.map(function (i) { return t.tiles[i]; }), t.dot && placed.length === t.tiles.length) + '</p>';
+    if (placed.length && !t.noprev) h += '<p class="oprev">' + gJoin(placed.map(function (i) { return t.tiles[i]; }), t.dot && placed.length === t.tiles.length) + '</p>';
     if (!state.resolved) {
       var rest = t.shuf.filter(function (i) { return placed.indexOf(i) < 0; });
       h += '<div class="opool">' + rest.map(function (i) { return '<button type="button" class="otile' + (/^[.,:!?„“]$/.test(t.tiles[i]) ? ' punct' : '') + '" data-act="put" data-ti="' + i + '">' + t.tiles[i] + '</button>'; }).join('') + '</div>';
@@ -8771,6 +9064,7 @@ window.EULE = (function () {
 
   /* ---------- Themen ---------- */
   var TYPE_LABEL = {
+    moa: 'Mose: Ägypten', mob: 'Mose: Korb & Palast', moc: 'Mose: Flucht', mod: 'Mose: Dornbusch', moe: 'Mose: Plagen', mof: 'Mose: Passahfest', mow: 'Moses Weg', mot: 'Mose: Texte schreiben',
     akk: '4. Fall – Akkusativ', fstol: 'Fälle-Stolperfallen', ftab: 'Fälle-Tabelle', wnom: 'Wortart Nomen', wpro: 'Pronomen', wart: 'Welche Wortart?', nkh: 'Nussknacker: Hörproben', nkg: 'Nussknacker: Die Geschichte', nkp: 'Nussknacker: Die Hauptpersonen', nkb: 'Ballett & Suite', nkt: 'Tschaikowsky', nki: 'Marsch, Celesta, Harfe', nks: 'Die wichtigen Stücke',
     pk1: 'Rechenpaket', pk2: 'Rechenpaket knifflig', uhr: 'Uhr ablesen', uhrw: 'Uhrzeit in Worten', zsp: 'Zeitspannen', zum: 'Zeit umrechnen',
     len: 'Längen', gew: 'Gewichte', kom: 'Kommazahlen', cmp: 'Größen vergleichen', pvs: 'Punkt vor Strich', kla: 'Klammern', rzu: 'Was zuerst?', kset: 'Klammer setzen', sach: 'Sachaufgabe',
@@ -8787,6 +9081,7 @@ window.EULE = (function () {
     kopf: 'Kopfrechnen', rest: 'Teilen mit Rest', mteil: 'Teile der Note', mname: 'Notennamen', mmerk: 'Merkmale', mschl: 'Schläge', msilb: 'Rhythmussprache', mzahl: 'Zählzeiten', mtakt: 'Kästen füllen', mhoer: 'Hör-Rätsel', mpause: 'Pausenzeichen', ebild: 'Tiere erkennen', ede: 'Deutsch → Englisch', een: 'Englisch → Deutsch', eschr: 'Tiere schreiben', ebuch: 'Richtig geschrieben?', esatz: 'Read and choose', ehoer: 'Listen!', efarb: 'Farben erkennen', efde: 'Farben übersetzen', efschr: 'Farben schreiben', emal: 'Read and colour', k5tb: 'Tiere erkennen', k5te: 'Tiere verstehen', k5tw: 'Tiere schreiben', k5th: 'Tiere hören & schreiben', k5tf: 'Tiere richtig geschrieben?', k5fb: 'Farben erkennen', k5fe: 'Farben verstehen', k5fw: 'Farben schreiben', k5fh: 'Farben hören & schreiben', k5ff: 'Farben richtig geschrieben?', k5sb: 'Schulsachen erkennen', k5se: 'Schulsachen verstehen', k5sw: 'Schulsachen schreiben', k5sh: 'Schulsachen hören & schreiben', k5sf: 'Schulsachen richtig geschrieben?', k5pb: 'Familie erkennen', k5pe: 'Familie verstehen', k5pw: 'Familie schreiben', k5ph: 'Familie hören & schreiben', k5pf: 'Familie richtig geschrieben?', k5db: 'Tage & Monate übersetzen', k5de: 'Tage & Monate verstehen', k5dw: 'Tage & Monate schreiben', k5dh: 'Tage & Monate hören & schreiben', k5df: 'Tage & Monate richtig geschrieben?', k5do: 'Was kommt danach?', k5an: 'a oder an', k5cs: 'Tier-und-Farbe-Sätze', k5zl: 'Zahlen lesen & hören', k5zs: 'Zahlen schreiben', k5zh: 'Zahlen hören & schreiben', k5zf: 'Zahlen richtig geschrieben?', k5kl: 'Sätze im Klassenzimmer', k5kh: 'Klassenzimmer-Diktat', k5me: 'Fragen & Antworten', k5mh: 'Über-mich-Diktat', lwhoer: 'Lernwort-Diktat', lwknick: 'Knick-Training', lwfehl: 'Richtig geschrieben?', lwluecke: 'Lückensätze', lwgross: 'Nomen groß', lwsilb: 'Silben', lwsatz: 'Lernwort-Sätze', flu: 'Fläche und Umfang', koer: 'Körper', netz: 'Würfelnetze', sym: 'Symmetrie', diag: 'Diagramme', wkt: 'Wahrscheinlichkeit', komb: 'Kombinieren'
   };
   var GROUPS = [
+    { n: 'Religion: Mose', t: ['moa', 'mob', 'moc', 'mod', 'moe', 'mof', 'mow', 'mot'] },
     { n: 'Musiktest: Der Nussknacker', t: ['nkh', 'nkg', 'nkp', 'nkb', 'nkt', 'nki', 'nks'] },
     { n: 'Sachunterricht: Sexualkunde', t: ['sxo', 'sxj', 'sxp', 'sxy', 'sxf', 'sxs', 'sxk'] }, { n: 'Längen mit Komma', t: ['lkk', 'lkg', 'lkm', 'lkw', 'lkv', 'lkr', 'lkb', 'lkrd', 'lke', 'lkp', 'lkwg'] }, { n: 'Die 4 Fälle', t: ['nom', 'geni', 'dat', 'akk', 'ftab', 'fall'] }, { n: 'Wortarten: Nomen & Pronomen', t: ['wnom', 'wpro', 'wart'] },
     { n: 'Mathe-Arbeit: Zahlen bis 1 Million', t: ['mvn', 'mzw', 'mdik', 'mkr'] }, { n: 'Sachunterricht: Baderegeln', t: ['sbk', 'sbl', 'sbr'] },
@@ -8897,6 +9192,19 @@ window.EULE = (function () {
       { id: 'muzahl', n: 'Zählen & Kästen', t: ['mzahl', 'mzahl', 'mtakt', 'mtakt'] },
       { id: 'muhoer', n: 'Hör-Rätsel', t: ['mhoer'], len: 8 }
     ],
+    re: [
+      { id: 'motest', n: 'Mose-Training: alles gemischt', ka: true, len: 14, t: ['moa', 'moa', 'mob', 'mob', 'moc', 'mod', 'mod', 'moe', 'moe', 'mof', 'mof', 'mow'] },
+      { id: 'mokarten', n: 'Mose-Karten', cards: true, deck: 'mo', t: [] },
+      { id: 'moprobe1', n: 'Mose-Probe 1 · Normal', ka: true, pro: true, probe: true, len: 15, t: ['moa', 'moa', 'mob', 'mob', 'moc', 'mod', 'mod', 'moe', 'moe', 'mof', 'mof', 'mow', 'mot'] },
+      { id: 'moprobe2', n: 'Mose-Probe 2 · Generalprobe', ka: true, pro: true, probe: true, hard: true, len: 17, t: ['moa', 'moa', 'mob', 'mob', 'moc', 'moc', 'mod', 'mod', 'moe', 'moe', 'mof', 'mof', 'mow', 'mot', 'mot'] },
+      { id: 'moaeg', n: 'Ägypten & Sklavenarbeit', len: 10, t: ['moa'] },
+      { id: 'mokorb', n: 'Mose im Korb & im Palast', len: 10, t: ['mob'] },
+      { id: 'moflucht', n: 'Mose muss fliehen', len: 9, t: ['moc', 'moc', 'moc', 'mow'] },
+      { id: 'modorn', n: 'Der brennende Dornbusch', len: 10, t: ['mod'] },
+      { id: 'moplag', n: 'Die Plagen', len: 10, t: ['moe'] },
+      { id: 'mopass', n: 'Das Passahfest', len: 10, t: ['mof'] },
+      { id: 'motext', n: 'Eigene Texte schreiben', len: 3, t: ['mot'] }
+    ],
     su: [
       { id: 'sxtest', n: 'Training: Sexualkunde', ka: true, len: 15, t: ['sxo', 'sxo', 'sxj', 'sxj', 'sxp', 'sxp', 'sxp', 'sxy', 'sxy', 'sxf', 'sxf', 'sxs', 'sxs', 'sxk', 'sxk'] },
       { id: 'sxkarten', n: 'Sexualkunde-Karten', cards: true, deck: 'sx', t: [] },
@@ -8938,7 +9246,7 @@ window.EULE = (function () {
       { id: 'elesen', n: 'Read & Listen', t: ['esatz', 'esatz', 'emal', 'emal', 'ehoer', 'ehoer'] }
     ]
   };
-  if (window.EULE) EULE.topicName = function (id) { var tp = topicById(id); return tp ? tp.n + (tp.baust ? '' : ({ d: ' (Deutsch)', mu: ' (Musik)', en: ' (Englisch)', su: ' (Sachunterricht)' }[subjOf(id)] || ' (Mathe)')) : id; };
+  if (window.EULE) EULE.topicName = function (id) { var tp = topicById(id); return tp ? tp.n + (tp.baust ? '' : ({ d: ' (Deutsch)', mu: ' (Musik)', en: ' (Englisch)', su: ' (Sachunterricht)', re: ' (Religion)' }[subjOf(id)] || ' (Mathe)')) : id; };
   var RULES_D = ['rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6'];
   function todayRule() { var d = new Date(); return RULES_D[Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) % RULES_D.length]; }
   (function () {
@@ -8946,8 +9254,8 @@ window.EULE = (function () {
     Object.defineProperty(rt, 't', { get: function () { return topicById(todayRule()).t; } });
     Object.defineProperty(rt, 'n', { get: function () { return 'Regel des Tages: ' + topicById(todayRule()).n.replace('Regel: ', ''); } });
   })();
-  function topicById(id) { var all = TOPICS.m.concat(TOPICS.d, TOPICS.mu, TOPICS.en, TOPICS.su); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return all[0]; }
-  function subjOf(id) { function has(k) { return TOPICS[k].some(function (t) { return t.id === id; }); } return has('d') ? 'd' : has('mu') ? 'mu' : has('en') ? 'en' : has('su') ? 'su' : 'm'; }
+  function topicById(id) { var all = TOPICS.m.concat(TOPICS.d, TOPICS.mu, TOPICS.en, TOPICS.su, TOPICS.re); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return all[0]; }
+  function subjOf(id) { function has(k) { return TOPICS[k].some(function (t) { return t.id === id; }); } return has('d') ? 'd' : has('mu') ? 'mu' : has('en') ? 'en' : has('su') ? 'su' : has('re') ? 're' : 'm'; }
 
   /* ---------- Speicher ---------- */
   function store(key, val) { try { if (val === undefined) { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } return null; }
@@ -9021,7 +9329,7 @@ window.EULE = (function () {
     if (tp.cards || tp.bild || tp.routine) return [];
     if (tp.baust) return buildBaust();
     var LVL = window.EULE ? EULE.lv(topicId) : 2;
-    KA_EASY = LVL === 1;
+    KA_EASY = LVL === 1; MO_CUR = tp;
     if (!tp.pro && !tp.lesen) { if (LVL === 1) n = Math.max(5, Math.round(n * 0.8)); else if (LVL === 3) n += 2; }
     OWN = (store(K.own) || []).filter(function (s) { return s && s.trim().length > 3; });
     var lesenCount = tp.lesen ? Math.min(tp.lesen, n) : 0, lesenTasks = [], used = [];
@@ -9084,7 +9392,7 @@ window.EULE = (function () {
   function saveRound() { store(K.round, state); }
 
   var el = {};
-  ['rankMedal', 'rankName', 'rankNext', 'rankFill', 'starCount', 'breakInfo', 'breakText', 'breakStart', 'subjM', 'subjD', 'subjMu', 'subjEn', 'subjSu', 'progBox', 'fcView', 'topics', 'progLabel', 'streakPill', 'topicLabel', 'segments', 'card',
+  ['rankMedal', 'rankName', 'rankNext', 'rankFill', 'starCount', 'breakInfo', 'breakText', 'breakStart', 'subjM', 'subjD', 'subjMu', 'subjEn', 'subjSu', 'subjRe', 'progBox', 'fcView', 'topics', 'progLabel', 'streakPill', 'topicLabel', 'segments', 'card',
    'taskView', 'endView', 'tag', 'question', 'visual', 'answerForm', 'answer', 'unit', 'checkBtn', 'hintBtn', 'options', 'feedback', 'nextBtn', 'endStars', 'endScore', 'endMsg', 'record', 'endNews', 'againBtn',
    'badgeSum', 'badgeGrid', 'levelSum', 'levelBody', 'breakLen', 'ownSentences', 'saveOwn', 'ownSaved', 'blitzReset', 'resetBtn',
    'breakView', 'timer', 'memArea', 'memPairs', 'memMoves', 'memGrid', 'memMsg', 'memNew', 'breakStop', 'breakOver', 'breakBack']
@@ -9099,6 +9407,7 @@ window.EULE = (function () {
     document.body.classList.toggle('mus', subj === 'mu');
     document.body.classList.toggle('eng', subj === 'en');
     document.body.classList.toggle('sach', subj === 'su');
+    document.body.classList.toggle('reli', subj === 're'); el.subjRe.setAttribute('aria-pressed', subj === 're' ? 'true' : 'false');
     el.subjSu.setAttribute('aria-pressed', subj === 'su' ? 'true' : 'false');
     el.subjM.setAttribute('aria-pressed', subj === 'm' ? 'true' : 'false');
     el.subjD.setAttribute('aria-pressed', subj === 'd' ? 'true' : 'false');
@@ -9264,7 +9573,7 @@ window.EULE = (function () {
   }
   function renderTask() {
     var t = state.tasks[state.i], isMulti = t.inp === 'multi', isMC = t.inp === 'mc' || isMulti;
-    el.tag.className = 'tag' + (t.deu ? ' d' : '') + (t.mus ? ' mu' : '') + (t.en ? ' en' : '') + (t.sach ? ' su' : '') + (t.type === 'sach' ? ' pro' : '');
+    el.tag.className = 'tag' + (t.deu ? ' d' : '') + (t.mus ? ' mu' : '') + (t.en ? ' en' : '') + (t.sach ? ' su' : '') + (t.rel ? ' re' : '') + (t.type === 'sach' ? ' pro' : '');
     el.tag.textContent = TYPE_LABEL[t.type] + (t.sub ? ' · ' + t.sub : '');
     el.question.innerHTML = t.q;
     el.visual.innerHTML = visualFor(t);
@@ -9335,7 +9644,7 @@ window.EULE = (function () {
       if (state.newRecord) { rec[state.topic] = right; store(K.rec, rec); best = right; }
       state.recordSaved = true; saveRound();
     }
-    var nm = topicById(state.topic).n + (topicById(state.topic).baust ? '' : ({ d: ' (Deutsch)', mu: ' (Musik)', en: ' (Englisch)' }[subjOf(state.topic)] || ' (Mathe)'));
+    var nm = topicById(state.topic).n + (topicById(state.topic).baust ? '' : ({ d: ' (Deutsch)', mu: ' (Musik)', en: ' (Englisch)', re: ' (Religion)' }[subjOf(state.topic)] || ' (Mathe)'));
     el.record.textContent = state.newRecord ? 'Neuer Rekord bei „' + nm + '“: ' + right + ' von ' + n + '!' : 'Dein Rekord bei „' + nm + '“: ' + (best != null ? best : right) + ' von ' + n;
   }
 
@@ -9347,7 +9656,7 @@ window.EULE = (function () {
   ];
   var BADGES = [
     { id: 'runde1', n: 'Los geht’s', d: 'Die erste Runde geschafft' }, { id: 'mathe1', n: 'Mathe-Start', d: 'Eine Mathe-Runde geschafft' },
-    { id: 'deutsch1', n: 'Deutsch-Start', d: 'Eine Deutsch-Runde geschafft' }, { id: 'musik1', n: 'Musik-Start', d: 'Eine Musik-Runde oder einen Kartenstapel geschafft' }, { id: 'sach1', n: 'Sach-Start', d: 'Eine Sachunterricht-Runde oder einen Kartenstapel geschafft' },
+    { id: 'deutsch1', n: 'Deutsch-Start', d: 'Eine Deutsch-Runde geschafft' }, { id: 'musik1', n: 'Musik-Start', d: 'Eine Musik-Runde oder einen Kartenstapel geschafft' }, { id: 'reli1', n: 'Reli-Start', d: 'Eine Religions-Runde oder einen Kartenstapel geschafft' }, { id: 'sach1', n: 'Sach-Start', d: 'Eine Sachunterricht-Runde oder einen Kartenstapel geschafft' },
     { id: 'musikprofi', n: 'Noten-Profi', d: 'Musiktest-Training: 13 von 15 sofort richtig' }, { id: 'englisch1', n: 'English Start', d: 'Eine Englisch-Runde oder einen Englisch-Stapel geschafft' }, { id: 'englischprofi', n: 'Safari-Profi', d: 'Englischtest-Training: 13 von 15 sofort richtig' }, { id: 'k5profi', n: 'Ready for Year 5', d: 'Vokabeltest wie in Klasse 5: 13 von 15 sofort richtig' }, { id: 'k5zahl', n: 'Zahlen-Kletterin', d: 'Die Zahlen-Leiter bis zur 5. Stufe geschafft' }, { id: 'lernwortprofi', n: 'Lernwort-Ass', d: 'Lernwörter-Kontrolle: 13 von 15 sofort richtig' }, { id: 'schreibprofi', n: 'Schreib-Profi', d: 'Klassenarbeit Geschichte: 13 von 15 sofort richtig' }, { id: 'karten', n: 'Karten-Ass', d: 'Alle Karteikarten beim ersten Mal gewusst' }, { id: 'serie5', n: 'Fünfer-Serie', d: '5 richtig hintereinander' },
     { id: 'serie10', n: 'Zehner-Serie', d: '10 richtig hintereinander' }, { id: 'perfekt', n: 'Fehlerfrei', d: 'Eine Runde ohne Fehler' },
     { id: 'alle', n: 'Entdeckerin', d: 'Jedes Thema einmal geübt' }, { id: 'diktat', n: 'Diktat-Ass', d: 'Diktat-Runde: 5 von 6 sofort richtig' },
@@ -9398,7 +9707,7 @@ window.EULE = (function () {
       if (zLoad().l >= 5) give('k5zahl');
     } else {
       var right = countRight(), subj = subjOf(state.topic);
-      give('runde1'); give(subj === 'm' ? 'mathe1' : subj === 'd' ? 'deutsch1' : subj === 'en' ? 'englisch1' : subj === 'su' ? 'sach1' : 'musik1');
+      give('runde1'); give(subj === 'm' ? 'mathe1' : subj === 'd' ? 'deutsch1' : subj === 'en' ? 'englisch1' : subj === 'su' ? 'sach1' : subj === 're' ? 'reli1' : 'musik1');
       if (state.topic === 'etest' && right >= 13) give('englischprofi');
       if (state.topic === 'k5probe' && right >= 13) give('k5profi');
       if (state.topic === 'lwtest' && right >= 13) give('lernwortprofi');
@@ -9790,7 +10099,7 @@ window.EULE = (function () {
     var s = settings(); s.topic = b.getAttribute('data-topic'); saveSettings(s);
     newRound(s.topic); render();
   });
-  [el.subjM, el.subjD, el.subjMu, el.subjEn, el.subjSu].forEach(function (b) {
+  [el.subjM, el.subjD, el.subjMu, el.subjEn, el.subjSu, el.subjRe].forEach(function (b) {
     b.addEventListener('click', function () {
       var subj = b.getAttribute('data-s'); if (subjOf(state.topic) === subj) return;
       var s = settings(); s.topic = TOPICS[subj][0].id; saveSettings(s);
@@ -10013,7 +10322,39 @@ window.EULE = (function () {
     { id: 's4', c: 'stueck', q: 'Wie sieht es im Reich der Zuckerfee aus?', a: 'Fast alles besteht aus Süßigkeiten. Es gibt auch schöne Blumen.' }
   ];
   var FCK = { st: 'eule-karten', run: 'eule-karten-runde', cat: 'eule-karten-thema' };
+  var FC_MO = [
+    { id: 'a1', c: 'aeg', q: 'Wer war der Pharao?', a: 'Der König in Ägypten. Das Volk verehrte ihn als lebenden Gott.' },
+    { id: 'a2', c: 'aeg', q: 'Was sind Pyramiden?', a: 'Gräber für Pharaonen und ihre Frauen, mit quadratischer Grundfläche. Innen lagen oft Schmuck und Schätze.' },
+    { id: 'a3', c: 'aeg', q: 'Was machten die Aufseher?', a: 'Sie kontrollierten die Arbeit der Sklaven, oft mit viel Gewalt.' },
+    { id: 'a4', c: 'aeg', q: 'Wie lebten die Israeliten in Ägypten?', a: 'Als Sklaven: harte Arbeit, wenig zu essen, einfache Kleidung, Angst.' },
+    { id: 'a5', c: 'aeg', q: 'Wie fühlten sich die Israeliten?', a: 'Schwach, durstig, überhitzt, ängstlich und traurig.' },
+    { id: 'k1', c: 'mose', q: 'Was machte Moses Mutter mit ihrem Baby?', a: 'Sie setzte es in einem Körbchen auf dem Nil aus.' },
+    { id: 'k2', c: 'mose', q: 'Was dachte und fühlte Moses Mutter?', a: 'Sie hatte Angst, dass ihr Kind ertrinkt oder ihm jemand etwas tut. Sie hoffte, dass es gerettet wird.' },
+    { id: 'k3', c: 'mose', q: 'Wie wuchs Mose auf?', a: 'Im Palast des Pharao, wie ein Prinz. Er lernte Ägyptisch, Bogenschießen und Reiten.' },
+    { id: 'k4', c: 'mose', q: 'Warum war Mose hin- und hergerissen?', a: 'Er lebte wie ein Prinz, gehörte aber zu den Israeliten und sah, wie schlecht es ihnen ging.' },
+    { id: 'k5', c: 'mose', q: 'Wie lebt ein Prinz?', a: 'Diener, schöne Gewänder, reichlich zu essen, Wettspiele, Bogenschießen, ein freier Mann.' },
+    { id: 'f1', c: 'mose', q: 'Warum musste Mose fliehen, und wohin?', a: 'Er hatte einen Aufseher erschlagen, um den Israeliten zu helfen. Er floh nach Midian.' },
+    { id: 'f2', c: 'mose', q: 'Welche Sorgen hatte Mose auf der Flucht?', a: 'Finden und töten sie mich? Wo gibt es Essen und Trinken? War das richtig?' },
+    { id: 'd1', c: 'dorn', q: 'Wo sprach Gott mit Mose?', a: 'Aus einem brennenden Dornbusch.' },
+    { id: 'd2', c: 'dorn', q: 'Welchen Auftrag bekam Mose?', a: 'Zurückgehen, die Freilassung fordern und die Israeliten aus Ägypten herausführen.' },
+    { id: 'd3', c: 'dorn', q: '„Wer bin ich, dass ich die Israeliten herausführen könnte?“ – Was antwortet Gott?', a: '„Ich bin mit dir, ich habe dich gesandt.“' },
+    { id: 'd4', c: 'dorn', q: '„Was soll ich sagen, wer mich gesandt hat?“ – Was antwortet Gott?', a: '„Ich bin der Ich-bin-da.“' },
+    { id: 'd5', c: 'dorn', q: '„Ich bin keiner, der gut reden kann.“ – Was antwortet Gott?', a: '„Ich bin mit dir und sage dir, was du reden sollst.“' },
+    { id: 'd6', c: 'dorn', q: '„Schicke doch einen anderen, Herr!“ – Was antwortet Gott?', a: '„Aaron, dein Bruder, wird dir helfen und zum Volk reden.“' },
+    { id: 'd7', c: 'dorn', q: 'Gott ist wie … Nenne drei Vergleiche.', a: 'Wie ein Licht im Dunkeln, wie ein guter Vater, wie ein Freund, der immer zu uns steht.' },
+    { id: 'p1', c: 'plag', q: 'Warum sandte Gott die Plagen?', a: 'Damit der Pharao die Israeliten freilässt.' },
+    { id: 'p2', c: 'plag', q: 'Nenne die neun Plagen.', a: 'Nilwasser zu Blut, Frösche, Stechmücken – Ungeziefer, Viehseuche, Eitergeschwüre – Hagel, Heuschrecken, Finsternis.' },
+    { id: 'p3', c: 'plag', q: 'Was tat der Pharao nach den neun Plagen?', a: 'Er ließ die Israeliten trotzdem nicht ziehen. Sie mussten weiter hart arbeiten.' },
+    { id: 'p4', c: 'plag', q: 'Welche letzte Plage kündigte Gott an?', a: 'Den Tod der Erstgeborenen.' },
+    { id: 's1', c: 'pass', q: 'Woran erinnert das Passahfest?', a: 'An die Nacht, in der die Israeliten Ägypten verlassen durften.' },
+    { id: 's2', c: 'pass', q: 'Was bedeutet die Mazze?', a: 'Dünnes Brot ohne Sauerteig: Beim Auszug war nur wenig Zeit.' },
+    { id: 's3', c: 'pass', q: 'Was bedeutet das Salzwasser?', a: 'Die Tränen des Volkes Israel.' },
+    { id: 's4', c: 'pass', q: 'Was bedeutet die Petersilie?', a: 'Sie ist grün: Hoffnung auf Freiheit.' },
+    { id: 's5', c: 'pass', q: 'Was bedeuten die bitteren Kräuter?', a: 'Das anstrengende Leben als Sklaven.' },
+    { id: 's6', c: 'pass', q: 'Was bedeutet der braune Brei?', a: 'Die Lehmziegel, die die Israeliten herstellen mussten.' }
+  ];
   var DECKS = {
+    mo: { cards: FC_MO, cat: { aeg: 'Ägypten', mose: 'Mose', dorn: 'Dornbusch', plag: 'Plagen', pass: 'Passahfest' }, sfx: '-mo', badge: 'reli1', intro: function (n) { return 'Für den Reli-Test: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini ist stolz auf dich!' },
     nk: { cards: FC_NK, cat: { gesch: 'Die Geschichte', pers: 'Hauptpersonen', ball: 'Ballett & Suite', tsch: 'Tschaikowsky', inst: 'Instrumente', stueck: 'Die Stücke' }, sfx: '-nk', badge: 'musik1', intro: function (n) { return 'Zum Musiktest Nussknacker: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini tanzt den Blumenwalzer!' },
     sx: { cards: FC_SX, cat: { koerper: 'Körper', junge: 'Der Junge', pub: 'Pubertät', zyklus: 'Zyklus', baby: 'Vom Ei zum Baby', bauch: 'Baby im Bauch', pflege: 'Pflege & Lebensphasen' }, sfx: '-sx', badge: 'sach1', intro: function (n) { return 'Für die Sachunterricht-Arbeit Sexualkunde: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini ist stolz auf dich!' },
     su: { cards: FC_SU, cat: { bade: 'Baderegeln', bad2: 'Im Schwimmbad' }, sfx: '-su', badge: 'sach1', intro: function (n) { return 'Zum Sachtest Schwimmen: Frage lesen, Antwort laut sagen, umdrehen, vergleichen. ' + n + ' Karten.'; }, cheer: 'Fini springt vor Freude ins Wasser!' },
@@ -10190,9 +10531,10 @@ window.EULE = (function () {
   /* ---------- Startseite wie Level Up 5 ---------- */
   var HOME = {
     m: { n: 'Mathe', go: 'Mathe üben' }, d: { n: 'Deutsch', go: 'Deutsch üben' },
-    mu: { n: 'Musik', go: 'Musik üben' }, en: { n: 'Englisch', go: 'Englisch üben' }, su: { n: 'Sachunterricht', go: 'Sachunterricht üben' }
+    mu: { n: 'Musik', go: 'Musik üben' }, en: { n: 'Englisch', go: 'Englisch üben' }, su: { n: 'Sachunterricht', go: 'Sachunterricht üben' }, re: { n: 'Religion', go: 'Religion üben' }
   };
   var ARBEITEN = [
+    { s: 're', n: 'Religion', what: 'Reli-Test: Mose', topic: 'motest' },
     { s: 'su', n: 'Sachunterricht', what: 'Sachunterricht-Arbeit: Sexualkunde', topic: 'sxtest' },
     { s: 'm', n: 'Mathe', what: 'Mathe-Arbeit: Längen mit Komma (km, m, cm, mm)', topic: 'lkprobe' },
     { s: 'd', n: 'Deutsch', what: 'Deutsch-Arbeit: Die 4 Fälle, Nomen & Pronomen', topic: 'fprobe' },
@@ -10205,7 +10547,7 @@ window.EULE = (function () {
   resolve = function (result, feedback) {
     try {
       var d = store(HK.days) || {}, dn = dayNum(), s = subjOf(state.topic), tq = state.tasks[state.i] || {};
-      if (topicById(state.topic).baust) s = tq.deu ? 'd' : tq.mus ? 'mu' : tq.en ? 'en' : tq.sach ? 'su' : 'm';
+      if (topicById(state.topic).baust) s = tq.deu ? 'd' : tq.mus ? 'mu' : tq.en ? 'en' : tq.sach ? 'su' : tq.rel ? 're' : 'm';
       d[dn] = d[dn] || {}; d[dn][s] = (d[dn][s] || 0) + 1;
       Object.keys(d).forEach(function (k) { if (+k < dn - 30) delete d[k]; });
       store(HK.days, d);
@@ -10222,6 +10564,8 @@ window.EULE = (function () {
     /* Musiktest Nussknacker Mi 16.12. und Deutsch-Arbeit „Die 4 Fälle“ Do 17.12.2026 (Emilias Klasse) – überschreibt nur leere oder vergangene Termine */
     if (!d._nk1612) { if (!d.mu || daysUntil(d.mu) < 0) d.mu = '2026-12-16'; if (!d.d || daysUntil(d.d) < 0) d.d = '2026-12-17'; d._nk1612 = 1; store(HK.dates, d); }
     if (!d._sx0912) { if (!d.su || daysUntil(d.su) < 0) d.su = '2026-12-09'; d._sx0912 = 1; store(HK.dates, d); }
+    /* Reli-Test Mose: erster Schultag nach den Weihnachtsferien, Mo 11.01.2027 */
+    if (!d._mo1101) { if (!d.re || daysUntil(d.re) < 0) d.re = '2027-01-11'; d._mo1101 = 1; store(HK.dates, d); }
     return d; }
   function fmtDay(iso) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function daysUntil(iso) { var t = new Date(); t.setHours(12, 0, 0, 0); var d = new Date(iso + 'T12:00:00'); return Math.round((d - t) / 86400000); }
@@ -10236,14 +10580,14 @@ window.EULE = (function () {
       if (!iso) txt = '<b>' + a.what + '</b>Termin bei „Für Eltern“ eintragen, dann zählt Fini die Tage.';
       else {
         var n = daysUntil(iso);
-        if (n > 1) { num = n; txt = '<b>Tage bis ' + (a.s === 'mu' ? 'zum Musiktest' : a.s === 'su' ? 'zur Sachunterricht-Arbeit' : a.s === 'm' ? 'zur Mathe-Arbeit' : 'zum ' + a.n + '-Test') + '</b>am ' + fmtDay(iso) + '. ' + a.what + '.'; }
+        if (n > 1) { num = n; txt = '<b>Tage bis ' + (a.s === 're' ? 'zum Reli-Test' : a.s === 'mu' ? 'zum Musiktest' : a.s === 'su' ? 'zur Sachunterricht-Arbeit' : a.s === 'm' ? 'zur Mathe-Arbeit' : 'zum ' + a.n + '-Test') + '</b>am ' + fmtDay(iso) + '. ' + a.what + '.'; }
         else if (n === 1) { num = '1'; txt = '<b>Tag – morgen ist es so weit!</b>' + a.what + '. Heute noch einmal üben.'; }
         else if (n === 0) { num = 'Heute'; small = true; txt = '<b>Viel Glück!</b>Du hast gut geübt.'; }
         else { num = '✓'; txt = '<b>Vorbei.</b>Weiter üben hilft für die nächste Arbeit.'; }
       }
       return '<button type="button" class="ka ' + a.s + '" data-home-topic="' + a.topic + '"><span class="ka-subj">' + a.n + '</span><span class="ka-num' + (small ? ' small' : '') + '">' + num + '</span><p>' + txt + '</p></button>';
     }).join('');
-    document.getElementById('homeSubs').innerHTML = ['m', 'd', 'su', 'mu', 'en'].map(function (s) {
+    document.getElementById('homeSubs').innerHTML = ['m', 'd', 're', 'su', 'mu', 'en'].map(function (s) {
       var c = today[s] || 0, types = subjTypes(s), sure = types.filter(function (t) { return levelOf(st[t]) === 'good'; }).length;
       var pct = Math.min(100, Math.round(c / DAY_GOAL * 100));
       return '<button type="button" class="hsub ' + s + '" data-home-subj="' + s + '"><span class="hsub-top">' + iconFor(s) + '<span><span class="hsub-name">' + HOME[s].n + '</span><span class="hsub-what">' + TOPICS[s][0].n + '</span></span></span>' +
@@ -10254,7 +10598,7 @@ window.EULE = (function () {
     var row = '', names = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], streak = 0, all = store(HK.days) || {};
     for (var i = 6; i >= 0; i--) {
       var k = dn - i, dc = all[k] || {}, dd = new Date(now.getTime() - i * 86400000);
-      row += '<div class="wd' + (i === 0 ? ' today' : '') + '"><span>' + names[dd.getDay()] + '</span><span class="wd-star">' + (((planLog()[k] || {}).plan) ? '⭐' : '') + '</span><span class="wd-dots">' + ['m', 'd', 'su', 'mu', 'en'].map(function (s) { return '<i class="' + (dc[s] ? s : '') + '"></i>'; }).join('') + '</span></div>';
+      row += '<div class="wd' + (i === 0 ? ' today' : '') + '"><span>' + names[dd.getDay()] + '</span><span class="wd-star">' + (((planLog()[k] || {}).plan) ? '⭐' : '') + '</span><span class="wd-dots">' + ['m', 'd', 're', 'su', 'mu', 'en'].map(function (s) { return '<i class="' + (dc[s] ? s : '') + '"></i>'; }).join('') + '</span></div>';
     }
     for (var j = 0; j < 60; j++) { var e = all[dn - j]; if (e && Object.keys(e).length) streak++; else if (j > 0) break; }
     document.getElementById('weekRow').innerHTML = row;
@@ -10315,6 +10659,7 @@ window.EULE = (function () {
      Je Kapitel zählen die letzten 10 Antworten (richtig = 1, beim 2. Versuch = ½). Wer noch keine 8 Antworten hat, bekommt den Rest als „noch nicht geübt“ – so steigen die Prozente erst mit genug Übung. */
   function fitPct(type) { var e = loadStats()[type]; if (!e || !e.h || !e.h.length) return 0; var last = e.h.slice(-10), sc = 0; last.forEach(function (r) { sc += r === 'right' ? 1 : r === 'second' ? 0.5 : 0; }); return Math.round(sc / Math.max(last.length, 8) * 100); }
   var FIT = {
+    re: { n: 'Reli-Test: Mose', ch: [['moa', 'Ägypten & Sklavenarbeit', 'moaeg'], ['mob', 'Korb & Palast', 'mokorb'], ['moc', 'Flucht', 'moflucht'], ['mod', 'Dornbusch', 'modorn'], ['moe', 'Plagen', 'moplag'], ['mof', 'Passahfest', 'mopass'], ['mot', 'Eigene Texte', 'motext']], probes: ['moprobe1', 'moprobe2'] },
     mu: { n: 'Musiktest: Der Nussknacker', ch: [['nkg', 'Die Geschichte', 'nkgesch'], ['nkp', 'Die Hauptpersonen', 'nkpers'], ['nkb', 'Ballett & Suite', 'nkball'], ['nkt', 'Tschaikowsky', 'nktsch'], ['nki', 'Marsch, Celesta, Harfe', 'nkinst'], ['nks', 'Die wichtigen Stücke', 'nkstueck'], ['nkh', '🎧 Hörproben', 'nkhoer']], probes: ['nkprobe1', 'nkprobe2'] },
     d: { n: 'Deutsch-Arbeit: Fälle, Nomen & Pronomen', ch: [['nom', '1. Fall – Nominativ', 'nomi'], ['geni', '2. Fall – Genitiv', 'genit'], ['dat', '3. Fall – Dativ', 'dativ'], ['akk', '4. Fall – Akkusativ', 'akkus'], ['ftab', 'Fälle-Tabelle', 'ftab'], ['fall', 'Fälle erkennen', 'faelle'], ['fstol', 'Fälle-Stolperfallen', 'fstol'], ['wnom', 'Nomen', 'wnomen'], ['wpro', 'Pronomen', 'wprono'], ['wart', 'Wortarten erkennen', 'wortart']], probes: ['fprobe', 'fprobe2'] }
   };
@@ -10322,7 +10667,7 @@ window.EULE = (function () {
   function fitTotal(s) { var ch = FIT[s].ch; return Math.round(ch.reduce(function (a, c) { return a + fitPct(c[0]); }, 0) / ch.length); }
   function renderFit(D) {
     var box = document.getElementById('planFit'); if (!box) return;
-    var show = ['mu', 'd'].filter(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 14; }).sort(function (a, b) { return D[a] - D[b]; });
+    var show = ['mu', 'd', 're'].filter(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= (s === 're' ? 18 : 14); }).sort(function (a, b) { return D[a] - D[b]; });
     if (!show.length) { box.hidden = true; box.innerHTML = ''; return; }
     var R = probeRes(), col = function (p) { return p >= 80 ? 'good' : p >= 50 ? 'mid' : 'low'; };
     box.innerHTML = '<h3 class="fit-h">So fit bist du schon</h3>' + show.map(function (s) {
@@ -10333,7 +10678,7 @@ window.EULE = (function () {
       var msg = tot >= 85 ? 'Super – das sitzt! Jetzt nur noch wiederholen.' : tot >= 60 ? 'Schon richtig gut! Übe noch: <b>' + wk[1] + '</b>.' : tot > 0 ? 'Da geht noch was! Am meisten lohnt sich: <b>' + wk[1] + '</b>.' : 'Noch nicht geübt – fang mit dem Tagesplan an.';
       return '<div class="fit-card ' + s + '"><div class="fit-top"><span class="fit-n">' + F.n + '<small>' + (D[s] === 0 ? 'heute' : D[s] === 1 ? 'morgen' : 'in ' + D[s] + ' Tagen') + (lg ? ' · letzte Probe: Note ' + lg : '') + '</small></span><span class="fit-big ' + col(tot) + '">' + tot + ' %</span></div>' +
         '<p class="fit-msg">' + msg + '</p><ul class="fit-list">' + F.ch.map(function (c) { var p = fitPct(c[0]); return '<li><button type="button" class="fit-row" data-plan-topic="' + c[2] + '"><span class="fit-l">' + c[1] + '</span><span class="fit-bar"><i class="' + col(p) + '" style="width:' + Math.max(p, 3) + '%"></i></span><b class="fit-p">' + p + ' %</b></button></li>'; }).join('') + '</ul>' +
-        (s === 'mu' ? '<button type="button" class="plan-link" data-plan-topic="nkheft">📖 Heft-Lösungen ansehen</button>' : '') + '</div>';
+        (s === 'mu' ? '<button type="button" class="plan-link" data-plan-topic="nkheft">📖 Heft-Lösungen ansehen</button>' : s === 're' ? '<button type="button" class="plan-link" data-plan-topic="moheft">📖 Heft-Lösungen</button> · <button type="button" class="plan-link" data-plan-topic="mospiel">🧠 Paare-Spiel</button>' : '') + '</div>';
     }).join('') + '<p class="fit-legend">Die Prozente zeigen, wie sicher deine letzten Antworten waren. Grün ab 80 %. Tippe auf ein Kapitel, um es zu üben.</p>';
     box.hidden = false;
   }
@@ -10369,7 +10714,90 @@ window.EULE = (function () {
     var ov = document.getElementById('nkHeft'); ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = '';
     if (b.hasAttribute('data-plan-topic')) openTopic(b.getAttribute('data-plan-topic'));
   });
-  var SUBJ_TEST = { m: 'Mathe-Arbeit', d: 'Deutsch-Arbeit', mu: 'Musiktest', su: 'Sachunterricht-Arbeit' };
+  var SUBJ_TEST = { m: 'Mathe-Arbeit', d: 'Deutsch-Arbeit', mu: 'Musiktest', su: 'Sachunterricht-Arbeit', re: 'Reli-Test' };
+  /* ---------- Religion: Tagesplan, Weg-Karte, Heft-Lösungen und Paare-Spiel ---------- */
+  var MO_FREI = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'];
+  var MO_KAP = ['moaeg', 'mokorb', 'moflucht', 'modorn', 'moplag', 'mopass'];
+  var MO_STUFE = { 1: 'Stufe 1: erkennen und ankreuzen', 2: 'Stufe 2: Lücken und kurze Antworten', 3: 'Stufe 3: selbst schreiben' };
+  /* Schritte: jedes Kapitel dreimal (jedes Mal eine Stufe höher), dazwischen zwei Schreib-Runden */
+  var MO_SCHRITTE = MO_KAP.map(function (t) { return [t, 1]; }).concat(MO_KAP.map(function (t) { return [t, 2]; }), [['motext', 1]], MO_KAP.map(function (t) { return [t, 3]; }), [['motext', 2]]);
+  function moIso(off) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function moPlan(Dre, L, items, bonus, dn) {
+    bonus.push(['🧠 Paare-Spiel Mose', 'mospiel'], ['Mose-Karten', 'mokarten'], ['📖 Mose-Heft mit Lösungen', 'moheft']);
+    if (Dre <= 2) {
+      var p = nextProbe(FIT.re.probes, dn), tp = topicById(p.id), wk = fitWeakest('re');
+      items.push({ s: 're', d: Dre, title: 'Religion: ' + tp.n.replace(' · ', ' – ') + (p.again ? ' noch einmal' : ''), sub: 'Wie im Test: ohne Tipps, mit Note · ca. 15 Min', min: 15, done: p.done, btn: p.done ? 'Nochmal' : 'Schreiben', topic: p.id });
+      items.push({ s: 're', d: Dre, title: 'Religion: Wackliges festigen – ' + wk[1], sub: 'Sitzt erst zu ' + fitPct(wk[0]) + ' % · ca. 6 Min', min: 6, done: !!L[wk[2]], btn: L[wk[2]] ? 'Nochmal' : 'Los', topic: wk[2] });
+      return;
+    }
+    var open = MO_SCHRITTE.filter(function (x) { return R0(x[0]) - (L[x[0]] ? 1 : 0) < x[1]; }), days = 0;
+    for (var o = 0; o <= Dre - 3; o++) if (MO_FREI.indexOf(moIso(o)) < 0) days++;
+    var quota = Math.min(3, Math.ceil(open.length / Math.max(days, 1))), seen = {}, n = 0;
+    open.forEach(function (x) {
+      if (n >= quota || seen[x[0]]) return; seen[x[0]] = 1; n++;
+      var txt = x[0] === 'motext' ? 'Eigene Texte in ganzen Sätzen' : MO_STUFE[x[1]], min = x[0] === 'motext' ? 10 : x[1] === 3 ? 8 : 7;
+      items.push({ s: 're', d: Dre, title: 'Religion: ' + topicById(x[0]).n, sub: txt + ' · ca. ' + min + ' Min', min: min, done: !!L[x[0]], btn: L[x[0]] ? 'Nochmal' : 'Los', topic: x[0] });
+    });
+    if (!n) items.push({ s: 're', d: Dre, title: 'Religion: Mose-Training', sub: 'Alle Kapitel gemischt · ca. 10 Min', min: 10, done: !!L.motest, btn: L.motest ? 'Nochmal' : 'Los', topic: 'motest' });
+  }
+  /* Moses Weg als Karte: Jede Station leuchtet nach der ersten Runde, ab 80 % gibt es einen Stern */
+  function moWegHtml() {
+    var S = [['moaeg', '⛓️', 'Ägypten', 'moa'], ['mokorb', '🧺', 'Korb & Palast', 'mob'], ['moflucht', '🏃', 'Flucht', 'moc'], ['modorn', '🔥', 'Dornbusch', 'mod'], ['moplag', '🐸', 'Plagen', 'moe'], ['mopass', '🌅', 'Passah & Freiheit', 'mof']], cur = false;
+    var li = S.map(function (x) { var r = R0(x[0]), star = fitPct(x[3]) >= 80 && r >= 2, now = !r && !cur; if (now) cur = true;
+      return '<li class="' + (r ? 'on' : '') + (now ? ' now' : '') + '"><button type="button" data-fach-topic="' + x[0] + '"><span class="mw-i" aria-hidden="true">' + x[1] + '</span><b>' + x[2] + '</b><small>' + (star ? '⭐ sitzt!' : r ? 'Stufe ' + Math.min(3, r) + ' von 3' : now ? 'Hier geht’s los' : 'wartet auf dich') + '</small></button></li>'; }).join('');
+    return '<section class="fach-group"><h3>Begleite Mose in die Freiheit</h3><ol class="mo-weg">' + li + '</ol></section>';
+  }
+  function moOverlay(html) {
+    var ov = document.getElementById('moView'); if (!ov) { ov = document.createElement('div'); ov.id = 'moView'; document.body.appendChild(ov); }
+    ov.innerHTML = '<div class="mo-ov"><div class="mo-in"><button type="button" class="btn" data-mo="close">‹ Zurück</button>' + html + '</div></div>';
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function moClose() { var ov = document.getElementById('moView'); if (ov) { ov.hidden = true; ov.innerHTML = ''; } document.body.style.overflow = ''; }
+  function openMoHeft() {
+    var sec = function (t, a) { return '<div class="mo-box"><b>' + t + '</b><ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; };
+    moOverlay('<p class="mo-eb">Religion · Mose</p><h2>Dein Heft mit Lösungen</h2>' +
+      sec('Ägypten zur Zeit Mose', [MO_FAKT.a_pharao, MO_FAKT.a_pyr + ' ' + MO_FAKT.a_schatz, MO_FAKT.a_aufs, MO_FAKT.a_skl]) +
+      sec('Sklavenarbeit – Gedanken und Gefühle', ['„Wie kommen wir hier raus?“ „Wieso macht er das?“', 'Sie fühlen sich schwach, durstig, überhitzt, ängstlich und traurig.']) +
+      sec('Ein Kind im Weidenkorb', ['„Ich habe Angst, dass mein Kind ertrinkt.“', '„Hoffentlich kommt kein Unwetter.“', '„Ich hoffe, dass jemand Liebes mein Baby findet.“']) +
+      sec('Mose – Prinz oder Israelit?', [MO_FAKT.k_lernt, '<b>Leben als Prinz:</b> Diener, Wettspiele, schöne Gewänder, reichlich zu essen, Bogenschießen, freier Mann', '<b>Leben als Israelit:</b> harte Arbeit, wenig zu essen, Angst, einfache Kleidung, Sklave', '⚠️ Falle: „Diener“ gehört zum <b>Prinzen</b>. Er <b>hat</b> Diener.', 'Mose denkt: „Ich denke, dass ich vielleicht ein Israelit bin und eigentlich kein Ägypter.“', 'Ratschläge für Mose: „Hör auf dein Herz.“ „Rede mit jemandem, dem du vertraust.“ „Hilf den Israeliten, aber ohne Gewalt.“']) +
+      sec('Mose muss fliehen', [MO_FAKT.f_tat + ' ' + MO_FAKT.f_flucht, '„Es kann passieren, dass sie mich finden und töten.“', '„Wo soll ich Essen und Trinken finden?“', '„War das eine gute Idee?“']) +
+      sec('Gottes Auftrag und Moses Zweifel', [MO_FAKT.d_auftrag].concat(MO_EIN.map(function (E) { return '<b>Mose:</b> „' + E[0] + '“<br><b>Gott:</b> „' + E[1] + '“'; }), ['Auch ein Einwand von Mose: „Sie werden mir nicht glauben und nicht auf mich hören.“'])) +
+      sec('Gedanken über Gott', [MO_FAKT.d_bild, 'Wie ist Gott für dich? Da gibt es kein Falsch. Schreib deinen eigenen Vergleich und begründe ihn mit „weil“.']) +
+      sec('Die Plagen über Ägypten', ['⚠️ Falle – warum sandte Gott die Plagen? <b>Damit der Pharao die Israeliten freilässt.</b> (Nicht, damit sie weiterarbeiten!)', 'a) Nilwasser zu Blut, b) Frösche, c) <b>Stechmücken</b>, d) Ungeziefer, e) Viehseuche, f) Eitergeschwüre, g) Hagel, h) Heuschrecken, i) Finsternis', 'Lösung: Tod der <b>Erstgeborenen</b>']) +
+      sec('Das Passahfest', [MO_FAKT.s_fest].concat(MO_ESSEN.map(function (F) { return F[3] + ' <b>' + F[0] + ':</b> ' + MO_FAKT[F[2]]; }))) +
+      sec('Schwierige Wörter richtig schreiben', ['der <b>Israelit</b>, die <b>Israeliten</b>', 'der <b>Ägypter</b>, <b>Ägypten</b>', 'der <b>Pharao</b>, die <b>Pharaonen</b>', 'die <b>Kräuter</b> (Kraut!)', '<b>vielleicht</b>, <b>hoffentlich</b>, <b>eigentlich</b>, <b>passieren</b>', 'Ich denke, <b>dass</b> … / Ich habe Angst, <b>dass</b> … (mit ss)']) +
+      '<button type="button" class="btn primary" data-mo="ueben">Jetzt üben ✓</button>');
+  }
+  /* Paare-Spiel: Frage links und Antwort rechts verbinden – alle Karten liegen offen */
+  var MO_SETS = [
+    ['Passah-Tisch', function () { return MO_ESSEN.map(function (F) { return [F[3] + ' ' + F[0], F[1]]; }); }],
+    ['Mose fragt – Gott antwortet', function () { return MO_EIN.map(function (E) { return ['„' + E[0] + '“', '„' + E[1] + '“']; }); }],
+    ['Bild und Plage', function () { return shuffle(MO_PLAGE).slice(0, 6).map(function (P) { return ['<span class="mo-big">' + P[1] + '</span>', P[0]]; }); }],
+    ['Wer oder was ist das?', function () { return [['Pharao', 'König in Ägypten, verehrt wie ein Gott'], ['Aufseher', 'kontrollierte die Arbeit der Sklaven'], ['Aaron', 'der Bruder von Mose'], ['Midian', 'dorthin floh Mose'], ['Nil', 'Fluss, auf dem das Körbchen schwamm'], ['Pyramide', 'Grab für verstorbene Pharaonen']]; }]
+  ], moG = null;
+  function moGame(k) { var P = MO_SETS[k][1](); moG = { k: k, P: P, l: shuffle(P.map(function (x, i) { return i; })), r: shuffle(P.map(function (x, i) { return i; })), sel: null, ok: {}, bad: 0, err: null }; moGameDraw(); }
+  function moMenu() { moG = null; moOverlay('<p class="mo-eb">Religion · Mose</p><h2>Paare-Spiel</h2><p>Such dir ein Spiel aus. Schaffst du es ohne Fehler?</p>' + MO_SETS.map(function (S, i) { return '<button type="button" class="btn mo-set" data-mo-set="' + i + '">' + ['🫓', '🔥', '🐸', '🔎'][i] + ' ' + S[0] + '</button>'; }).join('')); }
+  function moGameDraw() {
+    var g = moG, n = Object.keys(g.ok).length, fin = n === g.P.length;
+    var card = function (sd, i) { return '<button type="button" class="mo-card' + (g.ok[i] ? ' ok' : g.sel && g.sel[0] === sd && g.sel[1] === i ? ' sel' : g.err && g.err[sd] === i ? ' err' : '') + '" data-mo-card="' + sd + i + '"' + (g.ok[i] ? ' disabled' : '') + '>' + g.P[i][sd === 'l' ? 0 : 1] + '</button>'; };
+    moOverlay('<p class="mo-eb">Paare-Spiel</p><h2>' + MO_SETS[g.k][0] + '</h2><p role="status">' + (fin ? (g.bad ? 'Alle Paare gefunden – mit ' + g.bad + (g.bad === 1 ? ' Fehlversuch' : ' Fehlversuchen') + '. Noch eine Runde ohne Fehler?' : '⭐ Perfekt, kein einziger Fehler!') : 'Tippe links eine Karte an und dann rechts die passende. ' + n + ' von ' + g.P.length + ' Paaren.') + '</p><div class="mo-pairs"><div>' + g.l.map(function (i) { return card('l', i); }).join('') + '</div><div>' + g.r.map(function (i) { return card('r', i); }).join('') + '</div></div>' +
+      (fin ? '<button type="button" class="btn primary" data-mo-set="' + g.k + '">Nochmal</button> ' : '') + '<button type="button" class="btn" data-mo="menu">Anderes Spiel</button>');
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var a = e.target.closest('[data-mo]'), s = e.target.closest('[data-mo-set]'), c = e.target.closest('[data-mo-card]');
+    if (a) { var w = a.getAttribute('data-mo'); if (w === 'menu') moMenu(); else { moClose(); if (w === 'ueben') openTopic('motest'); } return; }
+    if (s) { moGame(+s.getAttribute('data-mo-set')); return; }
+    if (!c || !moG) return;
+    var v = c.getAttribute('data-mo-card'), sd = v[0], i = +v.slice(1), g = moG; g.err = null;
+    if (!g.sel || g.sel[0] === sd) g.sel = [sd, i];
+    else { if (g.sel[1] === i) g.ok[i] = 1; else { g.bad++; g.err = {}; g.err[sd] = i; g.err[g.sel[0]] = g.sel[1]; } g.sel = null; }
+    var y = document.querySelector('.mo-ov').scrollTop; moGameDraw(); document.querySelector('.mo-ov').scrollTop = y;
+    if (Object.keys(g.ok).length === g.P.length && !g.bad) try { confetti(); } catch (x) {}
+  });
+  function moSpecial(id) { if (id === 'moheft') { openMoHeft(); return true; } if (id === 'mospiel') { moMenu(); return true; } return false; }
+
+
 
   /* ---------- Geschichte schreiben: zweimal pro Woche, Emilia wählt selbst den Tag ----------
      An einem Geschichten-Tag fällt der übrige Tagesplan weg (alles wird Bonus).
@@ -10545,7 +10973,7 @@ window.EULE = (function () {
   function renderPlan() {
     var box = document.getElementById('planList'); if (!box) return;
     var dn = dayNum(), L = planLog()[dn] || {}, dates = arbeitDates(), nm = window.EULE ? EULE.name(', ') : '';
-    var D = {}; ['m', 'd', 'mu', 'su'].forEach(function (s) { D[s] = dates[s] ? daysUntil(dates[s]) : null; });
+    var D = {}; ['m', 'd', 'mu', 'su', 're'].forEach(function (s) { D[s] = dates[s] ? daysUntil(dates[s]) : null; });
     function near(s, max) { return D[s] !== null && D[s] >= 1 && D[s] <= max; }
     var items = [], bonus = [];
     /* Musik: Der Nussknacker (Test Mi 16.12.) – jeden Tag ein bis zwei Kapitel aus dem Heft, die letzten zwei Tage Probe mit Note und das wackligste Kapitel.
@@ -10572,6 +11000,7 @@ window.EULE = (function () {
       items.push({ s: 'mu', d: D.mu, title: 'Musik: Training Nussknacker', sub: 'Alle Kapitel gemischt · 1 Runde · ca. 10 Min', min: 10, done: !!L.nktest, btn: L.nktest ? 'Nochmal' : 'Los', topic: 'nktest' });
       bonus.push(['Nussknacker-Karten', 'nkkarten'], ['📖 Heft-Lösungen', 'nkheft']);
     } /* Nach dem Test ist Musik archiviert – kein Bonus mit alten Themen mehr (Wunsch 12.12.2026) */
+    if (near('re', 18)) moPlan(D.re, L, items, bonus, dn);
     /* Sachunterricht: Sexualkunde – Lernplan bis zur Arbeit: jeden Tag ein Kapitel, die letzten zwei Tage Probearbeiten mit Note und das wackligste Kapitel */
     /* [Thema, Beschreibung, Minuten, Tage vor der Arbeit]. Emilia war krank – deshalb ab Fr 4.12. (5 Tage vorher) zwei bis drei Kapitel pro Tag. */
     var SXC = [['sxkoerper', 'Bild beschriften, Lückentext wie im Heft', 10, 6], ['sxjunge', 'Schaft, Eichel, Vorhaut, Samenleiter – mit Bild', 8, 5], ['sxpflege', 'Körperteile, Pflege-Tipps, Lebensphasen', 8, 5],
@@ -10642,6 +11071,11 @@ window.EULE = (function () {
     if (ferien && !freiTag) items.push({ s: 'en', d: null, title: 'Englisch: Fit für Klasse 5', sub: 'Wörter und Sätze für die 5. Klasse · selbst schreiben · ca. 10 Min', min: 10, done: !!L.k5mix, btn: L.k5mix ? 'Nochmal' : 'Los', topic: 'k5mix' });
     else bonus.push(['Englisch: Fit für Klasse 5', 'k5mix']);
     bonus.push(['Englisch: Zahlen-Leiter', 'k5zahl']);
+    /* Reli-Test in den Ferien: Religion jeden Tag, dazu im Wechsel nur EIN weiteres Fach (bleibt bei ca. 30 Min). Der Rest ist Bonus. */
+    if (!freiTag && near('re', 18)) {
+      var wech = [0, 1, 2].map(function (i) { return ['d', 'm', 'en'][(dn + i) % 3]; }).filter(function (w) { return items.some(function (x) { return x.s === w; }); })[0];
+      if (wech) items = items.filter(function (x) { if (x.s === 're' || x.s === wech || (x.d !== null && x.d >= 1)) return true; bonus.push([x.title.replace(/^[^:]+: /, ''), x.topic]); return false; });
+    }
     if (freiTag) { items.forEach(function (x) { bonus.unshift([x.title.replace(/^[^:]+: /, ''), x.topic]); }); items = []; }
     /* ---------- Aufhol-Modus (Wunsch 9.12.2026) ----------
        Bis 5 Tage vor einem Test vergleicht die App, wie sicher die schon dran gewesenen Kapitel sitzen, mit dem Soll
@@ -10673,7 +11107,7 @@ window.EULE = (function () {
     items.sort(function (a, b) { var x = a.d !== null && a.d >= 1 ? a.d : 99, y = b.d !== null && b.d >= 1 ? b.d : 99; return x - y; });
     /* Geschichten-Tag: zweimal pro Woche, Emilia wählt selbst. Nicht kurz vor einer Arbeit (2 Tage vorher und am Tag selbst). */
     var G = gsLoad(), gT = storyDoneToday(G), gW = storiesThisWeek(G), wahl = wahlToday(), SN = nextStory(G), chosen = storyPicked(G);
-    var testSoon = ['m', 'd', 'mu', 'su'].some(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 2; });
+    var testSoon = ['m', 'd', 'mu', 'su', 're'].some(function (s) { return D[s] !== null && D[s] >= 0 && D[s] <= 2; });
     var daysLeft = 7 - ((new Date().getDay() + 6) % 7), needG = STORY_WEEK - gW;
     var offer = !gT && needG > 0 && !testSoon && !catchMsg.length && !freiTag, storyItem = { s: 'd', d: null, title: 'Deutsch: Geschichte schreiben', sub: (chosen ? '„' + SN.t + '“' + (SN.rz ? '' : ' · Einleitung lesen, weiterschreiben') : 'Du suchst dir selbst eine Geschichte aus') + ' · auf den Block · ca. 25 Min', min: 25, done: !!gT, btn: gT ? 'Ansehen' : 'Los', topic: 'geschichte1' };
     var choiceHtml = '';
@@ -10688,7 +11122,7 @@ window.EULE = (function () {
         '<div class="pc-b"><button type="button" class="btn primary" data-wahl="story">✍️ Geschichte schreiben<small>' + STORIES.length + ' Geschichten zur Auswahl · ca. 25 Min · sonst nichts heute</small></button>' +
         '<button type="button" class="btn" data-wahl="plan">📚 Normaler Tagesplan<small>Geschichte an einem anderen Tag</small></button></div></li>';
     } else if (offer && wahl === 'plan') bonus.push(['✍️ Doch lieber Geschichte schreiben', '__story']);
-    var up = ['m', 'd', 'mu', 'su'].filter(function (s) { return D[s] !== null && D[s] >= 0; }).sort(function (a, b) { return D[a] - D[b]; });
+    var up = ['m', 'd', 'mu', 'su', 're'].filter(function (s) { return D[s] !== null && D[s] >= 0; }).sort(function (a, b) { return D[a] - D[b]; });
     var fe = document.getElementById('planFocus');
     var todayT = up.filter(function (s) { return D[s] === 0; }), nextT = up.filter(function (s) { return D[s] >= 1; })[0];
     fe.textContent = todayT.length ? 'Heute: ' + todayT.map(function (s) { return SUBJ_TEST[s]; }).join(' und ') + ' – viel Glück!' : nextT ? 'Fokus: ' + SUBJ_TEST[nextT] + (D[nextT] === 1 ? ' morgen' : ' in ' + D[nextT] + ' Tagen') : 'Heute';
@@ -10721,6 +11155,7 @@ window.EULE = (function () {
     var id = b ? planActs[+b.getAttribute('data-plan')] : c ? c.getAttribute('data-plan-topic') : null;
     if (!id) return;
     e.stopPropagation();
+    if (moSpecial(id)) return;
     if (id === 'nkheft') { openNkHeft(); return; }
     if (id === 'geschichte1') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); return; }
     if (id === '__plan' || id === '__story') { store('eule-wahl', { d: dayNum(), c: id === '__story' ? 'story' : 'plan' }); renderPlan(); if (id === '__story') { if (storyPicked(gsLoad())) openStory(); else openStoryPicker(); } return; }
@@ -10912,7 +11347,7 @@ window.EULE = (function () {
   function showHome(on) {
     document.body.classList.toggle('on-home', on);
     store(HK.home, on ? 'home' : 'ueben');
-    if (on) { document.body.classList.remove('deu', 'mus', 'eng', 'sach'); renderHome(); }
+    if (on) { document.body.classList.remove('deu', 'mus', 'eng', 'sach', 'reli'); renderHome(); }
     else render();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -10934,6 +11369,7 @@ window.EULE = (function () {
 
   /* ---------- Fach-Übersicht: erst alle Kapitel sehen, dann üben ---------- */
   var FACH_GROUPS = {
+    re: [['Für den Reli-Test: Mose', ['motest', 'mokarten', 'moprobe1', 'moprobe2']], ['Die Kapitel', ['moaeg', 'mokorb', 'moflucht', 'modorn', 'moplag', 'mopass', 'motext']]],
     m: [['Neu: Längen mit Komma', ['lkom', 'lkkarte', 'lkkm', 'lkumw', 'lkschreib', 'lkvgl', 'lkrech', 'lkprobe']], ['Zahlen bis 1 Million (letzte Arbeit)', ['ka1m', 'zprobe1', 'zprobe2', 'zvn', 'zzw', 'zdik', 'kreis']], ['Wiederholen', ['ka', 'kaprobe', 'mcheck']], ['Themen', ['pak', 'uhr', 'gro', 'reg', 'zahl', 'schr', 'kopf', 'geo', 'daten']], ['Alles durcheinander', ['mmix']]],
     d: [['Deutsch-Arbeit Do 17.12.: Fälle, Nomen & Pronomen', ['fprobe', 'fprobe2', 'fstol', 'wnomen', 'wprono', 'wortart', 'faelle', 'akkus', 'ftab', 'dativ', 'genit', 'nomi']], ['Rechtschreib-Regeln', ['rsheute', 'rg1', 'rg2', 'rg3', 'rg4', 'rg5', 'rg6', 'rskarten']], ['Diktat & Probe', ['dik', 'dprobe', 'det']],
         ['Mehr üben', ['rs', 'gk', 'wb', 'adj', 'dtrain', 'lwtest', 'lwkarten']], ['Lesen', ['les', 'blz']], ['Alles durcheinander', ['dmix', 'dcheck']]],
@@ -10942,6 +11378,8 @@ window.EULE = (function () {
     en: [['Fit für Klasse 5', ['k5mix', 'k5probe', 'k5karten']], ['Zahlen', ['k5zahl']], ['Wörter', ['k5tier', 'k5farb', 'k5schul', 'k5fam', 'k5tage']], ['Sätze', ['k5klasse', 'k5ich']], ['Grundschule: Safari Park', ['etest', 'ekarten', 'etiere', 'efarben', 'eschreib', 'elesen']]]
   };
   var FACH_DESC = {
+    motest: 'Von jedem Kapitel etwas', mokarten: 'Alles aus dem Heft zum Umdrehen', moprobe1: 'Ohne Tipps, mit Note', moprobe2: 'Mit mehr eigenen Texten, mit Note',
+    moaeg: 'Pharao, Pyramiden, Aufseher, Sklaven', mokorb: 'Moses Mutter, Prinz oder Israelit?', moflucht: 'Aufseher, Midian und Moses Weg', modorn: 'Gottes Auftrag und Moses Zweifel', moplag: 'Neun Plagen und warum sie kamen', mopass: 'Mazze, Petersilie, Salzwasser & Co.', motext: 'Gedanken und Gefühle in der Ich-Form',
     ka1m: 'Vorgänger & Nachfolger, Zahlwörter, Zahlendiktat, Kreis', zprobe1: 'Ohne Tipps, mit Note', zprobe2: 'Alles wie in der Arbeit, mit Note', zvn: 'Vorgänger, Nachfolger, Nachbarzahlen bis 1 Million', zzw: 'Zahlwörter lesen und selbst schreiben', zdik: 'Zahl anhören und mit Ziffern schreiben', kreis: 'Mittelpunkt, Radius, Durchmesser, Zirkel einstellen',
     sxtest: 'Alle Kapitel gemischt: Lückentext, Ankreuzen, Bild beschriften', sxkarten: 'Alles aus dem Heft zum Umdrehen', sxprobe1: 'Ohne Tipps, mit Note', sxprobe2: 'Alles wie in der Arbeit, mit Note',
     sxkoerper: 'Gebärmutter, Eileiter, Eierstock, Scheide, Hoden – mit Bild', sxjunge: 'Schaft, Eichel, Vorhaut, Hoden, Samenleiter – mit Bild', sxbauch: 'Embryo, Fötus, Fruchtblase, Fruchtwasser, Nabelschnur – mit Bild', sxpflege: 'Körperteile, Körperpflege-Tipps, Lebensphasen der Reihe nach', sxpub: 'Was verändert sich bei Mädchen, Jungen, beiden? Außen oder innen?', sxzyklus: 'Eisprung, Wanderung, Periode, Hygieneartikel', sxbaby: 'Wettrennen, Befruchtung, Zellteilung, Fötus', sxzwill: 'Eineiig oder zweieiig? Mit Bildern',
@@ -11000,6 +11438,7 @@ window.EULE = (function () {
       var GG = gsLoad(), nw = STORIES.filter(function (S) { return !storyWritten(GG, S.id); }).length;
       h += '<section class="fach-group"><h3>✍️ Geschichten schreiben · ' + nw + ' neu</h3><p style="margin:-4px 0 10px;color:var(--ink-soft);line-height:1.45">Such dir eine aus und schreib sie auf den Block. Das zählt als Geschichten-Tag.</p><div class="fach-grid">' + storyCards(GG, 'data-fach-story') + '</div></section>';
     }
+    if (s === 're') h += moWegHtml() + '<div class="actions" style="margin:0 0 18px"><button type="button" class="btn" data-mo-open="mospiel">🧠 Paare-Spiel</button><button type="button" class="btn" data-mo-open="moheft">📖 Heft-Lösungen</button></div>';
     fachGroups(s).forEach(function (g) {
       h += '<section class="fach-group"><h3>' + g[0] + '</h3><div class="fach-grid">' + g[1].map(function (id) {
         var tp = topicById(id), ss = tileStatus(tp, st), kind = tp.probe ? 'Probe mit Note' : tp.id === 'rsheute' ? 'Heute' : tp.routine ? 'Neu: 15 Minuten am Tag' : tp.bild ? 'Schreib-Reise' : tp.ka ? (tp.pro ? 'Probe' : 'Klassenarbeit') : tp.cards ? 'Karten' : tp.pro ? 'Profi' : '';
@@ -11011,9 +11450,9 @@ window.EULE = (function () {
     v.innerHTML = h;
   }
   function showFach(s) {
-    document.body.classList.remove('on-home', 'deu', 'mus', 'eng', 'sach');
+    document.body.classList.remove('on-home', 'deu', 'mus', 'eng', 'sach', 'reli');
     document.body.classList.add('on-fach');
-    document.body.classList.toggle('deu', s === 'd'); document.body.classList.toggle('mus', s === 'mu'); document.body.classList.toggle('eng', s === 'en'); document.body.classList.toggle('sach', s === 'su');
+    document.body.classList.toggle('deu', s === 'd'); document.body.classList.toggle('mus', s === 'mu'); document.body.classList.toggle('eng', s === 'en'); document.body.classList.toggle('sach', s === 'su'); document.body.classList.toggle('reli', s === 're');
     document.body.setAttribute('data-fach', s);
     renderFach(s); window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -11025,6 +11464,7 @@ window.EULE = (function () {
     if (hb && !on) hb.lastChild.textContent = 'Alle ' + HOME[sj].n + '-Kapitel';
   };
   document.getElementById('fachView').addEventListener('click', function (e) {
+    var mo = e.target.closest('[data-mo-open]'); if (mo) { moSpecial(mo.getAttribute('data-mo-open')); return; }
     var t = e.target.closest('[data-fach-topic]'); if (t) { openTopic(t.getAttribute('data-fach-topic')); return; }
     if (e.target.closest('[data-fach-home]')) showHome(true);
   });
